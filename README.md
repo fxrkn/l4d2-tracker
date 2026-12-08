@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="160" alt="L4D2 Player Tracker logo"></p>
+
 # L4D2 Player Tracker
 
 A small Windows companion app for Left 4 Dead 2 that remembers the players you meet: when you first and last
