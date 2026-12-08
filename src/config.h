@@ -10,6 +10,7 @@ struct Config {
     std::string gameDir;          // "Left 4 Dead 2" folder; empty = find it through Steam
     bool detailOpen = true;       // player detail panel on the left
     std::string theme = "Source"; // theme name: built-in Source, or one from themes\*.ini
+    std::string language = "en";  // en (built in) or a locales\*.po file name
     // Optional feature "Server tools": lobby browser, server block list, leaving blocked servers
     bool serverTools = false;
     bool autoLeaveBlocked = true; // disconnect right away when you land on a blocked server

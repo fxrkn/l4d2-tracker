@@ -1,4 +1,5 @@
 #include "theme.h"
+#include "i18n.h"
 #include "util.h"
 
 #include <windows.h>
@@ -11,7 +12,7 @@ static ImVec4 Rgb(int r, int g, int b, float a = 1.0f) { return ImVec4(r / 255.0
 static Theme SourceTheme() {
     Theme t;
     t.name = "Source";
-    t.description = "grey VGUI, like the Source / L4D2 menus";
+    t.description = N_("grey VGUI, like the Source / L4D2 menus");
     t.bg = Rgb(62, 62, 62);
     t.panel = Rgb(54, 54, 54);
     t.titleBar = Rgb(40, 40, 40);
@@ -83,6 +84,7 @@ static std::string ReadThemeFile(const std::wstring& path, Theme& t) {
         std::string val = Trim(line.substr(eq + 1));
         if (key == "name") { t.name = val; continue; }
         if (key == "description") { t.description = val; continue; }
+        if (key.rfind("description.", 0) == 0) { t.descriptions[key.substr(12)] = val; continue; }
         val = Trim(val.substr(0, val.find(';')));   // "#171A1C   ; comment"
         if (key == "classic") { t.classic = val == "1" || ToLowerAscii(val) == "true"; continue; }
         bool known = false;
@@ -108,6 +110,7 @@ std::string LoadThemes(const std::string& dir) {
         do {
             Theme t;
             std::string file = Narrow(fd.cFileName);
+            if (file[0] == '_') continue;   // _template.ini
             std::string err = ReadThemeFile(Widen(dir) + L"\\" + fd.cFileName, t);
             if (err.empty() && FindTheme(t.name) >= 0) err = "a theme called \"" + t.name + "\" is already loaded";
             if (!err.empty()) problems += (problems.empty() ? "" : "\n") + file + ": " + err;
@@ -118,6 +121,12 @@ std::string LoadThemes(const std::string& dir) {
     int keep = FindTheme(current);
     SetTheme(keep >= 0 ? keep : 0);
     return problems;
+}
+
+std::string ThemeDescription(const Theme& t) {
+    auto it = t.descriptions.find(ToLowerAscii(CurrentLocale()));
+    if (it != t.descriptions.end() && !it->second.empty()) return it->second;
+    return Tr(t.description);   // the built-in theme's is in the language files
 }
 
 int ThemeCount() { return (int)g_themes.size(); }

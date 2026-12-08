@@ -28,6 +28,7 @@ bool LoadConfig(const std::string& path, Config& cfg) {
             else if (val == "2") cfg.theme = "GoldSrc";
             else if (!val.empty()) cfg.theme = val;
         }
+        else if (key == "language") cfg.language = val.empty() ? "en" : val;
         else if (key == "auto_leave_blocked") cfg.autoLeaveBlocked = val == "1";
         else if (key == "server_tools") cfg.serverTools = val == "1";
         else if (key == "lobby_distance") cfg.lobbyDistance = atoi(val.c_str());
@@ -78,6 +79,8 @@ bool SaveConfig(const std::string& path, const Config& cfg) {
         << "detail_open=" << (cfg.detailOpen ? 1 : 0) << "\n"
         << "# Theme name: Source (built in) or one from the themes folder\n"
         << "theme=" << cfg.theme << "\n"
+        << "# Language: en (built in) or the name of a file in the locales folder (tr for tr.po)\n"
+        << "language=" << cfg.language << "\n"
         << "# Optional server tools (lobby browser, server block list)\n"
         << "server_tools=" << (cfg.serverTools ? 1 : 0) << "\n"
         << "# Disconnect right away from servers on your block list\n"

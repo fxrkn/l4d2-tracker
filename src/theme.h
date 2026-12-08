@@ -1,13 +1,15 @@
 #pragma once
 #include "imgui.h"
 
+#include <map>
 #include <string>
 
 // Colours of the UI. "Source" is built in; more themes are read from themes\*.ini next to the exe
-// (see themes\default.ini for the format).
+// (see themes\_template.ini for the format; files starting with "_" are skipped).
 struct Theme {
     std::string name;
     std::string description;
+    std::map<std::string, std::string> descriptions;   // "description.tr = ..." by language code
     ImVec4 bg;            // window background
     ImVec4 panel;         // child panels
     ImVec4 titleBar;
@@ -34,6 +36,7 @@ const Theme& CurrentTheme();
 int CurrentThemeIndex();
 void SetTheme(int index);                 // also updates kAccent
 int ThemeGeneration();                    // changes whenever the theme does (for the HUD)
+std::string ThemeDescription(const Theme& t);   // in the current language if the file has it
 
 // Writes the current theme's colours (and border sizes) into a style.
 void ApplyThemeColors(ImGuiStyle& s);

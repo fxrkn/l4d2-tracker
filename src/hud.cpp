@@ -1,4 +1,5 @@
 #include "hud.h"
+#include "i18n.h"
 #include "theme.h"
 #include "util.h"
 
@@ -31,9 +32,9 @@ ImVec4 TrustColor(int trust) {
 
 const char* TrustLabel(int trust) {
     switch (trust) {
-        case 1: return "TRUSTED";
-        case 2: return "SUS";
-        case 3: return "AVOID";
+        case 1: return T("TRUSTED");
+        case 2: return T("SUS");
+        case 3: return T("AVOID");
         default: return "";
     }
 }
@@ -73,9 +74,9 @@ void UseThemeFont(const UiFonts& fonts) {
 }
 
 static std::string MetText(const TrackerEvent& e) {
-    if (e.sessions <= 1) return "first time";
-    std::string s = "met " + std::to_string(e.sessions) + "x";
-    if (e.previousSeen > 0) s += ", last " + FormatAgo(e.previousSeen);
+    if (e.sessions <= 1) return T("first time");
+    std::string s = Fmt(T("met %dx"), e.sessions);
+    if (e.previousSeen > 0) s += Fmt(T(", last %s"), FormatAgo(e.previousSeen).c_str());
     return s;
 }
 
@@ -107,48 +108,48 @@ void DrawEventLine(const TrackerEvent& e, bool withTime) {
             bool flagged = e.banned || !e.tags.empty() || e.hasNote || e.trust >= 2;
             Part(flagged ? kYellow : kGreen, flagged ? "! " : "+ ", first);
             Part(e.banned || e.trust == 3 ? kRed : white, e.name);
-            if (!e.previousName.empty()) Part(kYellow, " (was " + e.previousName + ")");
-            Part(Grey(), e.type == EventType::Join ? " joined" : " is here");
+            if (!e.previousName.empty()) Part(kYellow, " " + Fmt(T("(was %s)"), e.previousName.c_str()));
+            Part(Grey(), e.type == EventType::Join ? T(" joined") : T(" is here"));
             Part(Grey(), "  " + MetText(e));
-            if (e.isFriend) Part(kFriendColor, "  FRIEND");
+            if (e.isFriend) Part(kFriendColor, std::string("  ") + T("FRIEND"));
             if (e.trust) Part(TrustColor(e.trust), std::string("  ") + TrustLabel(e.trust));
-            if (e.banned) Part(kRed, "  BAN");
+            if (e.banned) Part(kRed, std::string("  ") + T("BAN"));
             if (!e.tags.empty()) Part(kYellow, "  [" + e.tags + "]");
-            if (e.hasNote) Part(kBlue, "  note");
+            if (e.hasNote) Part(kBlue, std::string("  ") + T("note"));
             break;
         }
         case EventType::Rename:
             Part(kYellow, "~ " + e.previousName, first);
-            Part(Grey(), " is now ");
+            Part(Grey(), T(" is now "));
             Part(white, e.name);
             break;
         case EventType::Game:
-            Part(kAccent, "New game: ", first);
+            Part(kAccent, T("New game: "), first);
             Part(kBlue, e.text);
             break;
         case EventType::Leave:
-            Part(Grey(), "- " + e.name + " left", first);
+            Part(Grey(), "- " + Fmt(T("%s left"), e.name.c_str()), first);
             break;
         case EventType::Map:
-            Part(kBlue, "Map: " + e.text, first);
+            Part(kBlue, T("Map: ") + e.text, first);
             break;
         case EventType::Info:
             Part(Grey(), e.text, first);
             break;
         case EventType::Server:
-            Part(e.connecting ? kYellow : kGreen, e.connecting ? "> Joining " : "Joined ", first);
-            Part(e.cjk ? kRed : white, e.text.empty() ? (e.address.empty() ? "a server" : e.address) : e.text);
+            Part(e.connecting ? kYellow : kGreen, e.connecting ? T("> Joining ") : T("Joined "), first);
+            Part(e.cjk ? kRed : white, e.text.empty() ? (e.address.empty() ? T("a server") : e.address) : e.text);
             if (!e.map.empty()) Part(Grey(), " | " + e.map);
             if (!e.address.empty() && !e.text.empty()) Part(Grey(), "  " + e.address);
-            if (e.cjk) Part(kRed, "  CJK SERVER");
+            if (e.cjk) Part(kRed, "  " + std::string(T("CJK SERVER")));
             break;
         case EventType::Chat: {
-            std::string who = (e.team ? "(team) " : "") + (e.self ? std::string("You") : e.name);
+            std::string who = (e.team ? std::string(T("(team)")) + " " : std::string()) + (e.self ? std::string(T("You")) : e.name);
             Part(e.self ? kAccent : kBlue, who, first);
             ImGui::SameLine(0, 0);
             ImGui::PushTextWrapPos(0.0f);
             if (e.cut && e.text.empty()) {
-                ImGui::TextColored(Grey(), ": (wrote something the game can't show: letters like \xC5\x9F \xC4\x9F \xC4\xB1)");
+                ImGui::TextColored(Grey(), T(": (wrote something the game can't show: letters like ş ğ ı)"));
             } else {
                 ImGui::TextUnformatted((": " + e.text).c_str());
                 if (e.cut) Part(Grey(), " [...]");
@@ -358,19 +359,19 @@ void Hud::Draw(const Config& cfg, const HudFrame& f) {
                      ImGuiWindowFlags_NoNav | ImGuiWindowFlags_NoSavedSettings | ImGuiWindowFlags_NoFocusOnAppearing);
 
     // Header
-    ImGui::TextColored(kAccent, "L4D2 Tracker");
+    ImGui::TextColored(kAccent, T("L4D2 Tracker"));
     ImGui::SameLine();
-    if (!f.connected) ImGui::TextColored(Grey(), "waiting for the game");
-    else if (!f.inGame) ImGui::TextColored(Grey(), "main menu");
-    else ImGui::TextColored(Grey(), "%s  |  %d players, %d bots", f.map.c_str(), (int)f.players.size(), f.bots);
+    if (!f.connected) ImGui::TextColored(Grey(), T("waiting for the game"));
+    else if (!f.inGame) ImGui::TextColored(Grey(), T("main menu"));
+    else ImGui::TextColored(Grey(), T("%s  |  %d players, %d bots"), f.map.c_str(), (int)f.players.size(), f.bots);
 
     // Server: the one being joined (before the map loads), else the one you're on
     if (f.joining) {
         std::string name = f.joiningName.empty() ? f.joiningAddress : f.joiningName;
         bool cjk = HasCjk(f.joiningName);
-        Part(kYellow, "Joining: ", true);
+        Part(kYellow, T("Joining: "), true);
         Part(cjk ? kRed : ImGui::GetStyleColorVec4(ImGuiCol_Text), name.empty() ? "..." : name);
-        if (cjk) Part(kRed, "  CJK SERVER");
+        if (cjk) Part(kRed, "  " + std::string(T("CJK SERVER")));
         std::string more = f.joiningMap;
         if (!f.joiningName.empty() && !f.joiningAddress.empty())
             more += (more.empty() ? "" : "  |  ") + f.joiningAddress;
@@ -380,7 +381,7 @@ void Hud::Draw(const Config& cfg, const HudFrame& f) {
         ImGui::PushTextWrapPos(0.0f);
         ImGui::TextColored(cjk ? kRed : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%s", f.hostname.c_str());
         ImGui::PopTextWrapPos();
-        if (cjk) Part(kRed, "  CJK SERVER");
+        if (cjk) Part(kRed, "  " + std::string(T("CJK SERVER")));
         if (!f.address.empty()) ImGui::TextColored(Grey(), "%s", f.address.c_str());
     }
 
@@ -393,12 +394,12 @@ void Hud::Draw(const Config& cfg, const HudFrame& f) {
                                p.name.c_str());
             std::string badge;
             ImVec4 col = Grey();
-            if (p.banned) { badge = "BAN"; col = kRed; }
+            if (p.banned) { badge = T("BAN"); col = kRed; }
             else if (p.trust >= 2) { badge = TrustLabel(p.trust); col = TrustColor(p.trust); }
-            else if (p.isFriend) { badge = "FRIEND"; col = kFriendColor; }
+            else if (p.isFriend) { badge = T("FRIEND"); col = kFriendColor; }
             else if (p.trust == 1) { badge = TrustLabel(p.trust); col = TrustColor(p.trust); }
             else if (!p.tags.empty()) { badge = p.tags; col = kYellow; }
-            else if (p.sessions <= 1) { badge = "NEW"; col = kGreen; }
+            else if (p.sessions <= 1) { badge = T("NEW"); col = kGreen; }
             else badge = std::to_string(p.sessions) + "x";
             if (p.hasNote && !p.banned) badge += " *";
             float bw = ImGui::CalcTextSize(badge.c_str()).x;

@@ -28,7 +28,7 @@ It **never touches the game's memory and injects nothing**. It connects to the g
     someone's private game. Lobbies that funnel everyone to one community server are marked **REDIRECT**.
   - **Block server:** adds a Windows Firewall rule for that machine (Windows asks first), so Quick Match can't
     put you there again; landing on a blocked server anyway disconnects you right away.
-- **Themes:** the built-in *Source* theme plus any `themes\*.ini` (see [Themes](#themes)).
+- **Themes and languages:** the built-in *Source* theme and English, plus any `themes\*.ini` and `locales\*.po` (Turkish included). See [Customizing](#customizing).
 - Tray icon, hotkeys (Insert: window, F10: HUD; both can be changed), borderless window that stays above the game.
 
 ## Setup
@@ -53,10 +53,10 @@ build.bat
 `build.bat` needs Visual Studio 2022 with the C++ desktop workload. It builds:
 
 - `bin\l4d2-tracker.exe` (64-bit): the app
-- `bin\l4d2-lobbies.exe` (32-bit): the lobby search helper. It loads the game's own 32-bit `bin\steam_api.dll`,
+- `bin\features\server-tools\l4d2-lobbies.exe` (32-bit): the lobby search helper. It loads the game's own 32-bit `bin\steam_api.dll`,
   so nothing from the Steamworks SDK is shipped. It only reads; while it runs (a few seconds) Steam sees it as
   Left 4 Dead 2.
-- `bin\themes\`: copied from `themes\`
+- `bin\themes\`, `bin\locales\`, `bin\features\`: copied from the folders of the same name
 
 Dependencies are in `third_party` ([Dear ImGui](https://github.com/ocornut/imgui),
 [nlohmann/json](https://github.com/nlohmann/json)); SQLite is Windows' own `winsqlite3`.
@@ -74,14 +74,47 @@ Dependencies are in `third_party` ([Dear ImGui](https://github.com/ocornut/imgui
 | `src/lobbies.*`, `src/helper/lobbies.cpp` | lobby browser and its 32-bit helper |
 | `src/firewall.*` | firewall rules for blocked servers |
 | `src/theme.*`, `themes/` | themes |
+| `src/i18n.*`, `locales/`, `tools/make-pot.ps1` | translations |
+| `src/features.*`, `features/` | optional features |
 | `src/main.cpp` | window and UI |
 
-## Themes
+## Customizing
 
-*Source* (grey VGUI, like the game's menus) is built in. Every `.ini` in the `themes` folder next to the exe is
-another theme: copy `themes\default.ini`, give it a new `name`, change the colours (`#RRGGBB` or `#RRGGBBAA`) and
-press *Reload themes* in Settings > Appearance. Colours you leave out come from the Source theme.
-Pull requests with new themes are welcome.
+Everything optional sits in folders next to the exe, so it can be added without rebuilding:
+
+```
+l4d2-tracker.exe
+themes\     _template.ini, default.ini, goldsrc.ini, ...   (Source is built in)
+locales\    template.pot, tr.po, ...                       (English is built in)
+features\   server-tools\feature.ini + l4d2-lobbies.exe
+```
+
+### Themes
+
+Copy `themes\_template.ini` (every key is explained in it) to a new `.ini`, give it a `name`, change the colours
+(`#RRGGBB` or `#RRGGBBAA`) and press *Reload themes* in Settings > Appearance. Colours you leave out come from
+the Source theme. Files starting with `_` aren't loaded.
+
+### Translations
+
+The UI is English; other languages are standard gettext `.po` files.
+
+1. Copy `locales\template.pot` to `locales\<code>.po` (`de.po`, `es.po`, `pt-BR.po`...).
+2. Fill in the `msgstr` lines and put your language's name in `X-Language-Name`. Keep `%s`, `%d` and `\n` as they
+   are. [Poedit](https://poedit.net) or any UTF-8 text editor works; an empty `msgstr` shows the English text.
+3. Settings > Appearance > *Reload languages*, then pick it.
+
+`locales\tr.po` (Turkish) is a complete example. After UI texts change in the code, run
+`powershell -ExecutionPolicy Bypass -File tools\make-pot.ps1` to remake the template, and update the `.po` files
+from it (Poedit: *Translation > Update from POT file*, or `msgmerge --update locales\xx.po locales\template.pot`).
+
+### Features
+
+Each optional feature is a folder in `features\` with a `feature.ini` (`id`, `name`, `description`, and
+translated `name.<code>` / `description.<code>`) and its files. Delete the folder and the feature is gone; the
+tracker offers the ones it finds and turns them on by `id`.
+
+Pull requests with themes, translations and features are welcome.
 
 ## Data and privacy
 

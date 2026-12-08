@@ -1,4 +1,5 @@
 #include "util.h"
+#include "i18n.h"
 
 #include <windows.h>
 #include <cstdio>
@@ -41,12 +42,12 @@ std::string FormatAgo(int64_t t) {
     if (t <= 0) return "-";
     int64_t d = NowUnix() - t;
     char buf[64];
-    if (d < 60) return "just now";
-    if (d < 3600) snprintf(buf, sizeof(buf), "%lld min ago", d / 60);
-    else if (d < 86400) snprintf(buf, sizeof(buf), "%lld h ago", d / 3600);
-    else if (d < 86400LL * 30) snprintf(buf, sizeof(buf), "%lld days ago", d / 86400);
-    else if (d < 86400LL * 365) snprintf(buf, sizeof(buf), "%lld months ago", d / (86400LL * 30));
-    else snprintf(buf, sizeof(buf), "%lld years ago", d / (86400LL * 365));
+    if (d < 60) return T("just now");
+    if (d < 3600) snprintf(buf, sizeof(buf), T("%lld min ago"), d / 60);
+    else if (d < 86400) snprintf(buf, sizeof(buf), T("%lld h ago"), d / 3600);
+    else if (d < 86400LL * 30) snprintf(buf, sizeof(buf), T("%lld days ago"), d / 86400);
+    else if (d < 86400LL * 365) snprintf(buf, sizeof(buf), T("%lld months ago"), d / (86400LL * 30));
+    else snprintf(buf, sizeof(buf), T("%lld years ago"), d / (86400LL * 365));
     return buf;
 }
 
@@ -54,8 +55,8 @@ std::string FormatDuration(int64_t s) {
     if (s < 0) s = 0;
     char buf[64];
     if (s < 60) snprintf(buf, sizeof(buf), "%lld s", s);
-    else if (s < 3600) snprintf(buf, sizeof(buf), "%lld min", s / 60);
-    else snprintf(buf, sizeof(buf), "%lld h %lld min", s / 3600, (s % 3600) / 60);
+    else if (s < 3600) snprintf(buf, sizeof(buf), T("%lld min"), s / 60);
+    else snprintf(buf, sizeof(buf), T("%lld h %lld min"), s / 3600, (s % 3600) / 60);
     return buf;
 }
 
