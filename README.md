@@ -1,0 +1,114 @@
+# L4D2 Player Tracker
+
+A small Windows companion app for Left 4 Dead 2 that remembers the players you meet: when you first and last
+saw them, how many games you played together and for how long, their old names, their public Steam profile
+(avatar, account age, country, L4D2 hours, VAC / game bans), plus your own notes, tags and verdicts.
+
+It **never touches the game's memory and injects nothing**. It connects to the game's own console
+(the `-netconport` launch option), runs `status` every few seconds and reads what the game prints.
+
+*Not affiliated with or endorsed by Valve. Left 4 Dead is a trademark of Valve Corporation.*
+
+## Features
+
+- **Current game:** everyone in your lobby with NEW / 3x / BAN / FRIEND / your tags, the campaign picture and
+  chapter progress, and a live activity feed (joins, leaves, map changes, chat).
+- **Players:** your whole history, searchable. A side panel per player with trust level (Trusted / Sus / Avoid),
+  notes, tags, previous names, Steam profile and every game you shared.
+- **Games:** each campaign you played as its own record, with players, chapters reached and its chat.
+- **Chat log:** in-game chat read from the console and kept, grouped by game, searchable.
+- **Mini HUD:** a click-through panel in a corner of the game with the lobby, the server you're on and recent
+  events. Shown only while the game is in front. *Pop up on events* mode keeps it hidden until something happens.
+- **Joining a server:** the server's name, address and map show up while the map is still loading, so you can
+  leave before you're in.
+- **Server tools** (optional, Settings > Features):
+  - **Lobbies:** the *public* lobbies the game's own "find a game" sees, with campaign, chapter, mode, difficulty,
+    players and server type (Official / Community / Player's PC). Private and friends-only games are never listed,
+    and **Join** goes through the lobby (`steam://joinlobby`) like Quick Match does, so you never walk into
+    someone's private game. Lobbies that funnel everyone to one community server are marked **REDIRECT**.
+  - **Block server:** adds a Windows Firewall rule for that machine (Windows asks first), so Quick Match can't
+    put you there again; landing on a blocked server anyway disconnects you right away.
+- **Themes:** the built-in *Source* theme plus any `themes\*.ini` (see [Themes](#themes)).
+- Tray icon, hotkeys (Insert: window, F10: HUD; both can be changed), borderless window that stays above the game.
+
+## Setup
+
+1. Steam > Left 4 Dead 2 > Properties > Launch options: `-netconport 2121`
+2. Run `l4d2-tracker.exe` (before or after the game).
+3. Optional: a [Steam Web API key](https://steamcommunity.com/dev/apikey) in Settings > Steam for profiles,
+   bans and your friends list.
+
+If Windows Firewall asks about the game, choose *Cancel*: the tracker connects from the same PC, so the console
+can stay closed to your network.
+
+## Building
+
+```
+git clone --recursive https://github.com/fxrkn/l4d2-tracker.git
+cd l4d2-tracker
+build.bat
+```
+
+(Already cloned without `--recursive`? Run `git submodule update --init`.)
+`build.bat` needs Visual Studio 2022 with the C++ desktop workload. It builds:
+
+- `bin\l4d2-tracker.exe` (64-bit): the app
+- `bin\l4d2-lobbies.exe` (32-bit): the lobby search helper. It loads the game's own 32-bit `bin\steam_api.dll`,
+  so nothing from the Steamworks SDK is shipped. It only reads; while it runs (a few seconds) Steam sees it as
+  Left 4 Dead 2.
+- `bin\themes\`: copied from `themes\`
+
+Dependencies are in `third_party` ([Dear ImGui](https://github.com/ocornut/imgui),
+[nlohmann/json](https://github.com/nlohmann/json)); SQLite is Windows' own `winsqlite3`.
+
+### Source layout
+
+| File | What it does |
+|---|---|
+| `src/netcon.*` | console connection, `status` parser |
+| `src/tracker.*` | snapshots → games, encounters, events; chat and connect-message parsing |
+| `src/db.*` | SQLite storage |
+| `src/steam.*` | Steam Web API (profiles, bans, friends), avatars |
+| `src/gamedata.*`, `src/vpk.*`, `src/vtf.*` | campaign names and pictures, read from the game files |
+| `src/hud.*` | the mini HUD overlay window |
+| `src/lobbies.*`, `src/helper/lobbies.cpp` | lobby browser and its 32-bit helper |
+| `src/firewall.*` | firewall rules for blocked servers |
+| `src/theme.*`, `themes/` | themes |
+| `src/main.cpp` | window and UI |
+
+## Themes
+
+*Source* (grey VGUI, like the game's menus) is built in. Every `.ini` in the `themes` folder next to the exe is
+another theme: copy `themes\default.ini`, give it a new `name`, change the colours (`#RRGGBB` or `#RRGGBBAA`) and
+press *Reload themes* in Settings > Appearance. Colours you leave out come from the Source theme.
+Pull requests with new themes are welcome.
+
+## Data and privacy
+
+Everything stays next to the exe: `tracker.db` (SQLite), `avatars\`, `config.ini` (with your API key).
+The app talks only to the game's console on `127.0.0.1`, to the Steam Web API (with your key) and, for the
+lobby list, to Steam through the game's own library.
+
+A "game" is one campaign on one server: a new one starts when the server or campaign changes, the campaign
+restarts, or you're out for more than 2 minutes. "Games together" counts these.
+
+## Known limits
+
+- The game cuts chat lines in its console at letters outside Latin-1 (Turkish ş ğ ı İ, Cyrillic, CJK...).
+  What such a player writes never reaches the console; the tracker still shows *who* wrote, and marks
+  messages cut half way with `[...]`.
+- Some modded servers replace `status` with their own format; the player list can't be read there yet.
+
+## License
+
+[MIT](LICENSE). Contributions, issues and theme files are welcome.
+
+---
+
+### Türkçe
+
+Left 4 Dead 2'de karşılaştığın oyuncuları kaydeden küçük bir Windows uygulaması. Oyuna inject yapmaz ve belleğine
+dokunmaz; oyunun kendi konsoluna (`-netconport 2121`) bağlanıp `status` çıktısını okur. Kurulum: başlatma
+seçeneklerine `-netconport 2121` ekle, `l4d2-tracker.exe`'yi çalıştır. İsteğe bağlı *Server tools*
+(Settings > Features) sadece herkese açık lobileri listeleyen bir lobi tarayıcısı ve sunucu engelleme ekler.
+Derlemek için `build.bat` (Visual Studio 2022).

@@ -1,0 +1,11 @@
+obj/
+bin/
+.vs/
+build/
+# Contains your Steam API key and your player history
+config.ini
+*.db
+*.db-wal
+*.db-shm
+avatars/
+players.csv

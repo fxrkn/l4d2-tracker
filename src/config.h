@@ -1,0 +1,40 @@
+#pragma once
+#include <string>
+
+struct Config {
+    std::string apiKey;
+    int netconPort = 2121;
+    std::string netconPassword;
+    int pollSeconds = 5;
+    bool alwaysOnTop = true;
+    std::string gameDir;          // "Left 4 Dead 2" folder; empty = find it through Steam
+    bool detailOpen = true;       // player detail panel on the left
+    std::string theme = "Source"; // theme name: built-in Source, or one from themes\*.ini
+    // Optional feature "Server tools": lobby browser, server block list, leaving blocked servers
+    bool serverTools = false;
+    bool autoLeaveBlocked = true; // disconnect right away when you land on a blocked server
+    int lobbyDistance = 1;        // lobby search range: 1 nearby, 2 far, 3 worldwide
+    bool lobbyOfficialOnly = true;
+
+    // Hotkeys: virtual-key code + MOD_* flags (MOD_ALT 1, MOD_CONTROL 2, MOD_SHIFT 4)
+    bool mainHotkey = true;       // shows / hides the main window
+    unsigned mainKey = 0x2D;      // VK_INSERT
+    unsigned mainKeyMods = 0;
+    bool hudHotkey = true;        // toggles the mini HUD
+    unsigned hudKey = 0x79;       // VK_F10
+    unsigned hudKeyMods = 0;
+
+    // Mini HUD over the game
+    bool hudEnabled = true;
+    int hudMode = 0;              // 0 always visible, 1 pops up when something happens, then hides again
+    int hudCorner = 1;            // 0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right
+    float hudOpacity = 0.70f;     // panel background
+    bool hudShowPlayers = true;
+    bool hudShowChat = true;
+    int hudEventSeconds = 20;     // how long an event stays on the HUD
+    int hudMaxEvents = 8;
+};
+
+// Missing file or keys keep their defaults. Returns false if the file did not exist.
+bool LoadConfig(const std::string& path, Config& cfg);
+bool SaveConfig(const std::string& path, const Config& cfg);
