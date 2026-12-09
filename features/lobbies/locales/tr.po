@@ -1,0 +1,354 @@
+# Lobbies feature of L4D2 Tracker: Türkçe translation.
+# Made from template.pot (tools\make-pot.ps1 -Feature lobbies). Keep %s, %d and \n as they are.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+"X-Language-Name: Türkçe\n"
+"Last-Translator: \n"
+
+#: features/lobbies/main.lua:19
+msgid "Lobbies"
+msgstr "Lobiler"
+
+#: features/lobbies/main.lua:32
+msgid "All modes"
+msgstr "Tüm modlar"
+
+#: features/lobbies/main.lua:32 features/lobbies/main.lua:727
+msgid "Campaign"
+msgstr "Kampanya"
+
+#: features/lobbies/main.lua:32
+msgid "Realism"
+msgstr "Realism"
+
+#: features/lobbies/main.lua:32
+msgid "Versus"
+msgstr "Versus"
+
+#: features/lobbies/main.lua:33
+msgid "Survival"
+msgstr "Survival"
+
+#: features/lobbies/main.lua:33
+msgid "Scavenge"
+msgstr "Scavenge"
+
+#: features/lobbies/main.lua:33 features/lobbies/main.lua:44
+msgid "Other"
+msgstr "Diğer"
+
+#: features/lobbies/main.lua:36
+msgid "Any difficulty"
+msgstr "Tüm zorluklar"
+
+#: features/lobbies/main.lua:36
+msgid "Easy"
+msgstr "Kolay"
+
+#: features/lobbies/main.lua:36
+msgid "Normal"
+msgstr "Normal"
+
+#: features/lobbies/main.lua:36
+msgid "Advanced"
+msgstr "İleri"
+
+#: features/lobbies/main.lua:37
+msgid "Expert"
+msgstr "Uzman"
+
+#: features/lobbies/main.lua:44
+msgid "Mutation"
+msgstr "Mutasyon"
+
+#: features/lobbies/main.lua:79
+msgid "Unknown campaign"
+msgstr "Bilinmeyen kampanya"
+
+#: features/lobbies/main.lua:84
+#, c-format
+msgid "chapter %d"
+msgstr "bölüm %d"
+
+#: features/lobbies/main.lua:179
+msgid "The lobby search failed."
+msgstr "Lobi araması başarısız oldu."
+
+#: features/lobbies/main.lua:345
+msgid "Joining the lobby through Steam..."
+msgstr "Steam üzerinden lobiye giriliyor..."
+
+#: features/lobbies/main.lua:380
+msgid "The probable server was right."
+msgstr "Tahmin edilen sunucu doğru çıktı."
+
+#: features/lobbies/main.lua:380
+msgid "The probable server was wrong."
+msgstr "Tahmin edilen sunucu yanlış çıktı."
+
+#: features/lobbies/main.lua:388
+msgid "Who's playing in a lobby"
+msgstr "Lobide kim oynuyor"
+
+#: features/lobbies/main.lua:391 features/lobbies/main.lua:441
+msgid "EXPERIMENTAL"
+msgstr "DENEYSEL"
+
+#: features/lobbies/main.lua:392
+msgid "Lobbies: a lobby's probable server and who is on it. It is a guess and can be wrong."
+msgstr "Lobiler: bir lobinin muhtemel sunucusu ve içeridekiler. Tahmindir, yanlış olabilir."
+
+#: features/lobbies/main.lua:401
+msgid "The server didn't list its players."
+msgstr "Sunucu oyuncularını listelemedi."
+
+#: features/lobbies/main.lua:402
+msgid "Nobody listed yet (still connecting)."
+msgstr "Henüz kimse listelenmedi (bağlanıyorlar)."
+
+#: features/lobbies/main.lua:405
+msgid "Name"
+msgstr "İsim"
+
+#: features/lobbies/main.lua:406
+msgid "Score"
+msgstr "Skor"
+
+#: features/lobbies/main.lua:407
+msgid "On the server"
+msgstr "Sunucuda"
+
+#: features/lobbies/main.lua:428 features/lobbies/main.lua:457
+msgid "Needs the Steam API key (Settings > Steam)."
+msgstr "Steam API anahtarı gerekir (Ayarlar > Steam)."
+
+#: features/lobbies/main.lua:429
+msgid "Unknown map (a custom campaign?)."
+msgstr "Bilinmeyen harita (özel kampanya mı?)."
+
+#: features/lobbies/main.lua:430
+msgid "The lobby is gone."
+msgstr "Lobi kapanmış."
+
+#: features/lobbies/main.lua:431
+msgid "Gave up after 15 minutes."
+msgstr "15 dakika sonra bırakıldı."
+
+#: features/lobbies/main.lua:439
+msgid "Who's playing"
+msgstr "İçeride kim var"
+
+#: features/lobbies/main.lua:442
+msgid "Works out the lobby's server and asks it who is on it. It is a guess and can be wrong."
+msgstr "Lobinin sunucusunu tahmin edip içeride kim olduğunu sorar. Tahmindir, yanlış olabilir."
+
+#: features/lobbies/main.lua:445
+#, c-format
+msgid "| right %d of %d times"
+msgstr "| %d/%d kez doğru"
+
+#: features/lobbies/main.lua:452
+msgid "Find who's playing"
+msgstr "İçeridekileri bul"
+
+#: features/lobbies/main.lua:454
+msgid "Steam shows you in Left 4 Dead 2 while it runs."
+msgstr "Çalışırken Steam'de Left 4 Dead 2 oynuyor görünürsün."
+
+#: features/lobbies/main.lua:461
+#, c-format
+msgid "(still looking into %s)"
+msgstr "(hâlâ %s inceleniyor)"
+
+#: features/lobbies/main.lua:468
+msgid "Stop"
+msgstr "Durdur"
+
+#: features/lobbies/main.lua:474
+msgid "Reading the lobby..."
+msgstr "Lobi okunuyor..."
+
+#: features/lobbies/main.lua:476
+msgid "The lobby hasn't started a game yet."
+msgstr "Lobi henüz oyuna başlamadı."
+
+#: features/lobbies/main.lua:477
+msgid "No matching server yet, trying again..."
+msgstr "Uyan sunucu yok, tekrar deneniyor..."
+
+#: features/lobbies/main.lua:480
+#, c-format
+msgid "Guess: %d possible servers, narrowing down as the lobby changes..."
+msgstr "Tahmin: %d olası sunucu, lobi değiştikçe daralıyor..."
+
+#: features/lobbies/main.lua:482
+msgid "Guess: probably this server"
+msgstr "Tahmin: büyük ihtimalle bu sunucu"
+
+#: features/lobbies/main.lua:484
+msgid "Couldn't read the lobby."
+msgstr "Lobi okunamadı."
+
+#: features/lobbies/main.lua:486
+msgid "Try again"
+msgstr "Tekrar dene"
+
+#: features/lobbies/main.lua:500
+#, c-format
+msgid "...and %d more"
+msgstr "...ve %d tane daha"
+
+#: features/lobbies/main.lua:522 features/lobbies/main.lua:596
+#, c-format
+msgid "By %s"
+msgstr "Yapımcı: %s"
+
+#: features/lobbies/main.lua:523
+msgid "Workshop page"
+msgstr "Workshop sayfası"
+
+#: features/lobbies/main.lua:529
+msgid "Not in the list any more."
+msgstr "Artık listede yok."
+
+#: features/lobbies/main.lua:532 features/lobbies/main.lua:623
+msgid "Join"
+msgstr "Katıl"
+
+#: features/lobbies/main.lua:587
+msgid "(not started)"
+msgstr "(başlamadı)"
+
+#: features/lobbies/main.lua:589
+msgid "finale"
+msgstr "final"
+
+#: features/lobbies/main.lua:593
+msgid "addon"
+msgstr "eklenti"
+
+#: features/lobbies/main.lua:595
+msgid "A custom campaign: you need the same addon to join."
+msgstr "Özel kampanya: girmek için aynı eklenti gerekir."
+
+#: features/lobbies/main.lua:597
+msgid "Click to open its Workshop page."
+msgstr "Workshop sayfasını açmak için tıkla."
+
+#: features/lobbies/main.lua:611
+msgid "Official"
+msgstr "Resmi"
+
+#: features/lobbies/main.lua:612
+msgid "Community"
+msgstr "Topluluk"
+
+#: features/lobbies/main.lua:613
+msgid "Player's PC"
+msgstr "Oyuncu PC'si"
+
+#: features/lobbies/main.lua:617
+msgid "REDIRECT"
+msgstr "YÖNLENDİRME"
+
+#: features/lobbies/main.lua:618
+#, c-format
+msgid "Not a players' lobby: it sends everyone to one community server%s%s."
+msgstr "Oyuncu lobisi değil: herkesi tek bir topluluk sunucusuna gönderir%s%s."
+
+#: features/lobbies/main.lua:630
+msgid "Join this lobby?"
+msgstr "Bu lobiye katılınsın mı?"
+
+#: features/lobbies/main.lua:638
+#, c-format
+msgid "This lobby sends you to a community server%s%s,\nnot to a Valve server."
+msgstr "Bu lobi seni bir Valve sunucusuna değil,\nbir topluluk sunucusuna gönderir%s%s."
+
+#: features/lobbies/main.lua:641
+msgid "This game runs on a player's own PC, not on a Valve server."
+msgstr "Bu oyun bir Valve sunucusunda değil, bir oyuncunun kendi bilgisayarında çalışıyor."
+
+#: features/lobbies/main.lua:643
+msgid "This game runs on a community server, not on a Valve server.\nIt may have mods or plugins."
+msgstr "Bu oyun bir Valve sunucusunda değil, bir topluluk sunucusunda çalışıyor.\nModları ya da eklentileri olabilir."
+
+#: features/lobbies/main.lua:645
+msgid "Join anyway"
+msgstr "Yine de katıl"
+
+#: features/lobbies/main.lua:651
+msgid "Cancel"
+msgstr "İptal"
+
+#: features/lobbies/main.lua:662
+msgid "Refresh"
+msgstr "Yenile"
+
+#: features/lobbies/main.lua:667
+msgid "Nearby"
+msgstr "Yakın"
+
+#: features/lobbies/main.lua:667
+msgid "Far"
+msgstr "Uzak"
+
+#: features/lobbies/main.lua:667
+msgid "Worldwide"
+msgstr "Dünya çapında"
+
+#: features/lobbies/main.lua:675
+msgid "Searching..."
+msgstr "Aranıyor..."
+
+#: features/lobbies/main.lua:679
+#, c-format
+msgid "%d public lobbies, %d players in them, %s"
+msgstr "%d açık lobi, içlerinde %d oyuncu, %s"
+
+#: features/lobbies/main.lua:684
+#, c-format
+msgid "%s playing L4D2 now"
+msgstr "şu an %s kişi L4D2 oynuyor"
+
+#: features/lobbies/main.lua:688
+msgid "Official servers only"
+msgstr "Sadece resmi sunucular"
+
+#: features/lobbies/main.lua:690
+msgid "Valve's own servers. Off: also community (dedicated) servers and games hosted on a player's PC."
+msgstr "Valve'ın kendi sunucuları. Kapalıyken topluluk (dedicated) sunucuları ve bir oyuncunun bilgisayarında açılan oyunlar da gelir."
+
+#: features/lobbies/main.lua:698
+msgid "Hide full"
+msgstr "Dolu olanları gizle"
+
+#: features/lobbies/main.lua:700
+msgid "Hide not started"
+msgstr "Başlamamışları gizle"
+
+#: features/lobbies/main.lua:703
+msgid "campaign..."
+msgstr "kampanya..."
+
+#: features/lobbies/main.lua:723
+msgid "No public lobby matches. Try another range or fewer filters."
+msgstr "Uyan açık lobi yok. Başka bir mesafe ya da daha az filtre dene."
+
+#: features/lobbies/main.lua:728
+msgid "Mode"
+msgstr "Mod"
+
+#: features/lobbies/main.lua:729
+msgid "Difficulty"
+msgstr "Zorluk"
+
+#: features/lobbies/main.lua:730
+msgid "Players"
+msgstr "Oyuncular"
+
+#: features/lobbies/main.lua:731
+msgid "Server"
+msgstr "Sunucu"

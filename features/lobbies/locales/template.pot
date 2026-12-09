@@ -1,0 +1,359 @@
+# Translation template for the lobbies feature of L4D2 Tracker.
+#
+# To translate: copy this file to features\lobbies\locales\<code>.po (de.po, es.po, pt-BR.po...), fill in every msgstr,
+# put your language's name in X-Language-Name, then restart the tracker (or Settings > Appearance > Reload languages).
+# Keep %s, %d, %lld and \n exactly as they are, in the same order. An empty msgstr shows the English text.
+# Poedit (poedit.net) or any text editor that saves UTF-8 works.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: \n"
+"X-Language-Name: \n"
+"Last-Translator: \n"
+
+#: features/lobbies/main.lua:19
+msgid "Lobbies"
+msgstr ""
+
+#: features/lobbies/main.lua:32
+msgid "All modes"
+msgstr ""
+
+#: features/lobbies/main.lua:32 features/lobbies/main.lua:727
+msgid "Campaign"
+msgstr ""
+
+#: features/lobbies/main.lua:32
+msgid "Realism"
+msgstr ""
+
+#: features/lobbies/main.lua:32
+msgid "Versus"
+msgstr ""
+
+#: features/lobbies/main.lua:33
+msgid "Survival"
+msgstr ""
+
+#: features/lobbies/main.lua:33
+msgid "Scavenge"
+msgstr ""
+
+#: features/lobbies/main.lua:33 features/lobbies/main.lua:44
+msgid "Other"
+msgstr ""
+
+#: features/lobbies/main.lua:36
+msgid "Any difficulty"
+msgstr ""
+
+#: features/lobbies/main.lua:36
+msgid "Easy"
+msgstr ""
+
+#: features/lobbies/main.lua:36
+msgid "Normal"
+msgstr ""
+
+#: features/lobbies/main.lua:36
+msgid "Advanced"
+msgstr ""
+
+#: features/lobbies/main.lua:37
+msgid "Expert"
+msgstr ""
+
+#: features/lobbies/main.lua:44
+msgid "Mutation"
+msgstr ""
+
+#: features/lobbies/main.lua:79
+msgid "Unknown campaign"
+msgstr ""
+
+#: features/lobbies/main.lua:84
+#, c-format
+msgid "chapter %d"
+msgstr ""
+
+#: features/lobbies/main.lua:179
+msgid "The lobby search failed."
+msgstr ""
+
+#: features/lobbies/main.lua:345
+msgid "Joining the lobby through Steam..."
+msgstr ""
+
+#: features/lobbies/main.lua:380
+msgid "The probable server was right."
+msgstr ""
+
+#: features/lobbies/main.lua:380
+msgid "The probable server was wrong."
+msgstr ""
+
+#: features/lobbies/main.lua:388
+msgid "Who's playing in a lobby"
+msgstr ""
+
+#: features/lobbies/main.lua:391 features/lobbies/main.lua:441
+msgid "EXPERIMENTAL"
+msgstr ""
+
+#: features/lobbies/main.lua:392
+msgid "Lobbies: a lobby's probable server and who is on it. It is a guess and can be wrong."
+msgstr ""
+
+#: features/lobbies/main.lua:401
+msgid "The server didn't list its players."
+msgstr ""
+
+#: features/lobbies/main.lua:402
+msgid "Nobody listed yet (still connecting)."
+msgstr ""
+
+#: features/lobbies/main.lua:405
+msgid "Name"
+msgstr ""
+
+#: features/lobbies/main.lua:406
+msgid "Score"
+msgstr ""
+
+#: features/lobbies/main.lua:407
+msgid "On the server"
+msgstr ""
+
+#: features/lobbies/main.lua:428 features/lobbies/main.lua:457
+msgid "Needs the Steam API key (Settings > Steam)."
+msgstr ""
+
+#: features/lobbies/main.lua:429
+msgid "Unknown map (a custom campaign?)."
+msgstr ""
+
+#: features/lobbies/main.lua:430
+msgid "The lobby is gone."
+msgstr ""
+
+#: features/lobbies/main.lua:431
+msgid "Gave up after 15 minutes."
+msgstr ""
+
+#: features/lobbies/main.lua:439
+msgid "Who's playing"
+msgstr ""
+
+#: features/lobbies/main.lua:442
+msgid "Works out the lobby's server and asks it who is on it. It is a guess and can be wrong."
+msgstr ""
+
+#: features/lobbies/main.lua:445
+#, c-format
+msgid "| right %d of %d times"
+msgstr ""
+
+#: features/lobbies/main.lua:452
+msgid "Find who's playing"
+msgstr ""
+
+#: features/lobbies/main.lua:454
+msgid "Steam shows you in Left 4 Dead 2 while it runs."
+msgstr ""
+
+#: features/lobbies/main.lua:461
+#, c-format
+msgid "(still looking into %s)"
+msgstr ""
+
+#: features/lobbies/main.lua:468
+msgid "Stop"
+msgstr ""
+
+#: features/lobbies/main.lua:474
+msgid "Reading the lobby..."
+msgstr ""
+
+#: features/lobbies/main.lua:476
+msgid "The lobby hasn't started a game yet."
+msgstr ""
+
+#: features/lobbies/main.lua:477
+msgid "No matching server yet, trying again..."
+msgstr ""
+
+#: features/lobbies/main.lua:480
+#, c-format
+msgid "Guess: %d possible servers, narrowing down as the lobby changes..."
+msgstr ""
+
+#: features/lobbies/main.lua:482
+msgid "Guess: probably this server"
+msgstr ""
+
+#: features/lobbies/main.lua:484
+msgid "Couldn't read the lobby."
+msgstr ""
+
+#: features/lobbies/main.lua:486
+msgid "Try again"
+msgstr ""
+
+#: features/lobbies/main.lua:500
+#, c-format
+msgid "...and %d more"
+msgstr ""
+
+#: features/lobbies/main.lua:522 features/lobbies/main.lua:596
+#, c-format
+msgid "By %s"
+msgstr ""
+
+#: features/lobbies/main.lua:523
+msgid "Workshop page"
+msgstr ""
+
+#: features/lobbies/main.lua:529
+msgid "Not in the list any more."
+msgstr ""
+
+#: features/lobbies/main.lua:532 features/lobbies/main.lua:623
+msgid "Join"
+msgstr ""
+
+#: features/lobbies/main.lua:587
+msgid "(not started)"
+msgstr ""
+
+#: features/lobbies/main.lua:589
+msgid "finale"
+msgstr ""
+
+#: features/lobbies/main.lua:593
+msgid "addon"
+msgstr ""
+
+#: features/lobbies/main.lua:595
+msgid "A custom campaign: you need the same addon to join."
+msgstr ""
+
+#: features/lobbies/main.lua:597
+msgid "Click to open its Workshop page."
+msgstr ""
+
+#: features/lobbies/main.lua:611
+msgid "Official"
+msgstr ""
+
+#: features/lobbies/main.lua:612
+msgid "Community"
+msgstr ""
+
+#: features/lobbies/main.lua:613
+msgid "Player's PC"
+msgstr ""
+
+#: features/lobbies/main.lua:617
+msgid "REDIRECT"
+msgstr ""
+
+#: features/lobbies/main.lua:618
+#, c-format
+msgid "Not a players' lobby: it sends everyone to one community server%s%s."
+msgstr ""
+
+#: features/lobbies/main.lua:630
+msgid "Join this lobby?"
+msgstr ""
+
+#: features/lobbies/main.lua:638
+#, c-format
+msgid "This lobby sends you to a community server%s%s,\nnot to a Valve server."
+msgstr ""
+
+#: features/lobbies/main.lua:641
+msgid "This game runs on a player's own PC, not on a Valve server."
+msgstr ""
+
+#: features/lobbies/main.lua:643
+msgid "This game runs on a community server, not on a Valve server.\nIt may have mods or plugins."
+msgstr ""
+
+#: features/lobbies/main.lua:645
+msgid "Join anyway"
+msgstr ""
+
+#: features/lobbies/main.lua:651
+msgid "Cancel"
+msgstr ""
+
+#: features/lobbies/main.lua:662
+msgid "Refresh"
+msgstr ""
+
+#: features/lobbies/main.lua:667
+msgid "Nearby"
+msgstr ""
+
+#: features/lobbies/main.lua:667
+msgid "Far"
+msgstr ""
+
+#: features/lobbies/main.lua:667
+msgid "Worldwide"
+msgstr ""
+
+#: features/lobbies/main.lua:675
+msgid "Searching..."
+msgstr ""
+
+#: features/lobbies/main.lua:679
+#, c-format
+msgid "%d public lobbies, %d players in them, %s"
+msgstr ""
+
+#: features/lobbies/main.lua:684
+#, c-format
+msgid "%s playing L4D2 now"
+msgstr ""
+
+#: features/lobbies/main.lua:688
+msgid "Official servers only"
+msgstr ""
+
+#: features/lobbies/main.lua:690
+msgid "Valve's own servers. Off: also community (dedicated) servers and games hosted on a player's PC."
+msgstr ""
+
+#: features/lobbies/main.lua:698
+msgid "Hide full"
+msgstr ""
+
+#: features/lobbies/main.lua:700
+msgid "Hide not started"
+msgstr ""
+
+#: features/lobbies/main.lua:703
+msgid "campaign..."
+msgstr ""
+
+#: features/lobbies/main.lua:723
+msgid "No public lobby matches. Try another range or fewer filters."
+msgstr ""
+
+#: features/lobbies/main.lua:728
+msgid "Mode"
+msgstr ""
+
+#: features/lobbies/main.lua:729
+msgid "Difficulty"
+msgstr ""
+
+#: features/lobbies/main.lua:730
+msgid "Players"
+msgstr ""
+
+#: features/lobbies/main.lua:731
+msgid "Server"
+msgstr ""
+

@@ -1,7 +1,7 @@
-# L4D2 Player Tracker translation template.
+# Translation template for L4D2 Tracker.
 #
 # To translate: copy this file to locales\<code>.po (de.po, es.po, pt-BR.po...), fill in every msgstr,
-# put your language's name in X-Language-Name, then Settings > Appearance > Reload languages.
+# put your language's name in X-Language-Name, then restart the tracker (or Settings > Appearance > Reload languages).
 # Keep %s, %d, %lld and \n exactly as they are, in the same order. An empty msgstr shows the English text.
 # Poedit (poedit.net) or any text editor that saves UTF-8 works.
 msgid ""
@@ -10,348 +10,6 @@ msgstr ""
 "Language: \n"
 "X-Language-Name: \n"
 "Last-Translator: \n"
-
-#: src/features/lobbies/lobbies.cpp:14
-msgid "All modes"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:14 src/features/lobbies/lobbies.cpp:471 src/main.cpp:931 src/main.cpp:1321
-msgid "Campaign"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:14
-msgid "Realism"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:14
-msgid "Versus"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:14
-msgid "Survival"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:14
-msgid "Scavenge"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:14 src/features/lobbies/lobbies.cpp:22
-msgid "Other"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:16
-msgid "Any difficulty"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:16
-msgid "Easy"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:16
-msgid "Normal"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:16
-msgid "Advanced"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:16
-msgid "Expert"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:22
-msgid "Mutation"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:35
-msgid "Unknown campaign"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:38
-#, c-format
-msgid "chapter %d"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:55
-msgid "The server didn't list its players."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:59
-msgid "Nobody listed yet (still connecting)."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:64
-msgid "Name"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:65
-msgid "Score"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:66
-msgid "On the server"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:95
-msgid "Lobbies"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:125
-msgid "The probable server was right."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:125
-msgid "The probable server was wrong."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:136
-msgid "Who's playing in a lobby"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:138 src/features/lobbies/lobbies.cpp:225
-msgid "EXPERIMENTAL"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:140
-msgid "Lobbies: a lobby's probable server and who is on it. It is a guess and can be wrong."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:223
-msgid "Who's playing"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:227
-msgid "Works out the lobby's server and asks it who is on it. It is a guess and can be wrong."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:230
-#, c-format
-msgid "| right %d of %d times"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:237
-msgid "Find who's playing"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:240
-msgid "Steam shows you in Left 4 Dead 2 while it runs."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:243 src/features/lobbies/lobbies.cpp:275
-msgid "Needs the Steam API key (Settings > Steam)."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:247
-#, c-format
-msgid "(still looking into %s)"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:253
-msgid "Stop"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:263
-msgid "Reading the lobby..."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:265
-msgid "The lobby hasn't started a game yet."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:266
-msgid "No matching server yet, trying again..."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:269
-#, c-format
-msgid "Guess: %d possible servers, narrowing down as the lobby changes..."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:272
-msgid "Guess: probably this server"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:276
-msgid "Unknown map (a custom campaign?)."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:277
-msgid "The lobby is gone."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:278
-msgid "Gave up after 15 minutes."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:279
-msgid "Couldn't read the lobby."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:283
-msgid "Try again"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:301
-#, c-format
-msgid "...and %d more"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:308
-msgid "Joining the lobby through Steam..."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:338 src/features/lobbies/lobbies.cpp:512
-#, c-format
-msgid "By %s"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:339
-msgid "Workshop page"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:344
-msgid "Not in the list any more."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:348 src/features/lobbies/lobbies.cpp:540
-msgid "Join"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:372
-msgid "Refresh"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:375
-msgid "Nearby"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:375
-msgid "Far"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:375
-msgid "Worldwide"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:384
-msgid "Searching..."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:388
-#, c-format
-msgid "%d public lobbies, %d players in them, %s"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:393
-#, c-format
-msgid "%s playing L4D2 now"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:397
-msgid "Official servers only"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:399
-msgid "Valve's own servers. Off: also community (dedicated) servers and games hosted on a player's PC."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:407
-msgid "Hide full"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:409
-msgid "Hide not started"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:412
-msgid "campaign..."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:467
-msgid "No public lobby matches. Try another range or fewer filters."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:472 src/main.cpp:1760
-msgid "Mode"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:473
-msgid "Difficulty"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:474 src/main.cpp:1325 src/main.cpp:2015
-msgid "Players"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:475 src/main.cpp:1322 src/main.cpp:1526
-msgid "Server"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:504
-msgid "(not started)"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:505
-msgid "finale"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:508
-msgid "addon"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:511
-msgid "A custom campaign: you need the same addon to join."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:513
-msgid "Click to open its Workshop page."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:527
-msgid "Official"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:528
-msgid "Community"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:529
-msgid "Player's PC"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:533
-msgid "REDIRECT"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:535
-#, c-format
-msgid "Not a players' lobby: it sends everyone to one community server%s%s."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:556 src/features/lobbies/lobbies.cpp:557
-msgid "Join this lobby?"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:560
-#, c-format
-msgid "This lobby sends you to a community server%s%s,\nnot to a Valve server."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:563
-msgid "This game runs on a player's own PC, not on a Valve server."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:565
-msgid "This game runs on a community server, not on a Valve server.\nIt may have mods or plugins."
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:567
-msgid "Join anyway"
-msgstr ""
-
-#: src/features/lobbies/lobbies.cpp:572
-msgid "Cancel"
-msgstr ""
 
 #: src/hud.cpp:35
 msgid "TRUSTED"
@@ -468,6 +126,14 @@ msgstr ""
 
 #: src/hud.cpp:397 src/main.cpp:587
 msgid "NEW"
+msgstr ""
+
+#: src/luahost.cpp:381 src/main.cpp:1936
+msgid "This feature stopped because of an error in its script:"
+msgstr ""
+
+#: src/luahost.cpp:386 src/main.cpp:1940
+msgid "Start it again"
 msgstr ""
 
 #: src/main.cpp:130
@@ -781,6 +447,10 @@ msgstr ""
 msgid "Games are recorded from this version on."
 msgstr ""
 
+#: src/main.cpp:931 src/main.cpp:1321
+msgid "Campaign"
+msgstr ""
+
 #: src/main.cpp:932 src/main.cpp:1323
 msgid "When"
 msgstr ""
@@ -927,11 +597,11 @@ msgstr ""
 msgid "%d / %d players"
 msgstr ""
 
-#: src/main.cpp:1241 src/main.cpp:1868
+#: src/main.cpp:1241 src/main.cpp:1973
 msgid "Export CSV"
 msgstr ""
 
-#: src/main.cpp:1249 src/main.cpp:1404 src/main.cpp:2015
+#: src/main.cpp:1249 src/main.cpp:1404 src/main.cpp:2127
 msgid "Games"
 msgstr ""
 
@@ -952,8 +622,16 @@ msgstr ""
 msgid "YOU"
 msgstr ""
 
+#: src/main.cpp:1322 src/main.cpp:1526
+msgid "Server"
+msgstr ""
+
 #: src/main.cpp:1324
 msgid "Length"
+msgstr ""
+
+#: src/main.cpp:1325 src/main.cpp:2127
+msgid "Players"
 msgstr ""
 
 #: src/main.cpp:1350
@@ -1075,7 +753,7 @@ msgstr ""
 msgid "Features"
 msgstr ""
 
-#: src/main.cpp:1563 src/main.cpp:1864
+#: src/main.cpp:1563 src/main.cpp:1969
 msgid "Data"
 msgstr ""
 
@@ -1239,6 +917,10 @@ msgstr ""
 msgid "Pop up on events"
 msgstr ""
 
+#: src/main.cpp:1760
+msgid "Mode"
+msgstr ""
+
 #: src/main.cpp:1761
 msgid "Top left"
 msgstr ""
@@ -1299,131 +981,187 @@ msgstr ""
 msgid "Open features folder"
 msgstr ""
 
-#: src/main.cpp:1812
+#: src/main.cpp:1810
+msgid "To add a feature, put its folder in there and restart the tracker."
+msgstr ""
+
+#: src/main.cpp:1814
 msgid "No features installed."
 msgstr ""
 
-#: src/main.cpp:1820
+#: src/main.cpp:1829
 msgid "On"
 msgstr ""
 
-#: src/main.cpp:1821
+#: src/main.cpp:1830
 msgid "Feature"
 msgstr ""
 
-#: src/main.cpp:1822
+#: src/main.cpp:1831
 msgid "Description"
 msgstr ""
 
-#: src/main.cpp:1843
-msgid "needs a newer tracker"
+#: src/main.cpp:1863
+msgid "stopped: an error in its script"
 msgstr ""
 
-#: src/main.cpp:1855
+#: src/main.cpp:1871 src/main.cpp:1872 src/main.cpp:1899
+msgid "Allow its programs?"
+msgstr ""
+
+#: src/main.cpp:1877
+#, c-format
+msgid "%s runs these programs from its folder:"
+msgstr ""
+
+#: src/main.cpp:1880
+msgid "Scripts can only do what the tracker lets them, programs can do anything a\nprogram on your PC can. Allow them only if you trust whoever made this feature.\nIf a program changes, the tracker asks you again."
+msgstr ""
+
+#: src/main.cpp:1884
+msgid "Allow and turn on"
+msgstr ""
+
+#: src/main.cpp:1892
+msgid "Cancel"
+msgstr ""
+
+#: src/main.cpp:1905
+msgid "What it can do:"
+msgstr ""
+
+#: src/main.cpp:1911
+#, c-format
+msgid "Connect to %s"
+msgstr ""
+
+#: src/main.cpp:1915
+msgid "Ask game servers about themselves and who is on them"
+msgstr ""
+
+#: src/main.cpp:1922
+#, c-format
+msgid "Run programs: %s"
+msgstr ""
+
+#: src/main.cpp:1923
+msgid "Programs aren't limited like scripts. You allow them when you turn the feature on."
+msgstr ""
+
+#: src/main.cpp:1926
+msgid "Nothing outside the tracker"
+msgstr ""
+
+#: src/main.cpp:1931
 msgid "Turn it on to change its settings."
 msgstr ""
 
-#: src/main.cpp:1865
+#: src/main.cpp:1955
+#, c-format
+msgid "Script log (%d)"
+msgstr ""
+
+#: src/main.cpp:1970
 #, c-format
 msgid "Database: %s"
 msgstr ""
 
-#: src/main.cpp:1866
+#: src/main.cpp:1971
 msgid "Open folder"
 msgstr ""
 
-#: src/main.cpp:1870
+#: src/main.cpp:1975
 msgid "Back up notes (JSON)"
 msgstr ""
 
-#: src/main.cpp:1872
+#: src/main.cpp:1977
 msgid "Restore backup..."
 msgstr ""
 
-#: src/main.cpp:1874
+#: src/main.cpp:1979
 msgid "Avatars"
 msgstr ""
 
-#: src/main.cpp:1882
+#: src/main.cpp:1987
 #, c-format
 msgid "%d avatars, %.1f MB"
 msgstr ""
 
-#: src/main.cpp:1884
+#: src/main.cpp:1989
 msgid "30 days"
 msgstr ""
 
-#: src/main.cpp:1884
+#: src/main.cpp:1989
 msgid "90 days"
 msgstr ""
 
-#: src/main.cpp:1884
+#: src/main.cpp:1989
 msgid "180 days"
 msgstr ""
 
-#: src/main.cpp:1884
+#: src/main.cpp:1989
 msgid "1 year"
 msgstr ""
 
-#: src/main.cpp:1884
+#: src/main.cpp:1989
 msgid "Forever"
 msgstr ""
 
-#: src/main.cpp:1889
+#: src/main.cpp:1994
 msgid "Keep avatars of players you haven't seen for"
 msgstr ""
 
-#: src/main.cpp:1894
+#: src/main.cpp:1999
 msgid "Friends and players you marked keep theirs. Removed ones download again when needed."
 msgstr ""
 
-#: src/main.cpp:1898
+#: src/main.cpp:2003
 msgid "L4D2 Player Tracker"
 msgstr ""
 
-#: src/main.cpp:1899
+#: src/main.cpp:2004
 #, c-format
 msgid "Version %s"
 msgstr ""
 
-#: src/main.cpp:1900
+#: src/main.cpp:2005
 msgid "Remembers the players you meet in Left 4 Dead 2."
 msgstr ""
 
-#: src/main.cpp:1901
+#: src/main.cpp:2006
 msgid "Open source under the MIT license. Not affiliated with or endorsed by Valve."
 msgstr ""
 
-#: src/main.cpp:1974
+#: src/main.cpp:2080
 msgid "<< Player"
 msgstr ""
 
-#: src/main.cpp:1974
+#: src/main.cpp:2080
 msgid ">> Player"
 msgstr ""
 
-#: src/main.cpp:1978
+#: src/main.cpp:2084
 msgid "Show / hide the player panel"
 msgstr ""
 
-#: src/main.cpp:1980
+#: src/main.cpp:2086
 #, c-format
 msgid "Current game (%d)"
 msgstr ""
 
-#: src/main.cpp:1986
+#: src/main.cpp:2092
 msgid "History"
 msgstr ""
 
-#: src/main.cpp:1998
+#: src/main.cpp:2110
 msgid "Settings"
 msgstr ""
 
-#: src/main.cpp:2015
+#: src/main.cpp:2127
 msgid "Chat log"
 msgstr ""
 
-#: src/main.cpp:2036
+#: src/main.cpp:2148
 msgid "Activity"
 msgstr ""
 
