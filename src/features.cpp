@@ -19,6 +19,11 @@ std::string FeatureInfo::Name() const {
 
 std::string FeatureInfo::Description() const { return Localized(*this, "description"); }
 
+std::vector<Feature*>& FeatureRegistry() {
+    static std::vector<Feature*> features;   // filled before main() by REGISTER_FEATURE
+    return features;
+}
+
 std::string LoadFeatures(const std::string& dir, std::vector<FeatureInfo>& out) {
     out.clear();
     std::string problems;
@@ -47,14 +52,10 @@ std::string LoadFeatures(const std::string& dir, std::vector<FeatureInfo>& out) 
             problems += (problems.empty() ? "" : "\n") + Narrow(fd.cFileName) + "\\feature.ini: no id = ...";
             continue;
         }
+        for (Feature* impl : FeatureRegistry())
+            if (f.id == impl->Id()) f.impl = impl;
         out.push_back(std::move(f));
     } while (FindNextFileW(h, &fd));
     FindClose(h);
     return problems;
-}
-
-const FeatureInfo* FindFeature(const std::vector<FeatureInfo>& features, const std::string& id) {
-    for (const FeatureInfo& f : features)
-        if (f.id == id) return &f;
-    return nullptr;
 }

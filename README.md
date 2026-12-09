@@ -23,13 +23,14 @@ It **never touches the game's memory and injects nothing**. It connects to the g
   events. Shown only while the game is in front. *Pop up on events* mode keeps it hidden until something happens.
 - **Joining a server:** the server's name, address and map show up while the map is still loading, so you can
   leave before you're in.
-- **Server tools** (optional, Settings > Features):
+- **Block server:** adds a Windows Firewall rule for that machine (Windows asks first), so Quick Match can't
+  put you there again; landing on a blocked server anyway disconnects you right away.
+- **Optional features** (Settings > Features, see [Features](#features)):
   - **Lobbies:** the *public* lobbies the game's own "find a game" sees, with campaign, chapter, mode, difficulty,
     players and server type (Official / Community / Player's PC). Private and friends-only games are never listed,
     and **Join** goes through the lobby (`steam://joinlobby`) like Quick Match does, so you never walk into
     someone's private game. Lobbies that funnel everyone to one community server are marked **REDIRECT**.
-  - **Block server:** adds a Windows Firewall rule for that machine (Windows asks first), so Quick Match can't
-    put you there again; landing on a blocked server anyway disconnects you right away.
+    *Who's playing* (experimental) guesses a lobby's server and lists who is on it.
 - **Themes and languages:** the built-in *Source* theme and English, plus any `themes\*.ini` and `locales\*.po` (Turkish included). See [Customizing](#customizing).
 - Tray icon, hotkeys (Insert: window, F10: HUD; both can be changed), borderless window that stays above the game.
 
@@ -55,7 +56,7 @@ build.bat
 `build.bat` needs Visual Studio 2022 with the C++ desktop workload. It builds:
 
 - `bin\l4d2-tracker.exe` (64-bit): the app
-- `bin\features\server-tools\l4d2-lobbies.exe` (32-bit): the lobby search helper. It loads the game's own 32-bit `bin\steam_api.dll`,
+- `bin\features\lobbies\l4d2-lobbies.exe` (32-bit): the lobby search helper. It loads the game's own 32-bit `bin\steam_api.dll`,
   so nothing from the Steamworks SDK is shipped. It only reads; while it runs (a few seconds) Steam sees it as
   Left 4 Dead 2.
 - `bin\themes\`, `bin\locales\`, `bin\features\`: copied from the folders of the same name
@@ -73,12 +74,13 @@ Dependencies are in `third_party` ([Dear ImGui](https://github.com/ocornut/imgui
 | `src/steam.*` | Steam Web API (profiles, bans, friends), avatars |
 | `src/gamedata.*`, `src/vpk.*`, `src/vtf.*` | campaign names and pictures, read from the game files |
 | `src/hud.*` | the mini HUD overlay window |
-| `src/lobbies.*`, `src/helper/lobbies.cpp` | lobby browser and its 32-bit helper |
 | `src/firewall.*` | firewall rules for blocked servers |
 | `src/theme.*`, `themes/` | themes |
 | `src/i18n.*`, `locales/`, `tools/make-pot.ps1` | translations |
-| `src/features.*`, `features/` | optional features |
+| `src/app.h` | the app's state and the UI helpers features can use |
 | `src/main.cpp` | window and UI |
+| `src/features.*` | optional features: loading, on / off |
+| `src/features/lobbies/`, `features/lobbies/` | the lobbies feature: browser, *who's playing*, 32-bit helper |
 
 ## Customizing
 
@@ -88,7 +90,7 @@ Everything optional sits in folders next to the exe, so it can be added without 
 l4d2-tracker.exe
 themes\     _template.ini, default.ini, goldsrc.ini, ...   (Source is built in)
 locales\    template.pot, tr.po, ...                       (English is built in)
-features\   server-tools\feature.ini + l4d2-lobbies.exe
+features\   lobbies\feature.ini + l4d2-lobbies.exe
 ```
 
 ### Themes
@@ -112,9 +114,16 @@ from it (Poedit: *Translation > Update from POT file*, or `msgmerge --update loc
 
 ### Features
 
-Each optional feature is a folder in `features\` with a `feature.ini` (`id`, `name`, `description`, and
-translated `name.<code>` / `description.<code>`) and its files. Delete the folder and the feature is gone; the
-tracker offers the ones it finds and turns them on by `id`.
+Each optional feature is a package you can add or remove: a folder in `features\` next to the exe, with a
+`feature.ini` (`id`, `name`, `description`, and translated `name.<code>` / `description.<code>`) and its
+files. Delete the folder and the feature is gone (its tab, settings and background work); put it back and it is
+offered again. Turn it on and off in Settings > Features.
+
+Its code is in `src\features\<id>\`: one class derived from `Feature` (`src/features.h`), registered with
+`REGISTER_FEATURE`. It can add a tab, a settings section and a once-a-second update, and uses the app's state
+and helpers from `src/app.h`. `build.bat` builds every folder in `src\features\` into the exe, and runs its
+`build-files.bat` if it has one (the lobbies feature builds its helper that way). Settings go into
+`config.ini` as `<id>.<name>=...`. `src/features/lobbies` is the example to copy.
 
 Pull requests with themes, translations and features are welcome.
 
@@ -144,6 +153,6 @@ restarts, or you're out for more than 2 minutes. "Games together" counts these.
 
 Left 4 Dead 2'de karşılaştığın oyuncuları kaydeden küçük bir Windows uygulaması. Oyuna inject yapmaz ve belleğine
 dokunmaz; oyunun kendi konsoluna (`-netconport 2121`) bağlanıp `status` çıktısını okur. Kurulum: başlatma
-seçeneklerine `-netconport 2121` ekle, `l4d2-tracker.exe`'yi çalıştır. İsteğe bağlı *Server tools*
-(Settings > Features) sadece herkese açık lobileri listeleyen bir lobi tarayıcısı ve sunucu engelleme ekler.
+seçeneklerine `-netconport 2121` ekle, `l4d2-tracker.exe`'yi çalıştır. İsteğe bağlı *Lobiler*
+paketi (Settings > Features) sadece herkese açık lobileri listeleyen bir lobi tarayıcısı ekler.
 Derlemek için `build.bat` (Visual Studio 2022).

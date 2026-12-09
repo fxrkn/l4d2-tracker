@@ -3,6 +3,17 @@
 
 #include <fstream>
 
+// Settings of the old "server tools" feature, now the lobbies feature's.
+static const char* OldFeatureKey(const std::string& key) {
+    if (key == "server_tools") return "lobbies.enabled";
+    if (key == "lobby_distance") return "lobbies.distance";
+    if (key == "lobby_official_only") return "lobbies.official_only";
+    if (key == "finder_enabled") return "lobbies.finder";
+    if (key == "finder_checks") return "lobbies.finder_checks";
+    if (key == "finder_hits") return "lobbies.finder_hits";
+    return nullptr;
+}
+
 bool LoadConfig(const std::string& path, Config& cfg) {
     std::ifstream in(Widen(path));
     if (!in) return false;
@@ -23,16 +34,17 @@ bool LoadConfig(const std::string& path, Config& cfg) {
         else if (key == "detail_open") cfg.detailOpen = val == "1";
         else if (key == "theme") {
             // Older versions saved a number
-            if (val == "0") cfg.theme = "Default";
-            else if (val == "1") cfg.theme = "Source";
+            if (val == "0" || val == "1") cfg.theme = "Source";
             else if (val == "2") cfg.theme = "GoldSrc";
             else if (!val.empty()) cfg.theme = val;
         }
         else if (key == "language") cfg.language = val.empty() ? "en" : val;
         else if (key == "auto_leave_blocked") cfg.autoLeaveBlocked = val == "1";
-        else if (key == "server_tools") cfg.serverTools = val == "1";
-        else if (key == "lobby_distance") cfg.lobbyDistance = atoi(val.c_str());
-        else if (key == "lobby_official_only") cfg.lobbyOfficialOnly = val == "1";
+        else if (key == "avatar_days") cfg.avatarDays = atoi(val.c_str());
+        else if (key.find('.') != std::string::npos) cfg.features[key] = val;   // a feature's setting
+        else if (const char* renamed = OldFeatureKey(key)) {
+            if (!cfg.features.count(renamed)) cfg.features[renamed] = val;
+        }
         else if (key == "main_hotkey" || key == "insert_hotkey") cfg.mainHotkey = val == "1";
         else if (key == "main_key") cfg.mainKey = (unsigned)atoi(val.c_str());
         else if (key == "main_key_mods") cfg.mainKeyMods = (unsigned)atoi(val.c_str());
@@ -54,12 +66,12 @@ bool LoadConfig(const std::string& path, Config& cfg) {
     cfg.hudKeyMods &= 7;
     if (cfg.hudCorner < 0 || cfg.hudCorner > 3) cfg.hudCorner = 1;
     if (cfg.hudMode < 0 || cfg.hudMode > 1) cfg.hudMode = 0;
-    if (cfg.lobbyDistance < 1 || cfg.lobbyDistance > 3) cfg.lobbyDistance = 1;
     if (cfg.hudOpacity < 0.0f || cfg.hudOpacity > 1.0f) cfg.hudOpacity = 0.70f;
     if (cfg.hudEventSeconds < 3 || cfg.hudEventSeconds > 300) cfg.hudEventSeconds = 20;
     if (cfg.hudMaxEvents < 1 || cfg.hudMaxEvents > 30) cfg.hudMaxEvents = 8;
     if (cfg.netconPort <= 0 || cfg.netconPort > 65535) cfg.netconPort = 2121;
     if (cfg.pollSeconds < 2) cfg.pollSeconds = 2;
+    if (cfg.avatarDays < 0) cfg.avatarDays = 0;
     return true;
 }
 
@@ -77,17 +89,14 @@ bool SaveConfig(const std::string& path, const Config& cfg) {
         << "# Left 4 Dead 2 folder for map names and pictures (empty: found through Steam)\n"
         << "game_dir=" << cfg.gameDir << "\n"
         << "detail_open=" << (cfg.detailOpen ? 1 : 0) << "\n"
+        << "# Avatars of players not seen for this many days are removed (0: keep all)\n"
+        << "avatar_days=" << cfg.avatarDays << "\n"
         << "# Theme name: Source (built in) or one from the themes folder\n"
         << "theme=" << cfg.theme << "\n"
         << "# Language: en (built in) or the name of a file in the locales folder (tr for tr.po)\n"
         << "language=" << cfg.language << "\n"
-        << "# Optional server tools (lobby browser, server block list)\n"
-        << "server_tools=" << (cfg.serverTools ? 1 : 0) << "\n"
         << "# Disconnect right away from servers on your block list\n"
         << "auto_leave_blocked=" << (cfg.autoLeaveBlocked ? 1 : 0) << "\n"
-        << "# Lobby search range: 1 nearby, 2 far, 3 worldwide\n"
-        << "lobby_distance=" << cfg.lobbyDistance << "\n"
-        << "lobby_official_only=" << (cfg.lobbyOfficialOnly ? 1 : 0) << "\n"
         << "# Hotkeys: Windows virtual-key code, modifiers 1 Alt, 2 Ctrl, 4 Shift (change them in the app)\n"
         << "main_hotkey=" << (cfg.mainHotkey ? 1 : 0) << "\n"
         << "main_key=" << cfg.mainKey << "\n"
@@ -105,5 +114,24 @@ bool SaveConfig(const std::string& path, const Config& cfg) {
         << "hud_show_chat=" << (cfg.hudShowChat ? 1 : 0) << "\n"
         << "hud_event_seconds=" << cfg.hudEventSeconds << "\n"
         << "hud_max_events=" << cfg.hudMaxEvents << "\n";
+    if (!cfg.features.empty()) {
+        out << "# Optional features (the features folder): <feature>.enabled turns one on, the rest are its settings\n";
+        for (const auto& [key, val] : cfg.features) out << key << "=" << val << "\n";
+    }
     return (bool)out;
+}
+
+std::string Config::Get(const std::string& key, const std::string& def) const {
+    auto it = features.find(key);
+    return it != features.end() ? it->second : def;
+}
+
+int Config::GetInt(const std::string& key, int def) const {
+    auto it = features.find(key);
+    return it != features.end() && !it->second.empty() ? atoi(it->second.c_str()) : def;
+}
+
+bool Config::GetBool(const std::string& key, bool def) const {
+    auto it = features.find(key);
+    return it != features.end() && !it->second.empty() ? it->second == "1" : def;
 }

@@ -1,4 +1,4 @@
-# Makes locales\template.pot: every text in src\*.cpp wrapped in T("...") or N_("...").
+# Makes locales\template.pot: every text in src\**\*.cpp (features included) wrapped in T("...") or N_("...").
 # Run it after changing UI texts:   powershell -ExecutionPolicy Bypass -File tools\make-pot.ps1
 # Then update a translation with Poedit (Translation > Update from POT file) or msgmerge:
 #   msgmerge --update locales\tr.po locales\template.pot
@@ -15,7 +15,7 @@ function Get-Text([string]$pieces) {
     return $out
 }
 
-foreach ($file in Get-ChildItem -Path (Join-Path $root 'src') -Filter *.cpp | Sort-Object Name) {
+foreach ($file in Get-ChildItem -Path (Join-Path $root 'src') -Filter *.cpp -Recurse | Sort-Object FullName) {   # features too
     $text = [IO.File]::ReadAllText($file.FullName)
     foreach ($m in [regex]::Matches($text, $pattern)) {
         $s = Get-Text $m.Groups[1].Value
@@ -23,7 +23,7 @@ foreach ($file in Get-ChildItem -Path (Join-Path $root 'src') -Filter *.cpp | So
         if ($hash -ge 0) { $s = $s.Substring(0, $hash) }   # "Label##id": only the label is translated
         if ($s -notmatch '[A-Za-z]') { continue }
         $line = ($text.Substring(0, $m.Index) -split "`n").Count
-        $ref = "src/$($file.Name):$line"
+        $ref = $file.FullName.Substring($root.Length + 1).Replace('\', '/') + ":$line"
         if ($entries.Contains($s)) { $entries[$s] += " $ref" } else { $entries[$s] = $ref }
     }
 }

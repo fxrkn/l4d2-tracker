@@ -25,18 +25,10 @@
 #include <unordered_map>
 #include <vector>
 
-#include "config.h"
-#include "db.h"
-#include "features.h"
+#include "app.h"
 #include "firewall.h"
-#include "gamedata.h"
-#include "hud.h"
 #include "i18n.h"
-#include "lobbies.h"
 #include "theme.h"
-#include "netcon.h"
-#include "steam.h"
-#include "tracker.h"
 #include "util.h"
 
 // ---------------------------------------------------------------- D3D11 plumbing (from the ImGui example)
@@ -51,7 +43,7 @@ static HWND g_hwnd = nullptr;
 static const int kHotkeyId = 1;      // main window (Insert by default)
 static const int kHudHotkeyId = 2;   // mini HUD (F10 by default)
 
-static double NowSec() { return (double)GetTickCount64() / 1000.0; }
+double NowSec() { return (double)GetTickCount64() / 1000.0; }
 
 // Borderless window: the title bar is drawn by ImGui; WM_NCHITTEST uses these (client pixels).
 static float g_scale = 1.0f;
@@ -99,148 +91,13 @@ static void CleanupDeviceD3D() {
     if (g_device) { g_device->Release(); g_device = nullptr; }
 }
 
-// ---------------------------------------------------------------- App state
-
-struct LobbyRow {
-    LobbyPlayer lobby;
-    PlayerInfo info;
-    int64_t previousSeen = 0;
-    std::string otherName;   // the name they used before this one, if any
-};
-
-struct GameMember {
-    GamePlayer gp;
-    PlayerInfo info;
-};
-
-// Map / campaign pictures decoded from the game's own VTF files.
-struct Picture {
-    ID3D11ShaderResourceView* srv = nullptr;
-    int w = 0, h = 0;
-};
-
-struct App {
-    ~App() {
-        for (auto& [path, pic] : pictures)
-            if (pic.srv) pic.srv->Release();
-    }
-
-    Config cfg;
-    std::string dataDir, cfgPath, dbPath;
-    Db db;
-    SteamFetcher fetcher;
-    AvatarCache avatars;
-    Netcon netcon;
-    std::unique_ptr<Tracker> tracker;
-
-    // Game files (campaign names, pictures), loaded in the background at startup
-    GameData gameData;
-    std::thread gameDataThread;
-    std::atomic<bool> gameDataReady{false};
-    bool netconStarted = false;
-    std::unordered_map<std::string, Picture> pictures;   // srv null = not in the game files
-    int pictureBudget = 0;                                // decodes allowed this frame
-
-    // Games tab
-    std::vector<GameRow> games;
-    int64_t selectedGame = 0;
-    bool gameFound = false;
-    GameRow game;
-    std::vector<GameMember> gameMembers;
-    std::vector<ChatEntry> gameChat;
-    int switchTab = 0;   // tab to select on the next frame: 1 games, 2 players, 3 chat log, 4 settings
-    GameRow currentGame;
-    bool currentGameFound = false;
-    std::string friendsStatus;
-
-    // Cached data, refreshed from the database once a second
-    double nextRefresh = 0;
-    LobbyState lobby;
-    std::vector<LobbyRow> lobbyRows;
-    std::vector<PlayerInfo> history;
-    std::vector<int> historyView;
-    bool historyViewDirty = true;
-    std::string fetchError;
-    std::vector<TrackerEvent> events;
-    std::vector<ChatEntry> chat;
-    char chatSearchBuf[128] = {};
-    uint64_t selfId = 0;
-
-    // Mini HUD
-    Hud hud;
-    HudFrame hudFrame;
-    double nextHudRefresh = 0;
-    bool settingsTabOpen = false;
-    double saveConfigAt = 0;
-
-    // Hotkey rebinding: -1 idle, 0 main window, 1 HUD
-    int capturingKey = -1;
-    bool keyHeldAtCapture[256] = {};
-    bool hotkeyFailed[2] = {};
-
-    int chatLimit = 500;
-
-    // Selection / detail panel
-    uint64_t selected = 0;
-    bool detailFound = false;
-    PlayerInfo detail;
-    std::vector<GameRow> detailGames;
-    std::vector<Encounter> detailEncounters;   // from before games were tracked
-    std::vector<NameEntry> detailNames;
-    std::vector<ChatEntry> detailChat;
-    char noteBuf[4096] = {};
-    char tagsBuf[256] = {};
-
-    char searchBuf[128] = {};
-
-    // Settings being edited
-    char keyBuf[128] = {};
-    char pwBuf[128] = {};
-    int portEdit = 2121;
-    int pollEdit = 5;
-    bool topmostEdit = true;
-    bool showKey = false;
-    char gameDirBuf[MAX_PATH] = {};
-
-    std::string toast;
-    double toastUntil = 0;
-    std::string themeProblems;   // theme files that couldn't be read
-    std::string localeProblems;  // language files that couldn't be read
-    std::vector<FeatureInfo> features;   // found in the features folder (read at startup)
-    std::string featureProblems;
-    std::string serverToolsDir;  // features\server-tools, empty if not installed
-    int settingsPage = 0;
-
-    // Blocked servers
-    std::vector<BlockedServer> blocked;
-    std::atomic<int> firewallBusy{0};          // firewall changes still running (waiting for UAC / netsh)
-    std::mutex asyncMu;
-    std::vector<std::string> asyncToasts;      // messages from background threads
-    std::atomic<int64_t> lastAutoLeave{0};
-    int64_t leftGameId = 0;
-
-    // Lobby browser (server tools)
-    LobbyBrowser lobbyBrowser;
-    std::vector<LobbyInfo> lobbies;
-    int64_t lobbiesAt = 0;
-    std::string lobbyError;
-    int lobbyMode = 0;            // index into kLobbyModes
-    int lobbyDifficulty = 0;      // index into kLobbyDifficulties
-    bool lobbyHideFull = true;
-    bool lobbyHideMenu = false;
-    char lobbySearch[64] = {};
-    double lobbyLastTry = -1000;
-    LobbyInfo gatewayConfirm;     // lobby waiting for "join anyway" (id 0: none)
-};
+// ---------------------------------------------------------------- App state (app.h)
 
 static App* g_app = nullptr;
 
-// Server tools: turned on in Settings and installed (features\server-tools).
-static bool ServerTools(const App& a) { return a.cfg.serverTools && !a.serverToolsDir.empty(); }
+float S(float v) { return v * g_scale; }
 
-static float S(float v) { return v * g_scale; }
-
-static void Toast(App& a, const std::string& text) {
+void Toast(App& a, const std::string& text) {
     a.toast = text;
     a.toastUntil = NowSec() + 3.0;
 }
@@ -280,7 +137,7 @@ static void StartNetcon(App& a) {
                        if (!a.tracker->OnConsoleLine(line, cut)) return;
                        // Joining a server: ask for `status` every second so its name shows before the map loads.
                        a.netcon.PollFastFor(60);
-                       if (!ServerTools(a) || !a.cfg.autoLeaveBlocked) return;
+                       if (!a.cfg.autoLeaveBlocked) return;
                        LobbyState l = a.tracker->Lobby();
                        if (a.db.IsServerBlocked(IpOnly(l.joiningAddress), l.joiningName))
                            LeaveBlockedServer(a, l.joiningName.empty() ? l.joiningAddress : l.joiningName);
@@ -328,7 +185,6 @@ static void UnblockServer(App& a, const BlockedServer& b) {
 
 // "Block server" button for the server you're on (or joining).
 static void BlockButton(App& a, const std::string& address, const std::string& name) {
-    if (!ServerTools(a)) return;
     ImGui::SameLine();
     bool blocked = a.db.IsServerBlocked(IpOnly(address), name);
     ImGui::BeginDisabled(blocked);
@@ -341,7 +197,7 @@ static void BlockButton(App& a, const std::string& address, const std::string& n
 }
 
 // HUD settings apply live; write the file once the slider has settled.
-static void SaveConfigSoon(App& a) { a.saveConfigAt = NowSec() + 0.5; }
+void SaveConfigSoon(App& a) { a.saveConfigAt = NowSec() + 0.5; }
 
 static std::string KeyName(unsigned vk, unsigned mods) {
     std::string s;
@@ -469,7 +325,7 @@ static void SelectGame(App& a, int64_t id) {
 
 // ---------------------------------------------------------------- Campaigns and pictures
 
-static bool GameDataReady(const App& a) { return a.gameDataReady && a.gameData.Loaded(); }
+bool GameDataReady(const App& a) { return a.gameDataReady && a.gameData.Loaded(); }
 
 static bool HasMap(const std::string& list, const std::string& map) {
     std::stringstream ss(list);
@@ -479,7 +335,7 @@ static bool HasMap(const std::string& list, const std::string& map) {
     return false;
 }
 
-static std::string CampaignTitle(const App& a, const std::string& key) {
+std::string CampaignTitle(const App& a, const std::string& key) {
     if (GameDataReady(a)) return a.gameData.CampaignTitle(key);
     if (key.rfind("map:", 0) == 0) return key.substr(4);
     if (key.rfind("L4D2C", 0) == 0) return Fmt(T("Campaign %s"), key.substr(5).c_str());
@@ -490,12 +346,12 @@ static std::string MapText(const App& a, const std::string& map) {
     return GameDataReady(a) ? a.gameData.DescribeMap(map) : map;
 }
 
-static const Campaign* FindCampaign(const App& a, const std::string& key) {
+const Campaign* FindCampaign(const App& a, const std::string& key) {
     return GameDataReady(a) ? a.gameData.CampaignByKey(key) : nullptr;
 }
 
 // Picture paths (under materials/vgui/) to try for a map, best first.
-static std::vector<std::string> MapPictures(const App& a, const std::string& map, const std::string& campaignKey) {
+std::vector<std::string> MapPictures(const App& a, const std::string& map, const std::string& campaignKey) {
     std::vector<std::string> out;
     int chapter = 0;
     const Campaign* c = GameDataReady(a) ? a.gameData.CampaignForMap(map, &chapter) : nullptr;
@@ -548,7 +404,7 @@ static const Picture* GetPicture(App& a, const std::string& path) {
 }
 
 // Draws the first picture that exists, or a dark box while loading / when there is none.
-static void DrawPicture(App& a, const std::vector<std::string>& candidates, ImVec2 size) {
+void DrawPicture(App& a, const std::vector<std::string>& candidates, ImVec2 size) {
     for (const std::string& path : candidates) {
         const Picture* pic = GetPicture(a, path);
         if (!pic) break;
@@ -564,8 +420,8 @@ static void DrawPicture(App& a, const std::vector<std::string>& candidates, ImVe
 
 // One box per chapter: filled = played in this game, outlined = the current map.
 // Returns false (draws nothing) for maps without a known campaign.
-static bool DrawChapterBoxes(App& a, const std::string& campaignKey, const std::string& maps,
-                             const std::string& currentMap, float h) {
+bool DrawChapterBoxes(App& a, const std::string& campaignKey, const std::string& maps,
+                      const std::string& currentMap, float h) {
     const Campaign* c = FindCampaign(a, campaignKey);
     if (!c || c->chapters.empty()) return false;
     ImDrawList* dl = ImGui::GetWindowDrawList();
@@ -638,14 +494,14 @@ static void RefreshData(App& a, bool force = false) {
     }
     // On a blocked server anyway (joined before the tracker saw it, or matched by name): leave.
     bool fresh = a.lobby.updated > 0 && NowUnix() - a.lobby.updated <= a.cfg.pollSeconds * 3 + 5;
-    a.lobbies = a.lobbyBrowser.Lobbies();
-    a.lobbiesAt = a.lobbyBrowser.UpdatedAt();
-    a.lobbyError = a.lobbyBrowser.Error();
-    if (ServerTools(a) && a.cfg.autoLeaveBlocked && fresh && a.lobby.inGame && a.lobby.gameId && a.lobby.gameId != a.leftGameId &&
+    if (a.cfg.autoLeaveBlocked && fresh && a.lobby.inGame && a.lobby.gameId && a.lobby.gameId != a.leftGameId &&
         a.db.IsServerBlocked(IpOnly(a.lobby.connectAddress), a.lobby.hostname)) {
         a.leftGameId = a.lobby.gameId;
         LeaveBlockedServer(a, a.lobby.hostname);
     }
+
+    for (FeatureInfo& f : a.features)
+        if (f.on) f.impl->Update(a);
 }
 
 static void RefreshHudFrame(App& a) {
@@ -681,11 +537,6 @@ static void RefreshHudFrame(App& a) {
 
 // ---------------------------------------------------------------- UI helpers
 
-static const ImVec4 kGreen(0.40f, 0.85f, 0.45f, 1.0f);
-static const ImVec4 kRed(1.00f, 0.38f, 0.35f, 1.0f);
-static const ImVec4 kYellow(1.00f, 0.80f, 0.30f, 1.0f);
-static const ImVec4 kBlue(0.45f, 0.70f, 1.00f, 1.0f);
-
 static void DrawAvatar(App& a, uint64_t sid, const std::string& url, float size) {
     ID3D11ShaderResourceView* srv = a.avatars.Get(sid, url);
     if (srv) {
@@ -714,6 +565,17 @@ static std::string HoursText(const PlayerInfo& p) {
     return T("private");
 }
 
+// 12345 -> "12,345" (English) or "12.345"
+std::string ThousandsText(int n) {
+    std::string digits = std::to_string(n), out;
+    char sep = CurrentLocale() == "en" ? ',' : '.';
+    for (size_t i = 0; i < digits.size(); ++i) {
+        if (i > 0 && (digits.size() - i) % 3 == 0) out += sep;
+        out += digits[i];
+    }
+    return out;
+}
+
 static void DrawBadges(const PlayerInfo& p, bool firstTime) {
     bool any = false;
     auto badge = [&](const ImVec4& col, const char* text) {
@@ -733,13 +595,13 @@ static void DrawBadges(const PlayerInfo& p, bool firstTime) {
 static const char* kRepoUrl = "https://github.com/fxrkn/l4d2-tracker";
 
 // Combo with labels translated when shown.
-static bool ComboT(const char* label, int* value, const char* const* items, int count) {
+bool ComboT(const char* label, int* value, const char* const* items, int count) {
     std::vector<const char*> shown(count);
     for (int i = 0; i < count; ++i) shown[i] = T(items[i]);
     return ImGui::Combo(label, value, shown.data(), count);
 }
 
-static void OpenUrl(const std::string& url) {
+void OpenUrl(const std::string& url) {
     ShellExecuteW(nullptr, L"open", Widen(url).c_str(), nullptr, nullptr, SW_SHOWNORMAL);
 }
 
@@ -758,10 +620,8 @@ static void DrawTitleBar() {
     dl->AddRectFilled(wp, ImVec2(wp.x + ww, wp.y + h), ThemeU32(CurrentTheme().titleBar));
 
     ImGui::SetCursorPos(ImVec2(S(12), (h - ImGui::GetTextLineHeight()) * 0.5f));
-    ImGui::TextColored(kAccent, "L4D2");
-    ImGui::SameLine(0, S(6));
-    ImGui::TextUnformatted(T("Player Tracker"));
-    ImGui::SameLine(0, S(12));
+    ImGui::TextUnformatted("L4D2 Tracker");
+    ImGui::SameLine(0, S(16));
     if (g_app && g_app->cfg.mainHotkey) {
         std::string hint = KeyName(g_app->cfg.mainKey, g_app->cfg.mainKeyMods) + T(": show / hide");
         if (g_app->cfg.hudHotkey) hint += "    " + KeyName(g_app->cfg.hudKey, g_app->cfg.hudKeyMods) + ": HUD";
@@ -922,12 +782,13 @@ static void DrawDetail(App& a) {
     ImGui::TextColored(p.trust == TrustAvoid || IsBanned(p) ? kRed : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%s",
                        p.name.c_str());
     ImGui::PopFont();
-    if (p.isFriend) {
-        ImGui::TextColored(kFriendColor, T("Steam friend"));
+    bool you = p.steamId == a.selfId;
+    if (you || p.isFriend) {
+        ImGui::TextColored(you ? kAccent : kFriendColor, "%s", you ? T("You") : T("Steam friend"));
         ImGui::SameLine();
     }
     if (!p.persona.empty() && p.persona != p.name) ImGui::TextDisabled(T("Steam: %s"), p.persona.c_str());
-    else if (p.isFriend) ImGui::NewLine();
+    else if (you || p.isFriend) ImGui::NewLine();
     if (a.detailNames.size() > 1) {
         std::string was;
         for (const NameEntry& n : a.detailNames) {
@@ -1113,7 +974,7 @@ static void DrawChat(App& a) {
     if (ImGui::InputTextWithHint("##chatsearch", T("Search messages or names"), a.chatSearchBuf, sizeof(a.chatSearchBuf)))
         RefreshData(a, true);
     ImGui::SameLine();
-    ImGui::TextDisabled(T("%d messages, newest first. Everything is saved, also from past sessions."), (int)a.chat.size());
+    ImGui::TextDisabled(T("%d messages"),(int)a.chat.size());
 
     if (!ImGui::BeginTable("chat", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_ScrollY |
                                           ImGuiTableFlags_Resizable))
@@ -1157,11 +1018,9 @@ static void DrawChat(App& a) {
         ImGui::TextDisabled("%s", FormatDate(c.time).c_str());
         ImGui::TableNextColumn();
         bool self = c.steamId == a.selfId;
-        if (self) {
-            ImGui::TextColored(kAccent, T("You"));
-        } else if (ImGui::Selectable(c.name.c_str(), a.selected == c.steamId)) {
-            Select(a, c.steamId);
-        }
+        if (self) ImGui::PushStyleColor(ImGuiCol_Text, kAccent);
+        if (ImGui::Selectable(self ? T("You") : c.name.c_str(), a.selected == c.steamId)) Select(a, c.steamId);
+        if (self) ImGui::PopStyleColor();
         ImGui::TableNextColumn();
         if (c.team) { ImGui::TextDisabled(T("(team)")); ImGui::SameLine(); }
         ImGui::TextWrapped("%s", c.message.c_str());
@@ -1399,11 +1258,13 @@ static void DrawHistory(App& a) {
             else if (IsBanned(p)) ImGui::TextColored(kRed, T("%d VAC / %d"), p.vacBans, p.gameBans);
             else ImGui::TextColored(kGreen, T("none"));
             ImGui::TableNextColumn(); CenterTextInRow(rowH);
+            bool you = p.steamId == a.selfId;
+            if (you) { ImGui::TextColored(kAccent, T("YOU")); ImGui::SameLine(); }
             if (p.isFriend) { ImGui::TextColored(kFriendColor, T("FRIEND")); ImGui::SameLine(); }
             if (p.trust) { ImGui::TextColored(TrustColor(p.trust), "%s", TrustLabel(p.trust)); ImGui::SameLine(); }
             if (!p.tags.empty()) { ImGui::TextColored(kYellow, "%s", p.tags.c_str()); ImGui::SameLine(); }
             if (!p.note.empty()) ImGui::TextDisabled("%s", p.note.c_str());
-            else if (p.tags.empty() && !p.trust && !p.isFriend) ImGui::TextDisabled("-");
+            else if (p.tags.empty() && !p.trust && !p.isFriend && !you) ImGui::TextDisabled("-");
             else ImGui::NewLine();
 
             ImGui::PopID();
@@ -1415,8 +1276,7 @@ static void DrawHistory(App& a) {
 // ---------------------------------------------------------------- Games tab
 
 static void DrawGameList(App& a) {
-    ImGui::TextDisabled(T("%d games. A game is one campaign on one server; it ends when the campaign, the server "
-                        "or the run changes."), (int)a.games.size());
+    ImGui::TextDisabled(T("%d games"), (int)a.games.size());
     const float rowH = S(40);
     ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersInnerH | ImGuiTableFlags_ScrollY |
                             ImGuiTableFlags_Resizable;
@@ -1529,6 +1389,7 @@ static void DrawGameDetail(App& a) {
                 ImGui::SetCursorPosY(textY);
                 ImGui::TextColored(col, "%s", text);
             };
+            if (p.steamId == a.selfId) badge(kAccent, T("YOU"));
             if (p.isFriend) badge(kFriendColor, T("FRIEND"));
             if (p.trust) badge(TrustColor(p.trust), TrustLabel(p.trust));
             if (IsBanned(p)) badge(kRed, T("BAN"));
@@ -1618,212 +1479,11 @@ static void ImportBackup(App& a) {
     }
 }
 
-// ---------------------------------------------------------------- Lobbies (server tools)
-
-static const char* kLobbyModes[] = {N_("All modes"), N_("Campaign"), N_("Realism"), N_("Versus"), N_("Survival"), N_("Scavenge"), N_("Other")};
-static const char* kLobbyModeKeys[] = {"", "coop", "realism", "versus", "survival", "scavenge", "*"};
-static const char* kLobbyDifficulties[] = {N_("Any difficulty"), N_("Easy"), N_("Normal"), N_("Advanced"), N_("Expert")};
-static const char* kLobbyDifficultyKeys[] = {"", "easy", "normal", "hard", "impossible"};
-
-static std::string GameBinDir(const App& a) {
-    std::string dir = GameDataReady(a) ? a.gameData.GameDir() : (!a.cfg.gameDir.empty() ? a.cfg.gameDir : FindL4D2Dir());
-    while (!dir.empty() && (dir.back() == '\\' || dir.back() == '/')) dir.pop_back();
-    return dir.empty() ? "" : dir + "\\bin";
-}
-
-static void RefreshLobbies(App& a) {
-    a.lobbyLastTry = NowSec();
-    a.lobbyBrowser.Refresh(a.serverToolsDir + "\\l4d2-lobbies.exe", GameBinDir(a), a.cfg.lobbyDistance);
-}
-
-static const char* LobbyModeName(const std::string& mode) {
-    for (int i = 1; i < 6; ++i)
-        if (mode == kLobbyModeKeys[i]) return T(kLobbyModes[i]);
-    return mode.rfind("mutation", 0) == 0 ? T("Mutation") : T("Other");
-}
-
-static const char* LobbyDifficultyName(const std::string& d) {
-    for (int i = 1; i < 5; ++i)
-        if (d == kLobbyDifficultyKeys[i]) return T(kLobbyDifficulties[i]);
-    return d.empty() ? "-" : "?";
-}
-
-static std::string LobbyCampaignText(const App& a, const LobbyInfo& l) {
-    std::string title;
-    if (l.campaign.rfind("L4D2C", 0) == 0 || FindCampaign(a, l.campaign)) title = CampaignTitle(a, l.campaign);
-    else if (!l.displayTitle.empty() && l.displayTitle[0] != '#') title = l.displayTitle;
-    else title = l.campaign.empty() ? std::string(T("Unknown campaign")) : l.campaign;
-    if (l.chapter > 0) {
-        const Campaign* c = FindCampaign(a, l.campaign);
-        title += "  -  " + Fmt(T("chapter %d"), l.chapter);
-        if (c && !c->chapters.empty()) title += "/" + std::to_string(c->chapters.size());
-    }
-    return title;
-}
-
-static void JoinLobby(App& a, const LobbyInfo& l) {
-    // The game's own way in: Steam hands the lobby to the running game (or starts it).
-    OpenUrl("steam://joinlobby/550/" + std::to_string(l.id));
-    Toast(a, T("Joining the lobby through Steam..."));
-}
-
-static void DrawLobbies(App& a) {
-    bool busy = a.lobbyBrowser.Busy();
-    if (!busy && NowSec() - a.lobbyLastTry > 90) RefreshLobbies(a);   // on opening, then every 1.5 min
-
-    ImGui::BeginDisabled(busy);
-    if (ImGui::Button(T("Refresh"))) RefreshLobbies(a);
-    ImGui::EndDisabled();
-    ImGui::SameLine();
-    const char* ranges[] = {T("Nearby"), T("Far"), T("Worldwide")};
-    int range = a.cfg.lobbyDistance - 1;
-    ImGui::SetNextItemWidth(S(120));
-    if (ImGui::Combo("##range", &range, ranges, 3)) {
-        a.cfg.lobbyDistance = range + 1;
-        SaveConfigSoon(a);
-        if (!busy) RefreshLobbies(a);
-    }
-    ImGui::SameLine();
-    if (busy) ImGui::TextColored(kYellow, T("Searching..."));
-    else if (a.lobbiesAt) ImGui::TextDisabled(T("%d public lobbies, %s"), (int)a.lobbies.size(), FormatAgo(a.lobbiesAt).c_str());
-    if (!a.lobbyError.empty()) ImGui::TextColored(kRed, "%s", a.lobbyError.c_str());
-
-    if (ImGui::Checkbox(T("Official servers only"), &a.cfg.lobbyOfficialOnly)) SaveConfigSoon(a);
-    if (ImGui::IsItemHovered())
-        ImGui::SetTooltip(T("Valve's own servers. Off: also community (dedicated) servers and games hosted on a player's PC."));
-    ImGui::SameLine();
-    ImGui::SetNextItemWidth(S(130));
-    ComboT("##mode", &a.lobbyMode, kLobbyModes, IM_ARRAYSIZE(kLobbyModes));
-    ImGui::SameLine();
-    ImGui::SetNextItemWidth(S(130));
-    ComboT("##difficulty", &a.lobbyDifficulty, kLobbyDifficulties, IM_ARRAYSIZE(kLobbyDifficulties));
-    ImGui::SameLine();
-    ImGui::Checkbox(T("Hide full"), &a.lobbyHideFull);
-    ImGui::SameLine();
-    ImGui::Checkbox(T("Hide not started"), &a.lobbyHideMenu);
-    ImGui::SameLine();
-    ImGui::SetNextItemWidth(S(180));
-    ImGui::InputTextWithHint("##lobbysearch", T("campaign..."), a.lobbySearch, sizeof(a.lobbySearch));
-
-    std::string search = ToLowerAscii(Trim(a.lobbySearch));
-    std::vector<std::pair<const LobbyInfo*, std::string>> rows;   // lobby, campaign text
-    for (const LobbyInfo& l : a.lobbies) {
-        if (a.cfg.lobbyOfficialOnly && l.server != "official") continue;
-        if (a.lobbyMode == 6) {
-            bool known = false;
-            for (int i = 1; i < 6; ++i) known |= l.mode == kLobbyModeKeys[i];
-            if (known) continue;
-        } else if (a.lobbyMode > 0 && l.mode != kLobbyModeKeys[a.lobbyMode]) continue;
-        if (a.lobbyDifficulty > 0 && l.difficulty != kLobbyDifficultyKeys[a.lobbyDifficulty]) continue;
-        if (a.lobbyHideFull && l.limit > 0 && l.members >= l.limit) continue;
-        if (a.lobbyHideMenu && l.state == "lobby") continue;
-        std::string text = LobbyCampaignText(a, l);
-        if (!search.empty() && ToLowerAscii(text).find(search) == std::string::npos) continue;
-        rows.push_back({&l, text});
-    }
-    // Games you can get into first, then the fuller ones
-    std::stable_sort(rows.begin(), rows.end(), [](const auto& x, const auto& y) {
-        bool xo = x.first->members < x.first->limit, yo = y.first->members < y.first->limit;
-        if (xo != yo) return xo;
-        return x.first->members > y.first->members;
-    });
-
-    ImGui::Spacing();
-    bool openConfirm = false;
-    if (rows.empty()) {
-        if (!busy && a.lobbiesAt) ImGui::TextDisabled(T("No public lobby matches. Try another range or fewer filters."));
-    } else if (ImGui::BeginTable("lobbies", 6,
-                                 ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_SizingStretchProp)) {
-        ImGui::TableSetupScrollFreeze(0, 1);
-        ImGui::TableSetupColumn(T("Campaign"), ImGuiTableColumnFlags_WidthStretch);
-        ImGui::TableSetupColumn(T("Mode"), ImGuiTableColumnFlags_WidthFixed, S(90));
-        ImGui::TableSetupColumn(T("Difficulty"), ImGuiTableColumnFlags_WidthFixed, S(90));
-        ImGui::TableSetupColumn(T("Players"), ImGuiTableColumnFlags_WidthFixed, S(70));
-        ImGui::TableSetupColumn(T("Server"), ImGuiTableColumnFlags_WidthFixed, S(150));
-        ImGui::TableSetupColumn("", ImGuiTableColumnFlags_WidthFixed, S(60));
-        ImGui::TableHeadersRow();
-        ImGuiListClipper clipper;
-        clipper.Begin((int)rows.size());
-        while (clipper.Step())
-        for (int row = clipper.DisplayStart; row < clipper.DisplayEnd; ++row) {
-            const LobbyInfo* l = rows[row].first;
-            const std::string& text = rows[row].second;
-            ImGui::PushID((const void*)l);
-            ImGui::TableNextRow();
-            ImGui::TableNextColumn();
-            ImGui::TextUnformatted(text.c_str());
-            if (l->state == "lobby") { ImGui::SameLine(); ImGui::TextDisabled(T("(not started)")); }
-            else if (l->state == "finale") { ImGui::SameLine(); ImGui::TextColored(kYellow, T("finale")); }
-            if (l->addon) {
-                ImGui::SameLine();
-                ImGui::TextColored(kYellow, T("addon"));
-                if (ImGui::IsItemHovered()) ImGui::SetTooltip(T("A custom campaign: you need the same addon to join."));
-            }
-            ImGui::TableNextColumn();
-            ImGui::TextUnformatted(LobbyModeName(l->mode));
-            ImGui::TableNextColumn();
-            ImGui::TextColored(l->difficulty == "impossible" ? kRed : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%s",
-                               LobbyDifficultyName(l->difficulty));
-            ImGui::TableNextColumn();
-            bool full = l->limit > 0 && l->members >= l->limit;
-            ImGui::TextColored(full ? kRed : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%d/%d", l->members, l->limit);
-            ImGui::TableNextColumn();
-            if (l->server == "official") ImGui::TextColored(kGreen, T("Official"));
-            else if (l->server == "dedicated") ImGui::TextColored(kYellow, T("Community"));
-            else if (l->server == "listen") ImGui::TextDisabled(T("Player's PC"));
-            else ImGui::TextDisabled("%s", l->server.empty() ? "-" : l->server.c_str());
-            if (l->gateway) {
-                ImGui::SameLine();
-                ImGui::TextColored(kRed, T("REDIRECT"));
-                if (ImGui::IsItemHovered())
-                    ImGui::SetTooltip(T("Not a players' lobby: it sends everyone to one community server%s%s."),
-                                      l->gatewayAddress.empty() ? "" : " - ", l->gatewayAddress.c_str());
-            }
-            ImGui::TableNextColumn();
-            ImGui::BeginDisabled(full);
-            if (ImGui::SmallButton(T("Join"))) {
-                if (l->gateway || l->server != "official") {
-                    a.gatewayConfirm = *l;
-                    openConfirm = true;
-                } else {
-                    JoinLobby(a, *l);
-                }
-            }
-            ImGui::EndDisabled();
-            ImGui::PopID();
-        }
-        ImGui::EndTable();
-    }
-
-    // Not a Valve server: one more step before joining.
-    if (openConfirm) ImGui::OpenPopup(T("Join this lobby?"));
-    if (ImGui::BeginPopupModal(T("Join this lobby?"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
-        const LobbyInfo& g = a.gatewayConfirm;
-        if (g.gateway)
-            ImGui::Text(T("This lobby sends you to a community server%s%s,\nnot to a Valve server."),
-                        g.gatewayAddress.empty() ? "" : ": ", g.gatewayAddress.c_str());
-        else if (g.server == "listen")
-            ImGui::TextUnformatted(T("This game runs on a player's own PC, not on a Valve server."));
-        else
-            ImGui::TextUnformatted(T("This game runs on a community server, not on a Valve server.\n"
-                                   "It may have mods or plugins."));
-        if (ImGui::Button(T("Join anyway"))) {
-            JoinLobby(a, g);
-            ImGui::CloseCurrentPopup();
-        }
-        ImGui::SameLine();
-        if (ImGui::Button(T("Cancel"))) ImGui::CloseCurrentPopup();
-        ImGui::EndPopup();
-    }
-}
+// ---------------------------------------------------------------- Blocked servers
 
 static void DrawBlockedServers(App& a) {
     ImGui::SeparatorText(T("Blocked servers"));
     if (ImGui::Checkbox(T("Leave blocked servers right away"), &a.cfg.autoLeaveBlocked)) SaveConfigSoon(a);
-    ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-    ImGui::TextWrapped(T("Use \"Block server\" at the top while you're on (or joining) one. A Windows Firewall rule then "
-                       "stops the game from reaching that machine, so Quick Match picks another server."));
-    ImGui::PopStyleColor();
     if (a.firewallBusy > 0) ImGui::TextColored(kYellow, T("Waiting for Windows to allow the firewall change..."));
     if (a.blocked.empty()) {
         ImGui::TextDisabled(T("No blocked servers."));
@@ -1883,11 +1543,10 @@ static void SaveAndApply(App& a) {
     Toast(a, T("Settings saved."));
 }
 
-static void PageTitle(const char* title, const char* hint = nullptr) {
+static void PageTitle(const char* title) {
     ImGui::PushFont(nullptr, ImGui::GetStyle().FontSizeBase * 1.3f);
     ImGui::TextUnformatted(title);
     ImGui::PopFont();
-    if (hint) ImGui::TextDisabled("%s", hint);
     ImGui::Spacing();
 }
 
@@ -1900,19 +1559,16 @@ static void UseTheme(App& a, int index) {
 }
 
 static void DrawSettingsGame(App& a) {
-    PageTitle(T("Game & console"), T("The tracker reads the game's own console; it never touches the game's memory."));
-    ImGui::SeparatorText(T("Setup"));
+    PageTitle(T("Game & console"));
+    ImGui::SeparatorText(T("Launch options"));
     std::string launch = "-netconport " + std::to_string(a.cfg.netconPort);
     if (!a.cfg.netconPassword.empty()) launch += " -netconpassword " + a.cfg.netconPassword;
-    ImGui::TextWrapped(T("Add this in Steam > Left 4 Dead 2 > Properties > Launch options:"));
     ImGui::TextColored(kYellow, "%s", launch.c_str());
     ImGui::SameLine();
     if (ImGui::SmallButton(T("Copy"))) {
         ImGui::SetClipboardText(launch.c_str());
         Toast(a, T("Launch option copied."));
     }
-    ImGui::TextDisabled(T("If Windows Firewall asks about the game, choose Cancel: the tracker connects from this PC,\n"
-                        "so the console stays closed to your network."));
 
     ImGui::SeparatorText(T("Console connection"));
     ImGui::SetNextItemWidth(S(140));
@@ -1923,7 +1579,7 @@ static void DrawSettingsGame(App& a) {
     ImGui::InputInt(T("Poll interval (s)"), &a.pollEdit);
     if (ImGui::Button(T("Save##console"), ImVec2(S(120), 0))) SaveAndApply(a);
 
-    ImGui::SeparatorText(T("Game files (map names and pictures)"));
+    ImGui::SeparatorText(T("Game files"));
     if (!a.gameDataReady) {
         ImGui::TextDisabled(T("Reading the game files..."));
     } else if (a.gameData.Loaded()) {
@@ -1931,7 +1587,7 @@ static void DrawSettingsGame(App& a) {
         ImGui::SameLine();
         ImGui::TextDisabled(T("in %s"), a.gameData.GameDir().c_str());
     } else {
-        ImGui::TextColored(kYellow, T("Left 4 Dead 2 not found. Campaigns are still grouped, but without names and pictures."));
+        ImGui::TextColored(kYellow, T("Left 4 Dead 2 not found."));
     }
     ImGui::SetNextItemWidth(S(420));
     ImGui::InputTextWithHint(T("Game folder"), T("empty = find it through Steam"), a.gameDirBuf, sizeof(a.gameDirBuf));
@@ -1941,21 +1597,18 @@ static void DrawSettingsGame(App& a) {
         SaveConfig(a.cfgPath, a.cfg);
         Toast(a, T("Saved. Restart the tracker to read the new folder."));
     }
-    ImGui::TextDisabled(T("Read only: campaign names, chapters and menu pictures come from the game's own files."));
+    DrawBlockedServers(a);
 }
 
 static void DrawSettingsSteam(App& a) {
-    PageTitle(T("Steam"), T("Profiles (avatar, account age, hours, bans) and your friends list come from the Steam Web API."));
+    PageTitle(T("Steam"));
     ImGui::SetNextItemWidth(S(360));
     ImGui::InputText(T("API key"), a.keyBuf, sizeof(a.keyBuf), a.showKey ? 0 : ImGuiInputTextFlags_Password);
     ImGui::SameLine();
     ImGui::Checkbox(T("Show"), &a.showKey);
     if (ImGui::Button(T("Save##key"), ImVec2(S(120), 0))) SaveAndApply(a);
     ImGui::SameLine();
-    ImGui::TextDisabled(T("Get a key at"));
-    ImGui::SameLine();
-    if (ImGui::SmallButton(T("steamcommunity.com/dev/apikey"))) OpenUrl("https://steamcommunity.com/dev/apikey");
-    ImGui::TextDisabled(T("The key stays in config.ini next to the exe and is only sent to Steam."));
+    if (ImGui::Button(T("Get a key"))) OpenUrl("https://steamcommunity.com/dev/apikey");
 
     ImGui::SeparatorText(T("Friends"));
     ImGui::TextDisabled("%s", a.selfId == 0             ? T("Steam isn't running")
@@ -2000,29 +1653,49 @@ static void DrawSettingsAppearance(App& a) {
         CreateDirectoryW(Widen(a.dataDir + "\\locales").c_str(), nullptr);
         OpenUrl(a.dataDir + "\\locales");
     }
-    ImGui::TextDisabled(T("Translate it to your language: copy locales\\template.pot to <code>.po (de.po, es.po...),\n"
-                          "fill in the msgstr lines, then Reload. Poedit or any text editor works."));
     if (!a.localeProblems.empty()) ImGui::TextColored(kRed, "%s", a.localeProblems.c_str());
 
     ImGui::SeparatorText(T("Theme"));
+    // One card per theme, side by side: a tiny window drawn in the theme's colours, its name below
+    const float cw = S(150), previewH = S(78), gap = S(10);
+    const float nameH = ImGui::GetTextLineHeightWithSpacing() + S(6);
+    int perRow = std::max(1, (int)((ImGui::GetContentRegionAvail().x + gap) / (cw + gap)));
+    ImDrawList* dl = ImGui::GetWindowDrawList();
     for (int i = 0; i < ThemeCount(); ++i) {
         const Theme& t = GetTheme(i);
+        bool selected = CurrentThemeIndex() == i;
+        if (i % perRow) ImGui::SameLine(0, gap);
         ImGui::PushID(i);
-        // A small swatch of the theme's colours
         ImVec2 p = ImGui::GetCursorScreenPos();
-        float sw = S(14), lh = ImGui::GetFrameHeight();
-        ImDrawList* dl = ImGui::GetWindowDrawList();
-        const ImVec4* swatch[] = {&t.bg, &t.panel, &t.button, &t.accent};
-        for (int k = 0; k < 4; ++k)
-            dl->AddRectFilled(ImVec2(p.x + k * sw, p.y + S(3)), ImVec2(p.x + (k + 1) * sw, p.y + lh - S(3)), ThemeU32(*swatch[k]));
-        dl->AddRect(ImVec2(p.x, p.y + S(3)), ImVec2(p.x + 4 * sw, p.y + lh - S(3)), ThemeU32(CurrentTheme().border));
-        ImGui::Dummy(ImVec2(4 * sw + S(8), lh));
-        ImGui::SameLine();
-        if (ImGui::RadioButton(t.name.c_str(), CurrentThemeIndex() == i) && CurrentThemeIndex() != i) UseTheme(a, i);
-        ImGui::SameLine();
-        ImGui::TextDisabled("%s%s", ThemeDescription(t).c_str(), i == 0 ? T("  (built in)") : "");
+        if (ImGui::InvisibleButton("theme", ImVec2(cw, previewH + nameH)) && !selected) UseTheme(a, i);
+        bool hovered = ImGui::IsItemHovered();
+
+        float r = S(4), pad = S(8);
+        ImVec2 q(p.x + cw, p.y + previewH);
+        dl->AddRectFilled(p, q, ThemeU32(t.bg), r);
+        dl->AddRectFilled(p, ImVec2(q.x, p.y + S(12)), ThemeU32(t.titleBar), r, ImDrawFlags_RoundCornersTop);
+        dl->AddRectFilled(ImVec2(p.x + S(10), p.y + S(4)), ImVec2(p.x + S(40), p.y + S(8)), ThemeU32(t.accent));
+        // tabs
+        dl->AddRectFilled(ImVec2(p.x + pad, p.y + S(17)), ImVec2(p.x + S(40), p.y + S(25)), ThemeU32(t.tabSelected));
+        dl->AddRectFilled(ImVec2(p.x + S(43), p.y + S(17)), ImVec2(p.x + S(73), p.y + S(25)), ThemeU32(t.tab));
+        // a panel with rows of text and a button
+        ImVec2 pa(p.x + pad, p.y + S(29)), pb(q.x - pad, q.y - pad);
+        dl->AddRectFilled(pa, pb, ThemeU32(t.panel));
+        dl->AddRect(pa, pb, ThemeU32(t.border));
+        dl->AddRectFilled(ImVec2(pa.x + S(1), pa.y + S(5)), ImVec2(pb.x - S(1), pa.y + S(13)), ThemeU32(t.select));
+        dl->AddRectFilled(ImVec2(pa.x + S(6), pa.y + S(7)), ImVec2(pa.x + S(60), pa.y + S(11)), ThemeU32(t.text));
+        dl->AddRectFilled(ImVec2(pa.x + S(6), pa.y + S(18)), ImVec2(pa.x + S(80), pa.y + S(22)), ThemeU32(t.textDim));
+        dl->AddRectFilled(ImVec2(pa.x + S(6), pa.y + S(27)), ImVec2(pa.x + S(50), pa.y + S(31)), ThemeU32(t.textDim));
+        dl->AddRectFilled(ImVec2(pb.x - S(38), pb.y - S(14)), ImVec2(pb.x - S(6), pb.y - S(5)), ThemeU32(t.button), S(2));
+        // frame around the card: accent when it's the current theme
+        ImU32 edge = selected ? ImGui::GetColorU32(kAccent) : ImGui::GetColorU32(hovered ? ImGuiCol_ButtonHovered : ImGuiCol_Border);
+        dl->AddRect(p, ImVec2(q.x, q.y + nameH), edge, r, 0, selected ? S(2) : S(1));
+        ImVec2 ts = ImGui::CalcTextSize(t.name.c_str());
+        dl->AddText(ImVec2(p.x + (cw - ts.x) * 0.5f, q.y + (nameH - ts.y) * 0.5f),
+                    ImGui::GetColorU32(selected ? ImGuiCol_Text : ImGuiCol_TextDisabled), t.name.c_str());
         ImGui::PopID();
     }
+    ImGui::Spacing();
     if (ImGui::Button(T("Reload themes"))) {
         a.themeProblems = LoadThemes(a.dataDir + "\\themes");
         UseTheme(a, FindTheme(a.cfg.theme));
@@ -2033,11 +1706,10 @@ static void DrawSettingsAppearance(App& a) {
         CreateDirectoryW(Widen(a.dataDir + "\\themes").c_str(), nullptr);
         OpenUrl(a.dataDir + "\\themes");
     }
-    ImGui::TextDisabled(T("Add your own: copy themes\\_template.ini to a new .ini, change its name and colours, then Reload."));
     if (!a.themeProblems.empty()) ImGui::TextColored(kRed, "%s", a.themeProblems.c_str());
 
     ImGui::SeparatorText(T("Window"));
-    if (ImGui::Checkbox(T("Always on top (stays above the borderless game)"), &a.cfg.alwaysOnTop)) {
+    if (ImGui::Checkbox(T("Always on top"), &a.cfg.alwaysOnTop)) {
         a.topmostEdit = a.cfg.alwaysOnTop;
         ApplyWindowOptions(a);
         SaveConfigSoon(a);
@@ -2045,17 +1717,12 @@ static void DrawSettingsAppearance(App& a) {
 }
 
 static void DrawSettingsHud(App& a) {
-    PageTitle(T("Mini HUD"), T("A see-through panel in a corner of the game; clicks go through it. "
-                          "It is shown here as a preview while this page is open."));
+    PageTitle(T("Mini HUD"));
     bool hudChanged = false;
     hudChanged |= ImGui::Checkbox(T("Show the mini HUD over the game"), &a.cfg.hudEnabled);
     const char* modes[] = {T("Always visible"), T("Pop up on events")};
     ImGui::SetNextItemWidth(S(200));
     hudChanged |= ImGui::Combo(T("Mode"), &a.cfg.hudMode, modes, 2);
-    if (a.cfg.hudMode == 1) {
-        ImGui::SameLine();
-        ImGui::TextDisabled(T("appears when something happens, stays for the event duration, then hides"));
-    }
     const char* corners[] = {T("Top left"), T("Top right"), T("Bottom left"), T("Bottom right")};
     ImGui::SetNextItemWidth(S(200));
     hudChanged |= ImGui::Combo(T("Corner"), &a.cfg.hudCorner, corners, 4);
@@ -2072,7 +1739,7 @@ static void DrawSettingsHud(App& a) {
 }
 
 static void DrawSettingsHotkeys(App& a) {
-    PageTitle(T("Hotkeys"), T("Click a key, then press the new one. Ctrl, Shift and Alt combinations work."));
+    PageTitle(T("Hotkeys"));
     auto hotkeyRow = [&](int which, const char* label, bool& enabled, unsigned key, unsigned mods) {
         ImGui::PushID(which);
         if (ImGui::Checkbox("##on", &enabled)) {
@@ -2099,49 +1766,67 @@ static void DrawSettingsHotkeys(App& a) {
 }
 
 static void DrawSettingsFeatures(App& a) {
-    PageTitle(T("Features"), T("Optional parts, each a folder in the features folder. Off, the tracker only tracks "
-                               "the players you meet."));
-    if (a.features.empty()) ImGui::TextDisabled(T("No features installed."));
-    for (const FeatureInfo& f : a.features) {
-        ImGui::PushID(f.id.c_str());
-        std::string name = f.Name();
-        if (f.id == "server-tools") {
-            if (ImGui::Checkbox(name.c_str(), &a.cfg.serverTools)) SaveConfigSoon(a);
-        } else {
-            bool off = false;
-            ImGui::BeginDisabled();
-            ImGui::Checkbox(name.c_str(), &off);
-            ImGui::EndDisabled();
-            ImGui::SameLine();
-            ImGui::TextColored(kYellow, T("needs a newer tracker"));
-        }
-        ImGui::Indent();
-        std::string desc = f.Description();
-        if (!desc.empty()) {
-            ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
-            ImGui::TextWrapped("%s", desc.c_str());
-            ImGui::PopStyleColor();
-        }
-        if (f.id == "server-tools")
-            ImGui::TextDisabled(T("The lobby search goes through the game's own steam_api.dll; while it runs (a few seconds)\n"
-                                  "Steam sees it as Left 4 Dead 2."));
-        ImGui::TextDisabled("features\\%s", f.dir.substr(f.dir.find_last_of('\\') + 1).c_str());
-        ImGui::Unindent();
-        ImGui::PopID();
-        ImGui::Spacing();
-    }
-    if (!a.featureProblems.empty()) ImGui::TextColored(kRed, "%s", a.featureProblems.c_str());
+    PageTitle(T("Features"));
     if (ImGui::Button(T("Open features folder"))) {
         CreateDirectoryW(Widen(a.dataDir + "\\features").c_str(), nullptr);
         OpenUrl(a.dataDir + "\\features");
     }
-    ImGui::SameLine();
-    ImGui::TextDisabled(T("Features are read when the tracker starts."));
-    if (ServerTools(a)) DrawBlockedServers(a);
+    if (!a.featureProblems.empty()) ImGui::TextColored(kRed, "%s", a.featureProblems.c_str());
+    ImGui::Spacing();
+    if (a.features.empty()) {
+        ImGui::TextDisabled(T("No features installed."));
+        return;
+    }
+
+    // The list: one row per installed feature; the selected one's settings are below it
+    a.featureSel = std::clamp(a.featureSel, 0, (int)a.features.size() - 1);
+    if (ImGui::BeginTable("features", 3, ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersInnerH |
+                                             ImGuiTableFlags_SizingStretchProp)) {
+        ImGui::TableSetupColumn(T("On"), ImGuiTableColumnFlags_WidthFixed, S(40));
+        ImGui::TableSetupColumn(T("Feature"), ImGuiTableColumnFlags_WidthFixed, S(180));
+        ImGui::TableSetupColumn(T("Description"), ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableHeadersRow();
+        for (int i = 0; i < (int)a.features.size(); ++i) {
+            FeatureInfo& f = a.features[i];
+            bool known = f.impl != nullptr;
+            ImGui::PushID(i);
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            ImGui::BeginDisabled(!known);
+            if (ImGui::Checkbox("##on", &f.on)) {
+                a.cfg.SetBool(f.id + ".enabled", f.on);
+                if (!f.on) f.impl->Stop(a);
+                SaveConfigSoon(a);
+            }
+            ImGui::EndDisabled();
+            ImGui::TableNextColumn();
+            ImGui::AlignTextToFramePadding();
+            if (ImGui::Selectable(f.Name().c_str(), a.featureSel == i,
+                                  ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap))
+                a.featureSel = i;
+            ImGui::TableNextColumn();
+            if (!known) ImGui::TextColored(kYellow, T("needs a newer tracker"));
+            else ImGui::TextDisabled("%s", f.Description().c_str());
+            ImGui::PopID();
+        }
+        ImGui::EndTable();
+    }
+
+    // Settings of the selected feature
+    FeatureInfo& sel = a.features[a.featureSel];
+    if (!sel.impl) return;
+    ImGui::SeparatorText(sel.Name().c_str());
+    if (!sel.on) {
+        ImGui::TextDisabled(T("Turn it on to change its settings."));
+        return;
+    }
+    ImGui::PushID(sel.id.c_str());
+    sel.impl->DrawSettings(a);
+    ImGui::PopID();
 }
 
 static void DrawSettingsData(App& a) {
-    PageTitle(T("Data"), T("Everything stays next to the exe: tracker.db, avatars and config.ini."));
+    PageTitle(T("Data"));
     ImGui::TextDisabled(T("Database: %s"), a.dbPath.c_str());
     if (ImGui::Button(T("Open folder"))) OpenUrl(a.dataDir);
     ImGui::SameLine();
@@ -2150,7 +1835,28 @@ static void DrawSettingsData(App& a) {
     if (ImGui::Button(T("Back up notes (JSON)"))) ExportBackup(a);
     ImGui::SameLine();
     if (ImGui::Button(T("Restore backup..."))) ImportBackup(a);
-    ImGui::TextDisabled(T("The backup holds your notes, tags and verdicts. Restoring merges them into this database."));
+
+    ImGui::SeparatorText(T("Avatars"));
+    static int avatarCount = 0;
+    static int64_t avatarBytes = 0;
+    static double statsAt = 0;
+    if (NowSec() > statsAt) {
+        a.db.AvatarStats(avatarCount, avatarBytes);
+        statsAt = NowSec() + 5.0;
+    }
+    ImGui::TextDisabled(T("%d avatars, %.1f MB"), avatarCount, avatarBytes / (1024.0 * 1024.0));
+    static const int kDays[] = {30, 90, 180, 365, 0};
+    static const char* kDayNames[] = {N_("30 days"), N_("90 days"), N_("180 days"), N_("1 year"), N_("Forever")};
+    int sel = 2;
+    for (int i = 0; i < IM_ARRAYSIZE(kDays); ++i)
+        if (kDays[i] == a.cfg.avatarDays) sel = i;
+    ImGui::SetNextItemWidth(S(140));
+    if (ComboT(T("Keep avatars of players you haven't seen for"), &sel, kDayNames, IM_ARRAYSIZE(kDayNames))) {
+        a.cfg.avatarDays = kDays[sel];
+        SaveConfigSoon(a);
+    }
+    if (ImGui::IsItemHovered())
+        ImGui::SetTooltip(T("Friends and players you marked keep theirs. Removed ones download again when needed."));
 }
 
 static void DrawSettingsAbout(App&) {
@@ -2158,10 +1864,9 @@ static void DrawSettingsAbout(App&) {
     ImGui::TextUnformatted(T("Remembers the players you meet in Left 4 Dead 2."));
     ImGui::TextDisabled(T("Open source under the MIT license. Not affiliated with or endorsed by Valve."));
     ImGui::Spacing();
-    if (ImGui::Button(T("Source code, issues and releases on GitHub"))) OpenUrl(kRepoUrl);
+    if (ImGui::Button("GitHub")) OpenUrl(kRepoUrl);
+    ImGui::SameLine();
     ImGui::TextDisabled("%s", kRepoUrl);
-    ImGui::Spacing();
-    ImGui::TextDisabled(T("Uses Dear ImGui and nlohmann/json (MIT), SQLite (public domain, Windows' own copy)."));
 }
 
 static void DrawSettings(App& a) {
@@ -2195,6 +1900,8 @@ static void DrawUi(App& a) {
         testInit = true;
         char buf[64];
         if (GetEnvironmentVariableA("TRACKER_TEST_TAB", buf, sizeof(buf))) a.switchTab = atoi(buf);
+        if (a.switchTab == 5) a.switchFeature = "lobbies";   // 5: the lobbies feature's tab
+        if (GetEnvironmentVariableA("TRACKER_TEST_FEATURE", buf, sizeof(buf))) a.switchFeature = buf;
         if (GetEnvironmentVariableA("TRACKER_TEST_PAGE", buf, sizeof(buf))) a.settingsPage = atoi(buf);
         if (GetEnvironmentVariableA("TRACKER_TEST_GAME", buf, sizeof(buf))) SelectGame(a, _atoi64(buf));
         if (GetEnvironmentVariableA("TRACKER_TEST_PLAYER", buf, sizeof(buf))) Select(a, _strtoui64(buf, nullptr, 10));
@@ -2238,29 +1945,44 @@ static void DrawUi(App& a) {
         bool lobbyTab = ImGui::BeginTabItem(lobbyLabel);
         if (lobbyTab) ImGui::EndTabItem();
         auto tabFlags = [&](int tab) { return a.switchTab == tab ? ImGuiTabItemFlags_SetSelected : 0; };
-        bool gamesTab = ImGui::BeginTabItem(T("Games###games"), nullptr, tabFlags(1));
-        if (gamesTab) ImGui::EndTabItem();
-        bool historyTab = ImGui::BeginTabItem(T("Players###players"), nullptr, tabFlags(2));
+        // Games, players and the chat log are pages of History
+        if (a.switchTab >= 1 && a.switchTab <= 3) a.historyPage = a.switchTab - 1;
+        bool historyTab = ImGui::BeginTabItem(T("History###history"), nullptr,
+                                              a.switchTab >= 1 && a.switchTab <= 3 ? ImGuiTabItemFlags_SetSelected : 0);
         if (historyTab) ImGui::EndTabItem();
-        bool chatTab = ImGui::BeginTabItem(T("Chat log###chatlog"), nullptr, tabFlags(3));
-        if (chatTab) ImGui::EndTabItem();
-        bool lobbiesTab = ServerTools(a) && ImGui::BeginTabItem(T("Lobbies###lobbies"), nullptr, tabFlags(5));
-        if (lobbiesTab) ImGui::EndTabItem();
+        // Tabs of the features that are on
+        Feature* featureTab = nullptr;
+        for (FeatureInfo& f : a.features) {
+            if (!f.on || !f.impl->TabTitle()) continue;
+            if (ImGui::BeginTabItem(T(f.impl->TabTitle()), nullptr, a.switchFeature == f.id ? ImGuiTabItemFlags_SetSelected : 0)) {
+                featureTab = f.impl;
+                ImGui::EndTabItem();
+            }
+        }
         bool settingsTab = ImGui::BeginTabItem(T("Settings###settings"), nullptr, tabFlags(4));
         if (settingsTab) ImGui::EndTabItem();
         ImGui::EndTabBar();
         a.switchTab = 0;
+        a.switchFeature.clear();
         a.settingsTabOpen = settingsTab && a.settingsPage == PageHud;   // HUD preview
 
         if (settingsTab) {
             ImGui::BeginChild("settings");
             DrawSettings(a);
             ImGui::EndChild();
-        } else if (lobbiesTab) {
-            ImGui::BeginChild("lobbies");
-            DrawLobbies(a);
+        } else if (featureTab) {
+            ImGui::BeginChild(featureTab->Id());
+            featureTab->DrawTab(a);
             ImGui::EndChild();
         } else {
+            if (historyTab) {
+                static const char* kHistoryPages[] = {N_("Games"), N_("Players"), N_("Chat log")};
+                ImGui::BeginChild("historypages", ImVec2(S(150), 0), ImGuiChildFlags_Borders);
+                for (int i = 0; i < IM_ARRAYSIZE(kHistoryPages); ++i)
+                    if (ImGui::Selectable(T(kHistoryPages[i]), a.historyPage == i)) a.historyPage = i;
+                ImGui::EndChild();
+                ImGui::SameLine();
+            }
             if (a.cfg.detailOpen) {
                 // Drag its right edge to resize.
                 ImGui::BeginChild("detail", ImVec2(S(400), 0), ImGuiChildFlags_Borders | ImGuiChildFlags_ResizeX);
@@ -2279,9 +2001,9 @@ static void DrawUi(App& a) {
                 ImGui::BeginChild("activity");
                 DrawActivity(a);
                 ImGui::EndChild();
-            } else if (gamesTab) {
+            } else if (a.historyPage == 0) {
                 DrawGames(a);
-            } else if (chatTab) {
+            } else if (a.historyPage == 2) {
                 DrawChat(a);
             } else {
                 DrawHistory(a);
@@ -2338,6 +2060,7 @@ static void AddTrayIcon() {
     nid.uCallbackMessage = WM_TRAY;
     nid.hIcon = (HICON)LoadImageW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(1), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON),
                                    GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR);
+    if (!nid.hIcon) nid.hIcon = LoadIconW(nullptr, IDI_APPLICATION);   // built without assets\icon.ico
     wcscpy_s(nid.szTip, L"L4D2 Player Tracker");
     Shell_NotifyIconW(NIM_ADD, &nid);
 }
@@ -2560,6 +2283,7 @@ int main() {
     wc.hIcon = LoadIconW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(1));
     wc.hIconSm = (HICON)LoadImageW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(1), IMAGE_ICON, GetSystemMetrics(SM_CXSMICON),
                                    GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR);
+    if (!wc.hIcon) wc.hIcon = LoadIconW(nullptr, IDI_APPLICATION);   // built without assets\icon.ico
     RegisterClassExW(&wc);
     // Caption/thick-frame styles keep snapping, minimize animation and the shadow;
     // WM_NCCALCSIZE removes the visible frame.
@@ -2593,7 +2317,11 @@ int main() {
     a.localeProblems = LoadLocales(a.dataDir + "\\locales");
     SetLocale(a.cfg.language);
     a.featureProblems = LoadFeatures(a.dataDir + "\\features", a.features);
-    if (const FeatureInfo* f = FindFeature(a.features, "server-tools")) a.serverToolsDir = f->dir;
+    for (FeatureInfo& f : a.features) {
+        if (!f.impl) continue;
+        f.on = a.cfg.GetBool(f.id + ".enabled", false);
+        f.impl->Load(a, f.dir);
+    }
     SetTheme(FindTheme(a.cfg.theme));   // unknown name: the built-in Source theme
     SetupStyle(g_scale);
     ImGui_ImplWin32_Init(g_hwnd);
@@ -2603,8 +2331,21 @@ int main() {
     ImGuiContext* mainContext = ImGui::GetCurrentContext();
 
     a.selfId = GetSelfSteamId();
+    a.db.SetSelf(a.selfId);
     a.fetcher.Start(&a.db, a.cfg.apiKey, a.selfId);
-    a.avatars.Start(a.dataDir + "\\avatars");
+    // You're a player too: your row is there from the start, with your Steam profile
+    if (a.selfId) {
+        PlayerInfo me;
+        if (a.db.EnsurePlayer(a.selfId, (int64_t)time(nullptr)) || !a.db.GetPlayer(a.selfId, me) ||
+            (int64_t)time(nullptr) - me.fetchedAt > 24 * 3600)
+            a.fetcher.Enqueue(a.selfId);
+    }
+    {
+        int64_t now = (int64_t)time(nullptr);
+        a.db.ImportAvatarFolder(a.dataDir + "\\avatars", now);   // folder of older versions
+        if (a.cfg.avatarDays > 0) a.db.PruneAvatars(now - (int64_t)a.cfg.avatarDays * 86400);
+    }
+    a.avatars.Start(&a.db);
     a.tracker = std::make_unique<Tracker>(a.db, a.fetcher, &a.gameData, a.selfId);
     a.hud.Create(g_device, g_context, g_scale);
     // Campaign names come from the game files; the console connection starts once they are read
@@ -2639,7 +2380,9 @@ int main() {
 #ifdef UI_TEST
         static char shotPath[MAX_PATH] = {};
         static const bool shotMode = GetEnvironmentVariableA("TRACKER_TEST_SHOT", shotPath, MAX_PATH) > 0;
-        static const double shotAt = NowSec() + 3.0;
+        static char delayBuf[16] = {};
+        static const double shotAt =
+            NowSec() + (GetEnvironmentVariableA("TRACKER_TEST_DELAY", delayBuf, sizeof(delayBuf)) ? atof(delayBuf) : 3.0);
         bool mainVisible = shotMode || (IsWindowVisible(g_hwnd) && !IsIconic(g_hwnd) &&
                            !(g_occluded && g_swapChain->Present(0, DXGI_PRESENT_TEST) == DXGI_STATUS_OCCLUDED));
 #else
@@ -2688,6 +2431,8 @@ int main() {
         if (!mainVisible && !hudDrawn) MsgWaitForMultipleObjects(0, nullptr, FALSE, 100, QS_ALLINPUT);
     }
 
+    for (FeatureInfo& f : a.features)
+        if (f.impl) f.impl->Stop(a);
     if (a.saveConfigAt > 0) SaveConfig(a.cfgPath, a.cfg);
     UnregisterHotKey(g_hwnd, kHotkeyId);
     UnregisterHotKey(g_hwnd, kHudHotkeyId);
