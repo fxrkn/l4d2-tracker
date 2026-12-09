@@ -1,0 +1,65 @@
+# Translation template for the discord feature of L4D2 Tracker.
+#
+# To translate: copy this file to features\discord\locales\<code>.po (de.po, es.po, pt-BR.po...), fill in every msgstr,
+# put your language's name in X-Language-Name, then restart the tracker (or Settings > Appearance > Reload languages).
+# Keep %s, %d, %lld and \n exactly as they are, in the same order. An empty msgstr shows the English text.
+# Poedit (poedit.net) or any text editor that saves UTF-8 works.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: \n"
+"X-Language-Name: \n"
+"Last-Translator: \n"
+
+#: features/discord/main.lua:37
+msgid "In the menu"
+msgstr ""
+
+#: features/discord/main.lua:50
+msgid "In a game"
+msgstr ""
+
+#: features/discord/main.lua:56
+msgid "Playing"
+msgstr ""
+
+#: features/discord/main.lua:88
+msgid "Connected to Discord"
+msgstr ""
+
+#: features/discord/main.lua:90
+msgid "Discord isn't running"
+msgstr ""
+
+#: features/discord/main.lua:92
+msgid "Discord refused: "
+msgstr ""
+
+#: features/discord/main.lua:94
+msgid "Connecting to Discord..."
+msgstr ""
+
+#: features/discord/main.lua:96
+msgid "Nothing to show: start the game"
+msgstr ""
+
+#: features/discord/main.lua:101
+msgid "Show it in the main menu too"
+msgstr ""
+
+#: features/discord/main.lua:102
+msgid "Show the chapter"
+msgstr ""
+
+#: features/discord/main.lua:103
+msgid "Show how many are playing"
+msgstr ""
+
+#: features/discord/main.lua:104
+msgid "Show how long you've been playing"
+msgstr ""
+
+#: features/discord/main.lua:105
+msgid "Show the server's name"
+msgstr ""
+

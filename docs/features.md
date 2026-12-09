@@ -189,9 +189,11 @@ Needs `servers = yes`.
 ### discord
 
 Your Discord status ("Playing L4D2 Tracker" and a few lines under it), through the Discord app on the same PC.
-Needs `discord = <application id>` in `feature.ini`: make an application at
-[discord.com/developers](https://discord.com/developers/applications); its name is the "Playing ..." text,
-and pictures you upload under *Rich Presence > Art Assets* can be used by name.
+Needs `discord = <application id>` in `feature.ini`. The application's name is the "Playing ..." line. Use
+Left 4 Dead 2's own, `356954277803065354` (from Discord's game list), and the status goes under the
+"Playing Left 4 Dead 2" Discord shows anyway; or make an application of your own at
+[discord.com/developers](https://discord.com/developers/applications), where pictures you upload under
+*Rich Presence > Art Assets* can be used by name.
 
 - `discord.set{...}`: shows it. Any of: `details`, `state` (lines of text), `start_time` / `end_time` (unix
   time: Discord counts up from the start or down to the end), `large_image`, `large_text`, `small_image`,

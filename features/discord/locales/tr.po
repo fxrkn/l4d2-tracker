@@ -1,0 +1,45 @@
+# Discord feature of L4D2 Tracker: Türkçe translation.
+# Made from template.pot (tools\make-pot.ps1 -Feature discord). Keep %s, %d and \n as they are.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: tr\n"
+
+msgid "In the menu"
+msgstr "Ana menüde"
+
+msgid "In a game"
+msgstr "Oyunda"
+
+msgid "Playing"
+msgstr "Oynuyor"
+
+msgid "Connected to Discord"
+msgstr "Discord'a bağlı"
+
+msgid "Discord isn't running"
+msgstr "Discord açık değil"
+
+msgid "Discord refused: "
+msgstr "Discord kabul etmedi: "
+
+msgid "Connecting to Discord..."
+msgstr "Discord'a bağlanıyor..."
+
+msgid "Nothing to show: start the game"
+msgstr "Gösterilecek bir şey yok: oyunu başlat"
+
+msgid "Show it in the main menu too"
+msgstr "Ana menüdeyken de göster"
+
+msgid "Show the chapter"
+msgstr "Bölümü göster"
+
+msgid "Show how many are playing"
+msgstr "Kaç kişi oynadığını göster"
+
+msgid "Show how long you've been playing"
+msgstr "Ne kadar süredir oynadığını göster"
+
+msgid "Show the server's name"
+msgstr "Sunucunun adını göster"
