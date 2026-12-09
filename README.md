@@ -4,6 +4,11 @@ Simply tracks your game sessions by connecting to your game console.
 
 Easy to use and easy to develop, feel free to add new features.
 
+<p align="center">
+  <img src="assets/s1.png" width="49%" alt="Current game: who you're playing with">
+  <img src="assets/s2.png" width="49%" alt="History: your past games">
+</p>
+
 **[Download the latest release](https://github.com/fxrkn/l4d2-tracker/releases/latest)**, unzip it anywhere and run `l4d2-tracker.exe`.
 
 ## Setup
