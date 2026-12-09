@@ -25,6 +25,7 @@ Copy-Item (Join-Path $bin 'l4d2-tracker.exe') $stage
 foreach ($dir in 'themes', 'locales') { Copy-Item (Join-Path $root $dir) $stage -Recurse }
 Copy-Item (Join-Path $bin 'features') $stage -Recurse
 Copy-Item (Join-Path $root 'LICENSE') $stage
+Copy-Item (Join-Path $root 'THIRD-PARTY-NOTICES.txt') $stage   # Dear ImGui and nlohmann/json are built into the exe
 
 $zip = Join-Path $out "$name.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
