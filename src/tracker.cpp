@@ -208,7 +208,6 @@ void Tracker::OnSnapshot(const StatusSnapshot& s) {
             if (je->address.empty()) je->address = s.address;
             if (!s.map.empty()) je->map = MapText(s.map);
             je->connecting = false;
-            je->cjk = HasCjk(je->text);
             je->time = now;
             joinEventId_ = 0;
             joiningAt_ = bannerAt_ = 0;
@@ -355,7 +354,6 @@ void Tracker::UpdateJoinEvent() {
     e->text = joiningName_;
     e->address = joiningAddress_;
     e->map = joiningMap_.empty() ? "" : MapText(joiningMap_);
-    e->cjk = HasCjk(joiningName_);
     e->time = NowUnix();
 }
 

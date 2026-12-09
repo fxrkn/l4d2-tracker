@@ -91,10 +91,6 @@ msgstr "Girildi:"
 msgid "a server"
 msgstr "bir sunucu"
 
-#: src/hud.cpp:144 src/hud.cpp:374 src/hud.cpp:384 src/main.cpp:889 src/main.cpp:904
-msgid "CJK SERVER"
-msgstr "CJK SUNUCU"
-
 #: src/hud.cpp:147 src/main.cpp:1134 src/main.cpp:1204 src/main.cpp:1600
 msgid "(team)"
 msgstr "(takım)"

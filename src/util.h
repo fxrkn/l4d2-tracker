@@ -27,5 +27,3 @@ std::string FixTextEncoding(const std::string& s);
 
 // Reads the code point at s[i] and moves i past it; an invalid byte is returned as itself (one byte).
 uint32_t NextCodePoint(const std::string& s, size_t& i);
-// True if the text has Chinese / Japanese / Korean characters (typical of Asian servers' names).
-bool HasCjk(const std::string& s);

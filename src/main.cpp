@@ -741,11 +741,9 @@ static void DrawStatusBar(App& a) {
         ImGui::TextDisabled(T("(launch it with -netconport %d)"), a.cfg.netconPort);
     } else if (joining) {
         const std::string& name = a.lobby.joiningName.empty() ? a.lobby.joiningAddress : a.lobby.joiningName;
-        bool cjk = HasCjk(a.lobby.joiningName);
         ImGui::TextColored(kYellow, T("Joining"));
         ImGui::SameLine();
-        ImGui::TextColored(cjk ? kRed : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%s", name.c_str());
-        if (cjk) { ImGui::SameLine(); ImGui::TextColored(kRed, T("CJK SERVER")); }
+        ImGui::TextUnformatted(name.c_str());
         if (!a.lobby.joiningName.empty()) { ImGui::SameLine(); ImGui::TextDisabled("| %s", a.lobby.joiningAddress.c_str()); }
         BlockButton(a, a.lobby.joiningAddress, IpOnly(a.lobby.joiningAddress).empty() ? a.lobby.joiningName : "");
     } else if (!fresh) {
@@ -760,7 +758,6 @@ static void DrawStatusBar(App& a) {
         const std::string& addr = a.lobby.connectAddress.empty() ? a.lobby.address : a.lobby.connectAddress;
         ImGui::TextDisabled(T("| %s | %s | %s | %d players, %d bots"), a.lobby.hostname.c_str(), addr.c_str(),
                             MapText(a, a.lobby.map).c_str(), (int)a.lobby.players.size(), a.lobby.bots);
-        if (HasCjk(a.lobby.hostname)) { ImGui::SameLine(); ImGui::TextColored(kRed, T("CJK SERVER")); }
         BlockButton(a, a.lobby.connectAddress, a.lobby.hostname);
     }
 

@@ -66,7 +66,6 @@ struct TrackerEvent {
     std::string address;
     std::string map;             // map description
     bool connecting = false;
-    bool cjk = false;            // name in Chinese / Japanese / Korean
 };
 
 // Turns status snapshots into games, encounters and events.

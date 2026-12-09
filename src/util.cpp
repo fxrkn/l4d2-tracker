@@ -154,15 +154,3 @@ uint32_t NextCodePoint(const std::string& s, size_t& i) {
     return cp;
 }
 
-bool HasCjk(const std::string& s) {
-    for (size_t i = 0; i < s.size();) {
-        uint32_t cp = NextCodePoint(s, i);
-        if ((cp >= 0x2E80 && cp <= 0x9FFF) ||    // CJK radicals, punctuation, kana, ideographs
-            (cp >= 0xAC00 && cp <= 0xD7AF) ||    // Hangul
-            (cp >= 0xF900 && cp <= 0xFAFF) ||    // compatibility ideographs
-            (cp >= 0xFF00 && cp <= 0xFFEF) ||    // full-width forms
-            (cp >= 0x20000 && cp <= 0x2FFFF))
-            return true;
-    }
-    return false;
-}
