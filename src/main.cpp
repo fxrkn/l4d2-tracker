@@ -30,6 +30,7 @@
 #include "i18n.h"
 #include "theme.h"
 #include "util.h"
+#include "version.h"
 
 // ---------------------------------------------------------------- D3D11 plumbing (from the ImGui example)
 
@@ -1861,6 +1862,7 @@ static void DrawSettingsData(App& a) {
 
 static void DrawSettingsAbout(App&) {
     PageTitle(T("L4D2 Player Tracker"));
+    ImGui::TextDisabled(T("Version %s"), TRACKER_VERSION);
     ImGui::TextUnformatted(T("Remembers the players you meet in Left 4 Dead 2."));
     ImGui::TextDisabled(T("Open source under the MIT license. Not affiliated with or endorsed by Valve."));
     ImGui::Spacing();

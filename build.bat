@@ -36,12 +36,11 @@ for /d %%F in (src\features\*) do (
     cl %CFLAGS% /Fo"obj\\features\\%%~nxF\\" /c "%%F\*.cpp" || exit /b 1
 )
 
-rem App icon: embedded only when assets\icon.ico exists
-set RES=
-if exist assets\icon.ico (
-    rc /nologo /fo obj\app.res src\app.rc || exit /b 1
-    set RES=obj\app.res
-)
+rem Version info (src\version.h), and the app icon when assets\icon.ico exists
+set RCFLAGS=
+if exist assets\icon.ico set RCFLAGS=/dHAVE_ICON
+rc /nologo %RCFLAGS% /fo obj\app.res src\app.rc || exit /b 1
+set RES=obj\app.res
 
 setlocal enabledelayedexpansion
 set OBJS=obj\*.obj

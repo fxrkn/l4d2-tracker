@@ -2,6 +2,7 @@ obj/
 bin/
 .vs/
 build/
+release/
 # Contains your Steam API key and your player history
 config.ini
 *.db

@@ -15,7 +15,7 @@ msgstr ""
 msgid "All modes"
 msgstr ""
 
-#: src/features/lobbies/lobbies.cpp:14 src/features/lobbies/lobbies.cpp:471 src/main.cpp:896 src/main.cpp:1286
+#: src/features/lobbies/lobbies.cpp:14 src/features/lobbies/lobbies.cpp:471 src/main.cpp:897 src/main.cpp:1287
 msgid "Campaign"
 msgstr ""
 
@@ -271,7 +271,7 @@ msgstr ""
 msgid "No public lobby matches. Try another range or fewer filters."
 msgstr ""
 
-#: src/features/lobbies/lobbies.cpp:472 src/main.cpp:1725
+#: src/features/lobbies/lobbies.cpp:472 src/main.cpp:1726
 msgid "Mode"
 msgstr ""
 
@@ -279,11 +279,11 @@ msgstr ""
 msgid "Difficulty"
 msgstr ""
 
-#: src/features/lobbies/lobbies.cpp:474 src/main.cpp:1290 src/main.cpp:1979
+#: src/features/lobbies/lobbies.cpp:474 src/main.cpp:1291 src/main.cpp:1981
 msgid "Players"
 msgstr ""
 
-#: src/features/lobbies/lobbies.cpp:475 src/main.cpp:1287 src/main.cpp:1491
+#: src/features/lobbies/lobbies.cpp:475 src/main.cpp:1288 src/main.cpp:1492
 msgid "Server"
 msgstr ""
 
@@ -379,7 +379,7 @@ msgstr ""
 msgid ", last %s"
 msgstr ""
 
-#: src/hud.cpp:111 src/main.cpp:1122
+#: src/hud.cpp:111 src/main.cpp:1123
 #, c-format
 msgid "(was %s)"
 msgstr ""
@@ -392,15 +392,15 @@ msgstr ""
 msgid " is here"
 msgstr ""
 
-#: src/hud.cpp:114 src/hud.cpp:399 src/main.cpp:587 src/main.cpp:1263 src/main.cpp:1393
+#: src/hud.cpp:114 src/hud.cpp:399 src/main.cpp:588 src/main.cpp:1264 src/main.cpp:1394
 msgid "FRIEND"
 msgstr ""
 
-#: src/hud.cpp:116 src/hud.cpp:397 src/main.cpp:589 src/main.cpp:1395
+#: src/hud.cpp:116 src/hud.cpp:397 src/main.cpp:590 src/main.cpp:1396
 msgid "BAN"
 msgstr ""
 
-#: src/hud.cpp:118 src/main.cpp:591
+#: src/hud.cpp:118 src/main.cpp:592
 msgid "note"
 msgstr ""
 
@@ -433,15 +433,15 @@ msgstr ""
 msgid "a server"
 msgstr ""
 
-#: src/hud.cpp:144 src/hud.cpp:374 src/hud.cpp:384 src/main.cpp:710 src/main.cpp:725
+#: src/hud.cpp:144 src/hud.cpp:374 src/hud.cpp:384 src/main.cpp:711 src/main.cpp:726
 msgid "CJK SERVER"
 msgstr ""
 
-#: src/hud.cpp:147 src/main.cpp:955 src/main.cpp:1025 src/main.cpp:1421
+#: src/hud.cpp:147 src/main.cpp:956 src/main.cpp:1026 src/main.cpp:1422
 msgid "(team)"
 msgstr ""
 
-#: src/hud.cpp:147 src/main.cpp:787 src/main.cpp:1022 src/main.cpp:1421
+#: src/hud.cpp:147 src/main.cpp:788 src/main.cpp:1023 src/main.cpp:1422
 msgid "You"
 msgstr ""
 
@@ -470,959 +470,964 @@ msgstr ""
 msgid "Joining: "
 msgstr ""
 
-#: src/hud.cpp:402 src/main.cpp:586
+#: src/hud.cpp:402 src/main.cpp:587
 msgid "NEW"
 msgstr ""
 
-#: src/main.cpp:129
+#: src/main.cpp:130
 #, c-format
 msgid "Left blocked server %s"
 msgstr ""
 
-#: src/main.cpp:160
+#: src/main.cpp:161
 #, c-format
 msgid "Firewall rule added: %s can't be reached any more."
 msgstr ""
 
-#: src/main.cpp:161
+#: src/main.cpp:162
 msgid "No firewall rule (permission refused?). Auto-leave still works."
 msgstr ""
 
-#: src/main.cpp:162 src/main.cpp:182
+#: src/main.cpp:163 src/main.cpp:183
 #, c-format
 msgid "Unblocked %s."
 msgstr ""
 
-#: src/main.cpp:162
+#: src/main.cpp:163
 msgid "Couldn't remove the firewall rule (permission refused?)."
 msgstr ""
 
-#: src/main.cpp:173
+#: src/main.cpp:174
 #, c-format
 msgid "Blocked %s (by name: its real ip isn't known)."
 msgstr ""
 
-#: src/main.cpp:191
+#: src/main.cpp:192
 msgid "Blocked"
 msgstr ""
 
-#: src/main.cpp:191
+#: src/main.cpp:192
 msgid "Block server"
 msgstr ""
 
-#: src/main.cpp:194
+#: src/main.cpp:195
 #, c-format
 msgid "Never play here again: adds a Windows Firewall rule for %s\n(Windows asks for permission) and leaves the server."
 msgstr ""
 
-#: src/main.cpp:196
+#: src/main.cpp:197
 msgid "this server"
 msgstr ""
 
-#: src/main.cpp:256
+#: src/main.cpp:257
 #, c-format
 msgid "%s is already used by the other hotkey."
 msgstr ""
 
-#: src/main.cpp:261
+#: src/main.cpp:262
 #, c-format
 msgid "Hotkey set to %s."
 msgstr ""
 
-#: src/main.cpp:341
+#: src/main.cpp:342
 #, c-format
 msgid "Campaign %s"
 msgstr ""
 
-#: src/main.cpp:342
+#: src/main.cpp:343
 msgid "Unknown"
 msgstr ""
 
-#: src/main.cpp:437
+#: src/main.cpp:438
 msgid " (not played)"
 msgstr ""
 
-#: src/main.cpp:459 src/main.cpp:1005
+#: src/main.cpp:460 src/main.cpp:1006
 msgid "Unknown server"
 msgstr ""
 
-#: src/main.cpp:565 src/main.cpp:859
+#: src/main.cpp:566 src/main.cpp:860
 msgid "private"
 msgstr ""
 
-#: src/main.cpp:589
+#: src/main.cpp:590
 msgid "VAC BAN"
 msgstr ""
 
-#: src/main.cpp:626
+#: src/main.cpp:627
 msgid ": show / hide"
 msgstr ""
 
-#: src/main.cpp:672
+#: src/main.cpp:673
 #, c-format
 msgid "Source code on GitHub\n%s"
 msgstr ""
 
-#: src/main.cpp:701
+#: src/main.cpp:702
 msgid "Waiting for the game"
 msgstr ""
 
-#: src/main.cpp:703
+#: src/main.cpp:704
 #, c-format
 msgid "(launch it with -netconport %d)"
 msgstr ""
 
-#: src/main.cpp:707
+#: src/main.cpp:708
 msgid "Joining"
 msgstr ""
 
-#: src/main.cpp:714
+#: src/main.cpp:715
 msgid "Console connected, waiting for status..."
 msgstr ""
 
-#: src/main.cpp:716
+#: src/main.cpp:717
 msgid "Console connected"
 msgstr ""
 
-#: src/main.cpp:718
+#: src/main.cpp:719
 msgid "| Not in a game (main menu)"
 msgstr ""
 
-#: src/main.cpp:720
+#: src/main.cpp:721
 msgid "In game"
 msgstr ""
 
-#: src/main.cpp:723
+#: src/main.cpp:724
 #, c-format
 msgid "| %s | %s | %s | %d players, %d bots"
 msgstr ""
 
-#: src/main.cpp:731
+#: src/main.cpp:732
 msgid "Steam API: no key"
 msgstr ""
 
-#: src/main.cpp:733
+#: src/main.cpp:734
 msgid "Steam API: ready"
 msgstr ""
 
-#: src/main.cpp:746
+#: src/main.cpp:747
 #, c-format
 msgid "%d/%d finale"
 msgstr ""
 
-#: src/main.cpp:758 src/main.cpp:762
+#: src/main.cpp:759 src/main.cpp:763
 msgid "Close"
 msgstr ""
 
-#: src/main.cpp:760
+#: src/main.cpp:761
 msgid "PLAYER"
 msgstr ""
 
-#: src/main.cpp:769
+#: src/main.cpp:770
 msgid "Click a player to see details."
 msgstr ""
 
-#: src/main.cpp:773
+#: src/main.cpp:774
 msgid "Player not found."
 msgstr ""
 
-#: src/main.cpp:787
+#: src/main.cpp:788
 msgid "Steam friend"
 msgstr ""
 
-#: src/main.cpp:790
+#: src/main.cpp:791
 #, c-format
 msgid "Steam: %s"
 msgstr ""
 
-#: src/main.cpp:800
+#: src/main.cpp:801
 #, c-format
 msgid "Previously: %s"
 msgstr ""
 
-#: src/main.cpp:802
+#: src/main.cpp:803
 msgid "Open profile"
 msgstr ""
 
-#: src/main.cpp:804
+#: src/main.cpp:805
 msgid "Copy ID"
 msgstr ""
 
-#: src/main.cpp:806
+#: src/main.cpp:807
 msgid "SteamID copied."
 msgstr ""
 
-#: src/main.cpp:809
+#: src/main.cpp:810
 msgid "Refresh profile"
 msgstr ""
 
-#: src/main.cpp:811
+#: src/main.cpp:812
 msgid "Refreshing Steam profile..."
 msgstr ""
 
-#: src/main.cpp:817
+#: src/main.cpp:818
 msgid "No verdict"
 msgstr ""
 
-#: src/main.cpp:817
+#: src/main.cpp:818
 msgid "Trusted"
 msgstr ""
 
-#: src/main.cpp:817
+#: src/main.cpp:818
 msgid "Sus"
 msgstr ""
 
-#: src/main.cpp:817
+#: src/main.cpp:818
 msgid "Avoid"
 msgstr ""
 
-#: src/main.cpp:830
+#: src/main.cpp:831
 #, c-format
 msgid "Marked as %s."
 msgstr ""
 
-#: src/main.cpp:830
+#: src/main.cpp:831
 msgid "Verdict cleared."
 msgstr ""
 
-#: src/main.cpp:844 src/main.cpp:1218
+#: src/main.cpp:845 src/main.cpp:1219
 msgid "First met"
 msgstr ""
 
-#: src/main.cpp:846 src/main.cpp:1216
+#: src/main.cpp:847 src/main.cpp:1217
 msgid "Last met"
 msgstr ""
 
-#: src/main.cpp:848
+#: src/main.cpp:849
 msgid "Games together"
 msgstr ""
 
-#: src/main.cpp:850
+#: src/main.cpp:851
 msgid "Time together"
 msgstr ""
 
-#: src/main.cpp:852
+#: src/main.cpp:853
 msgid "L4D2 hours"
 msgstr ""
 
-#: src/main.cpp:854
+#: src/main.cpp:855
 msgid "Steam account"
 msgstr ""
 
-#: src/main.cpp:856
+#: src/main.cpp:857
 #, c-format
 msgid "%s (%lld years old)"
 msgstr ""
 
-#: src/main.cpp:860
+#: src/main.cpp:861
 msgid "Country"
 msgstr ""
 
-#: src/main.cpp:862
+#: src/main.cpp:863
 msgid "Profile"
 msgstr ""
 
-#: src/main.cpp:863
+#: src/main.cpp:864
 msgid "not fetched yet"
 msgstr ""
 
-#: src/main.cpp:864
+#: src/main.cpp:865
 msgid "Public"
 msgstr ""
 
-#: src/main.cpp:864
+#: src/main.cpp:865
 msgid "Private"
 msgstr ""
 
-#: src/main.cpp:865 src/main.cpp:1220
+#: src/main.cpp:866 src/main.cpp:1221
 msgid "Bans"
 msgstr ""
 
-#: src/main.cpp:867
+#: src/main.cpp:868
 msgid "Clean"
 msgstr ""
 
-#: src/main.cpp:869
+#: src/main.cpp:870
 #, c-format
 msgid "%d VAC, %d game ban(s)%s"
 msgstr ""
 
-#: src/main.cpp:870
+#: src/main.cpp:871
 msgid ", community ban"
 msgstr ""
 
-#: src/main.cpp:871
+#: src/main.cpp:872
 #, c-format
 msgid "last ban %d days ago"
 msgstr ""
 
-#: src/main.cpp:873
+#: src/main.cpp:874
 msgid "Profile data"
 msgstr ""
 
-#: src/main.cpp:878
+#: src/main.cpp:879
 msgid "Note and tags"
 msgstr ""
 
-#: src/main.cpp:880
+#: src/main.cpp:881
 msgid "tags: good medic, rusher, afk..."
 msgstr ""
 
-#: src/main.cpp:882 src/main.cpp:1580 src/main.cpp:1595 src/main.cpp:1609
+#: src/main.cpp:883 src/main.cpp:1581 src/main.cpp:1596 src/main.cpp:1610
 msgid "Save"
 msgstr ""
 
-#: src/main.cpp:885
+#: src/main.cpp:886
 msgid "Note saved."
 msgstr ""
 
-#: src/main.cpp:889
+#: src/main.cpp:890
 #, c-format
 msgid "Games together (%d)"
 msgstr ""
 
-#: src/main.cpp:891
+#: src/main.cpp:892
 msgid "Games are recorded from this version on."
 msgstr ""
 
-#: src/main.cpp:897 src/main.cpp:1288
+#: src/main.cpp:898 src/main.cpp:1289
 msgid "When"
 msgstr ""
 
-#: src/main.cpp:906
+#: src/main.cpp:907
 #, c-format
 msgid "%s\nClick to open this game"
 msgstr ""
 
-#: src/main.cpp:921
+#: src/main.cpp:922
 #, c-format
 msgid "Earlier encounters (%d)"
 msgstr ""
 
-#: src/main.cpp:923
+#: src/main.cpp:924
 msgid "Recorded before campaigns were tracked."
 msgstr ""
 
-#: src/main.cpp:925
+#: src/main.cpp:926
 msgid "Date"
 msgstr ""
 
-#: src/main.cpp:926
+#: src/main.cpp:927
 msgid "Duration"
 msgstr ""
 
-#: src/main.cpp:927
+#: src/main.cpp:928
 msgid "Maps"
 msgstr ""
 
-#: src/main.cpp:945
+#: src/main.cpp:946
 #, c-format
 msgid "Name history (%d)"
 msgstr ""
 
-#: src/main.cpp:951
+#: src/main.cpp:952
 #, c-format
 msgid "Chat (%d)"
 msgstr ""
 
-#: src/main.cpp:953
+#: src/main.cpp:954
 msgid "No messages yet."
 msgstr ""
 
-#: src/main.cpp:966
+#: src/main.cpp:967
 msgid "Joins, leaves, map changes and chat will show up here."
 msgstr ""
 
-#: src/main.cpp:974
+#: src/main.cpp:975
 msgid "Search messages or names"
 msgstr ""
 
-#: src/main.cpp:977
+#: src/main.cpp:978
 #, c-format
 msgid "%d messages"
 msgstr ""
 
-#: src/main.cpp:983 src/main.cpp:1368
+#: src/main.cpp:984 src/main.cpp:1369
 msgid "Time"
 msgstr ""
 
-#: src/main.cpp:984 src/main.cpp:1094 src/main.cpp:1213 src/main.cpp:1367
+#: src/main.cpp:985 src/main.cpp:1095 src/main.cpp:1214 src/main.cpp:1368
 msgid "Player"
 msgstr ""
 
-#: src/main.cpp:985
+#: src/main.cpp:986
 msgid "Message"
 msgstr ""
 
-#: src/main.cpp:986
+#: src/main.cpp:987
 msgid "Map"
 msgstr ""
 
-#: src/main.cpp:1009
+#: src/main.cpp:1010
 msgid "Open game"
 msgstr ""
 
-#: src/main.cpp:1036
+#: src/main.cpp:1037
 msgid "Load older messages"
 msgstr ""
 
-#: src/main.cpp:1062
+#: src/main.cpp:1063
 #, c-format
 msgid "Chapter %d/%d: %s"
 msgstr ""
 
-#: src/main.cpp:1069
+#: src/main.cpp:1070
 #, c-format
 msgid "playing for %s"
 msgstr ""
 
-#: src/main.cpp:1079
+#: src/main.cpp:1080
 msgid "Can't reach the game console. In Steam, open Left 4 Dead 2 > Properties > Launch options, add this and restart the game:"
 msgstr ""
 
-#: src/main.cpp:1081
+#: src/main.cpp:1082
 #, c-format
 msgid "-netconport %d"
 msgstr ""
 
-#: src/main.cpp:1083
+#: src/main.cpp:1084
 msgid "No other players in the lobby right now."
 msgstr ""
 
-#: src/main.cpp:1095
+#: src/main.cpp:1096
 msgid "Met"
 msgstr ""
 
-#: src/main.cpp:1096
+#: src/main.cpp:1097
 msgid "Previous"
 msgstr ""
 
-#: src/main.cpp:1097 src/main.cpp:1215
+#: src/main.cpp:1098 src/main.cpp:1216
 msgid "Together"
 msgstr ""
 
-#: src/main.cpp:1099
+#: src/main.cpp:1100
 msgid "Status"
 msgstr ""
 
-#: src/main.cpp:1127
+#: src/main.cpp:1128
 msgid "First game"
 msgstr ""
 
-#: src/main.cpp:1128 src/main.cpp:1279
+#: src/main.cpp:1129 src/main.cpp:1280
 #, c-format
 msgid "%d games"
 msgstr ""
 
-#: src/main.cpp:1192
+#: src/main.cpp:1193
 msgid "Exported: players.csv"
 msgstr ""
 
-#: src/main.cpp:1195
+#: src/main.cpp:1196
 msgid "Couldn't write the CSV (is it open in Excel?)."
 msgstr ""
 
-#: src/main.cpp:1201
+#: src/main.cpp:1202
 msgid "Search: name, SteamID, tag, note"
 msgstr ""
 
-#: src/main.cpp:1204
+#: src/main.cpp:1205
 #, c-format
 msgid "%d / %d players"
 msgstr ""
 
-#: src/main.cpp:1206 src/main.cpp:1833
+#: src/main.cpp:1207 src/main.cpp:1834
 msgid "Export CSV"
 msgstr ""
 
-#: src/main.cpp:1214 src/main.cpp:1369 src/main.cpp:1979
+#: src/main.cpp:1215 src/main.cpp:1370 src/main.cpp:1981
 msgid "Games"
 msgstr ""
 
-#: src/main.cpp:1221
+#: src/main.cpp:1222
 msgid "Tags / note"
 msgstr ""
 
-#: src/main.cpp:1258
+#: src/main.cpp:1259
 #, c-format
 msgid "%d VAC / %d"
 msgstr ""
 
-#: src/main.cpp:1259
+#: src/main.cpp:1260
 msgid "none"
 msgstr ""
 
-#: src/main.cpp:1262 src/main.cpp:1392
+#: src/main.cpp:1263 src/main.cpp:1393
 msgid "YOU"
 msgstr ""
 
-#: src/main.cpp:1289
+#: src/main.cpp:1290
 msgid "Length"
 msgstr ""
 
-#: src/main.cpp:1315
+#: src/main.cpp:1316
 msgid "playing now"
 msgstr ""
 
-#: src/main.cpp:1326
+#: src/main.cpp:1327
 #, c-format
 msgid "| %d msg"
 msgstr ""
 
-#: src/main.cpp:1336
+#: src/main.cpp:1337
 msgid "Select a game to see who played and what was said."
-msgstr ""
-
-#: src/main.cpp:1352
-#, c-format
-msgid "%d/%d chapters, reached the finale"
 msgstr ""
 
 #: src/main.cpp:1353
 #, c-format
+msgid "%d/%d chapters, reached the finale"
+msgstr ""
+
+#: src/main.cpp:1354
+#, c-format
 msgid "%d/%d chapters"
 msgstr ""
 
-#: src/main.cpp:1364
+#: src/main.cpp:1365
 #, c-format
 msgid "PLAYERS (%d)"
 msgstr ""
 
-#: src/main.cpp:1402
+#: src/main.cpp:1403
 msgid "Games played together in total"
 msgstr ""
 
-#: src/main.cpp:1410
+#: src/main.cpp:1411
 #, c-format
 msgid "CHAT (%d)"
 msgstr ""
 
-#: src/main.cpp:1411
+#: src/main.cpp:1412
 msgid "No messages in this game."
 msgstr ""
 
-#: src/main.cpp:1453
+#: src/main.cpp:1454
 #, c-format
 msgid "Backed up %d players: %s"
 msgstr ""
 
-#: src/main.cpp:1456
+#: src/main.cpp:1457
 msgid "Couldn't write the backup."
 msgstr ""
 
-#: src/main.cpp:1476
+#: src/main.cpp:1477
 #, c-format
 msgid "Restored notes for %d players."
 msgstr ""
 
-#: src/main.cpp:1485
+#: src/main.cpp:1486
 msgid "Blocked servers"
 msgstr ""
 
-#: src/main.cpp:1486
+#: src/main.cpp:1487
 msgid "Leave blocked servers right away"
 msgstr ""
 
-#: src/main.cpp:1487
+#: src/main.cpp:1488
 msgid "Waiting for Windows to allow the firewall change..."
 msgstr ""
 
-#: src/main.cpp:1489
+#: src/main.cpp:1490
 msgid "No blocked servers."
 msgstr ""
 
-#: src/main.cpp:1492
+#: src/main.cpp:1493
 msgid "IP"
 msgstr ""
 
-#: src/main.cpp:1493
+#: src/main.cpp:1494
 msgid "Added"
 msgstr ""
 
-#: src/main.cpp:1505
+#: src/main.cpp:1506
 msgid "FW"
 msgstr ""
 
-#: src/main.cpp:1506
+#: src/main.cpp:1507
 msgid "Blocked in Windows Firewall"
 msgstr ""
 
-#: src/main.cpp:1512
+#: src/main.cpp:1513
 msgid "Unblock"
 msgstr ""
 
-#: src/main.cpp:1515
+#: src/main.cpp:1516
 msgid "Add firewall rule"
 msgstr ""
 
-#: src/main.cpp:1527 src/main.cpp:1562
+#: src/main.cpp:1528 src/main.cpp:1563
 msgid "Game & console"
 msgstr ""
 
-#: src/main.cpp:1527 src/main.cpp:1604
+#: src/main.cpp:1528 src/main.cpp:1605
 msgid "Steam"
 msgstr ""
 
-#: src/main.cpp:1527 src/main.cpp:1626
+#: src/main.cpp:1528 src/main.cpp:1627
 msgid "Appearance"
 msgstr ""
 
-#: src/main.cpp:1527 src/main.cpp:1720
+#: src/main.cpp:1528 src/main.cpp:1721
 msgid "Mini HUD"
 msgstr ""
 
-#: src/main.cpp:1528 src/main.cpp:1742
+#: src/main.cpp:1529 src/main.cpp:1743
 msgid "Hotkeys"
 msgstr ""
 
-#: src/main.cpp:1528 src/main.cpp:1769
+#: src/main.cpp:1529 src/main.cpp:1770
 msgid "Features"
 msgstr ""
 
-#: src/main.cpp:1528 src/main.cpp:1829
+#: src/main.cpp:1529 src/main.cpp:1830
 msgid "Data"
 msgstr ""
 
-#: src/main.cpp:1528
+#: src/main.cpp:1529
 msgid "About"
 msgstr ""
 
-#: src/main.cpp:1543
+#: src/main.cpp:1544
 msgid "Settings saved."
 msgstr ""
 
-#: src/main.cpp:1563
+#: src/main.cpp:1564
 msgid "Launch options"
 msgstr ""
 
-#: src/main.cpp:1568
+#: src/main.cpp:1569
 msgid "Copy"
 msgstr ""
 
-#: src/main.cpp:1570
+#: src/main.cpp:1571
 msgid "Launch option copied."
 msgstr ""
 
-#: src/main.cpp:1573
+#: src/main.cpp:1574
 msgid "Console connection"
 msgstr ""
 
-#: src/main.cpp:1575
+#: src/main.cpp:1576
 msgid "Port"
 msgstr ""
 
-#: src/main.cpp:1577
+#: src/main.cpp:1578
 msgid "Password (optional)"
 msgstr ""
 
-#: src/main.cpp:1579
+#: src/main.cpp:1580
 msgid "Poll interval (s)"
 msgstr ""
 
-#: src/main.cpp:1582
+#: src/main.cpp:1583
 msgid "Game files"
 msgstr ""
 
-#: src/main.cpp:1584
+#: src/main.cpp:1585
 msgid "Reading the game files..."
 msgstr ""
 
-#: src/main.cpp:1586
+#: src/main.cpp:1587
 #, c-format
 msgid "%d campaigns found"
 msgstr ""
 
-#: src/main.cpp:1588
+#: src/main.cpp:1589
 #, c-format
 msgid "in %s"
 msgstr ""
 
-#: src/main.cpp:1590
+#: src/main.cpp:1591
 msgid "Left 4 Dead 2 not found."
 msgstr ""
 
-#: src/main.cpp:1593
+#: src/main.cpp:1594
 msgid "Game folder"
 msgstr ""
 
-#: src/main.cpp:1593
+#: src/main.cpp:1594
 msgid "empty = find it through Steam"
 msgstr ""
 
-#: src/main.cpp:1598
+#: src/main.cpp:1599
 msgid "Saved. Restart the tracker to read the new folder."
 msgstr ""
 
-#: src/main.cpp:1606
+#: src/main.cpp:1607
 msgid "API key"
 msgstr ""
 
-#: src/main.cpp:1608
+#: src/main.cpp:1609
 msgid "Show"
 msgstr ""
 
-#: src/main.cpp:1611
+#: src/main.cpp:1612
 msgid "Get a key"
 msgstr ""
 
-#: src/main.cpp:1613
+#: src/main.cpp:1614
 msgid "Friends"
 msgstr ""
 
-#: src/main.cpp:1614
+#: src/main.cpp:1615
 msgid "Steam isn't running"
 msgstr ""
 
-#: src/main.cpp:1615
+#: src/main.cpp:1616
 msgid "Needs the API key"
 msgstr ""
 
-#: src/main.cpp:1616
+#: src/main.cpp:1617
 msgid "Loading..."
 msgstr ""
 
-#: src/main.cpp:1619
+#: src/main.cpp:1620
 msgid "Reload friends"
 msgstr ""
 
-#: src/main.cpp:1621
+#: src/main.cpp:1622
 msgid "Reloading the friends list..."
 msgstr ""
 
-#: src/main.cpp:1627
+#: src/main.cpp:1628
 msgid "Language"
 msgstr ""
 
-#: src/main.cpp:1646
+#: src/main.cpp:1647
 msgid "Reload languages"
 msgstr ""
 
-#: src/main.cpp:1649
+#: src/main.cpp:1650
 #, c-format
 msgid "%d languages loaded."
 msgstr ""
 
-#: src/main.cpp:1652
+#: src/main.cpp:1653
 msgid "Open locales folder"
 msgstr ""
 
-#: src/main.cpp:1658
+#: src/main.cpp:1659
 msgid "Theme"
 msgstr ""
 
-#: src/main.cpp:1699
+#: src/main.cpp:1700
 msgid "Reload themes"
 msgstr ""
 
-#: src/main.cpp:1702
+#: src/main.cpp:1703
 #, c-format
 msgid "%d themes loaded."
 msgstr ""
 
-#: src/main.cpp:1705
+#: src/main.cpp:1706
 msgid "Open themes folder"
 msgstr ""
 
-#: src/main.cpp:1711
+#: src/main.cpp:1712
 msgid "Window"
 msgstr ""
 
-#: src/main.cpp:1712
+#: src/main.cpp:1713
 msgid "Always on top"
 msgstr ""
 
-#: src/main.cpp:1722
+#: src/main.cpp:1723
 msgid "Show the mini HUD over the game"
 msgstr ""
 
-#: src/main.cpp:1723
+#: src/main.cpp:1724
 msgid "Always visible"
 msgstr ""
 
-#: src/main.cpp:1723
+#: src/main.cpp:1724
 msgid "Pop up on events"
 msgstr ""
 
-#: src/main.cpp:1726
+#: src/main.cpp:1727
 msgid "Top left"
 msgstr ""
 
-#: src/main.cpp:1726
+#: src/main.cpp:1727
 msgid "Top right"
 msgstr ""
 
-#: src/main.cpp:1726
+#: src/main.cpp:1727
 msgid "Bottom left"
 msgstr ""
 
-#: src/main.cpp:1726
+#: src/main.cpp:1727
 msgid "Bottom right"
 msgstr ""
 
-#: src/main.cpp:1728
+#: src/main.cpp:1729
 msgid "Corner"
 msgstr ""
 
-#: src/main.cpp:1730
+#: src/main.cpp:1731
 msgid "Background opacity"
 msgstr ""
 
-#: src/main.cpp:1732
+#: src/main.cpp:1733
 msgid "Event duration (s)"
 msgstr ""
 
-#: src/main.cpp:1734
+#: src/main.cpp:1735
 msgid "Max events"
 msgstr ""
 
-#: src/main.cpp:1735
+#: src/main.cpp:1736
 msgid "Show the player list"
 msgstr ""
 
-#: src/main.cpp:1737
+#: src/main.cpp:1738
 msgid "Show chat"
 msgstr ""
 
-#: src/main.cpp:1754
+#: src/main.cpp:1755
 msgid "Press a key...  (Esc cancels)"
 msgstr ""
 
-#: src/main.cpp:1760
+#: src/main.cpp:1761
 msgid "taken by another program, pick another key"
 msgstr ""
 
-#: src/main.cpp:1764
+#: src/main.cpp:1765
 msgid "Show / hide this window"
 msgstr ""
 
-#: src/main.cpp:1765
+#: src/main.cpp:1766
 msgid "Show / hide the mini HUD"
 msgstr ""
 
-#: src/main.cpp:1770
+#: src/main.cpp:1771
 msgid "Open features folder"
 msgstr ""
 
-#: src/main.cpp:1777
+#: src/main.cpp:1778
 msgid "No features installed."
 msgstr ""
 
-#: src/main.cpp:1785
+#: src/main.cpp:1786
 msgid "On"
 msgstr ""
 
-#: src/main.cpp:1786
+#: src/main.cpp:1787
 msgid "Feature"
 msgstr ""
 
-#: src/main.cpp:1787
+#: src/main.cpp:1788
 msgid "Description"
 msgstr ""
 
-#: src/main.cpp:1808
+#: src/main.cpp:1809
 msgid "needs a newer tracker"
 msgstr ""
 
-#: src/main.cpp:1820
+#: src/main.cpp:1821
 msgid "Turn it on to change its settings."
 msgstr ""
 
-#: src/main.cpp:1830
+#: src/main.cpp:1831
 #, c-format
 msgid "Database: %s"
 msgstr ""
 
-#: src/main.cpp:1831
+#: src/main.cpp:1832
 msgid "Open folder"
 msgstr ""
 
-#: src/main.cpp:1835
+#: src/main.cpp:1836
 msgid "Back up notes (JSON)"
 msgstr ""
 
-#: src/main.cpp:1837
+#: src/main.cpp:1838
 msgid "Restore backup..."
 msgstr ""
 
-#: src/main.cpp:1839
+#: src/main.cpp:1840
 msgid "Avatars"
 msgstr ""
 
-#: src/main.cpp:1847
+#: src/main.cpp:1848
 #, c-format
 msgid "%d avatars, %.1f MB"
 msgstr ""
 
-#: src/main.cpp:1849
+#: src/main.cpp:1850
 msgid "30 days"
 msgstr ""
 
-#: src/main.cpp:1849
+#: src/main.cpp:1850
 msgid "90 days"
 msgstr ""
 
-#: src/main.cpp:1849
+#: src/main.cpp:1850
 msgid "180 days"
 msgstr ""
 
-#: src/main.cpp:1849
+#: src/main.cpp:1850
 msgid "1 year"
 msgstr ""
 
-#: src/main.cpp:1849
+#: src/main.cpp:1850
 msgid "Forever"
 msgstr ""
 
-#: src/main.cpp:1854
+#: src/main.cpp:1855
 msgid "Keep avatars of players you haven't seen for"
 msgstr ""
 
-#: src/main.cpp:1859
+#: src/main.cpp:1860
 msgid "Friends and players you marked keep theirs. Removed ones download again when needed."
 msgstr ""
 
-#: src/main.cpp:1863
+#: src/main.cpp:1864
 msgid "L4D2 Player Tracker"
 msgstr ""
 
-#: src/main.cpp:1864
+#: src/main.cpp:1865
+#, c-format
+msgid "Version %s"
+msgstr ""
+
+#: src/main.cpp:1866
 msgid "Remembers the players you meet in Left 4 Dead 2."
 msgstr ""
 
-#: src/main.cpp:1865
+#: src/main.cpp:1867
 msgid "Open source under the MIT license. Not affiliated with or endorsed by Valve."
 msgstr ""
 
-#: src/main.cpp:1938
+#: src/main.cpp:1940
 msgid "<< Player"
 msgstr ""
 
-#: src/main.cpp:1938
+#: src/main.cpp:1940
 msgid ">> Player"
 msgstr ""
 
-#: src/main.cpp:1942
+#: src/main.cpp:1944
 msgid "Show / hide the player panel"
 msgstr ""
 
-#: src/main.cpp:1944
+#: src/main.cpp:1946
 #, c-format
 msgid "Current game (%d)"
 msgstr ""
 
-#: src/main.cpp:1950
+#: src/main.cpp:1952
 msgid "History"
 msgstr ""
 
-#: src/main.cpp:1962
+#: src/main.cpp:1964
 msgid "Settings"
 msgstr ""
 
-#: src/main.cpp:1979
+#: src/main.cpp:1981
 msgid "Chat log"
 msgstr ""
 
-#: src/main.cpp:2000
+#: src/main.cpp:2002
 msgid "Activity"
 msgstr ""
 

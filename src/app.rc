@@ -1,2 +1,32 @@
-// Application icon: Explorer, taskbar, title bar and tray.
+#include <winver.h>
+#include "version.h"
+
+// Application icon: Explorer, taskbar, title bar and tray. build.bat defines HAVE_ICON when assets\icon.ico exists.
+#ifdef HAVE_ICON
 1 ICON "..\\assets\\icon.ico"
+#endif
+
+// Version shown in the exe's Properties > Details
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION TRACKER_VERSION_MAJOR, TRACKER_VERSION_MINOR, TRACKER_VERSION_PATCH, 0
+PRODUCTVERSION TRACKER_VERSION_MAJOR, TRACKER_VERSION_MINOR, TRACKER_VERSION_PATCH, 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "L4D2 Player Tracker"
+            VALUE "ProductName", "L4D2 Player Tracker"
+            VALUE "FileVersion", TRACKER_VERSION
+            VALUE "ProductVersion", TRACKER_VERSION
+            VALUE "OriginalFilename", "l4d2-tracker.exe"
+            VALUE "LegalCopyright", "MIT license"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

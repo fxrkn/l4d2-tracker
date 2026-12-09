@@ -1381,6 +1381,11 @@ msgstr "Arkadaşların ve işaretlediğin oyuncularınkiler silinmez. Silinenler
 msgid "L4D2 Player Tracker"
 msgstr "L4D2 Player Tracker"
 
+#: src/main.cpp:1865
+#, c-format
+msgid "Version %s"
+msgstr "Sürüm %s"
+
 #: src/main.cpp:2499
 msgid "Remembers the players you meet in Left 4 Dead 2."
 msgstr "Left 4 Dead 2'de karşılaştığın oyuncuları hatırlar."
