@@ -612,6 +612,36 @@ static std::string ProfileUrl(const PlayerInfo& p) {
 
 // ---------------------------------------------------------------- Title bar (borderless window)
 
+static ID3D11ShaderResourceView* g_logo = nullptr;   // the app icon, left of the title
+static int g_logoSize = 0;
+
+// The app icon from the exe's resources as a texture; null when built without assets\icon.ico.
+static ID3D11ShaderResourceView* LoadIconTexture(int size) {
+    HICON icon = (HICON)LoadImageW(GetModuleHandleW(nullptr), MAKEINTRESOURCEW(1), IMAGE_ICON, size, size, 0);
+    if (!icon) return nullptr;
+    ICONINFO ii{};
+    bool ok = GetIconInfo(icon, &ii) && ii.hbmColor;
+    std::vector<uint8_t> rgba((size_t)size * size * 4);
+    if (ok) {
+        BITMAPINFO bi{};
+        bi.bmiHeader.biSize = sizeof(bi.bmiHeader);
+        bi.bmiHeader.biWidth = size;
+        bi.bmiHeader.biHeight = -size;   // top-down
+        bi.bmiHeader.biPlanes = 1;
+        bi.bmiHeader.biBitCount = 32;
+        bi.bmiHeader.biCompression = BI_RGB;
+        HDC dc = GetDC(nullptr);
+        ok = GetDIBits(dc, ii.hbmColor, 0, size, rgba.data(), &bi, DIB_RGB_COLORS) == size;
+        ReleaseDC(nullptr, dc);
+    }
+    if (ii.hbmColor) DeleteObject(ii.hbmColor);
+    if (ii.hbmMask) DeleteObject(ii.hbmMask);
+    DestroyIcon(icon);
+    if (!ok) return nullptr;
+    for (size_t i = 0; i < rgba.size(); i += 4) std::swap(rgba[i], rgba[i + 2]);   // BGRA -> RGBA
+    return CreateTexture(rgba, size, size);
+}
+
 static void DrawTitleBar() {
     const float h = S(34);
     const float bw = S(46);
@@ -620,7 +650,14 @@ static void DrawTitleBar() {
     float ww = ImGui::GetWindowWidth();
     dl->AddRectFilled(wp, ImVec2(wp.x + ww, wp.y + h), ThemeU32(CurrentTheme().titleBar));
 
-    ImGui::SetCursorPos(ImVec2(S(12), (h - ImGui::GetTextLineHeight()) * 0.5f));
+    float x = S(12);
+    if (g_logo) {
+        float size = (float)g_logoSize;
+        ImGui::SetCursorPos(ImVec2(S(10), (h - size) * 0.5f));
+        ImGui::Image((ImTextureID)(intptr_t)g_logo, ImVec2(size, size));
+        x = S(10) + size + S(8);
+    }
+    ImGui::SetCursorPos(ImVec2(x, (h - ImGui::GetTextLineHeight()) * 0.5f));
     ImGui::TextUnformatted("L4D2 Tracker");
     ImGui::SameLine(0, S(16));
     if (g_app && g_app->cfg.mainHotkey) {
@@ -2324,12 +2361,14 @@ int main() {
         f.on = a.cfg.GetBool(f.id + ".enabled", false);
         f.impl->Load(a, f.dir);
     }
-    SetTheme(FindTheme(a.cfg.theme));   // unknown name: the built-in Source theme
+    SetTheme(FindTheme(a.cfg.theme));   // unknown name: the built-in Tracker theme
     SetupStyle(g_scale);
     ImGui_ImplWin32_Init(g_hwnd);
     ImGui_ImplDX11_Init(g_device, g_context);
     g_fonts = LoadUiFonts(17.0f);
     UseThemeFont(g_fonts);
+    g_logoSize = (int)(S(20) + 0.5f);
+    g_logo = LoadIconTexture(g_logoSize);
     ImGuiContext* mainContext = ImGui::GetCurrentContext();
 
     a.selfId = GetSelfSteamId();
@@ -2447,6 +2486,7 @@ int main() {
     ImGui::SetCurrentContext(mainContext);
     g_app = nullptr;
     app.reset();   // releases avatar textures before the device goes away
+    if (g_logo) { g_logo->Release(); g_logo = nullptr; }
 
     ImGui_ImplDX11_Shutdown();
     ImGui_ImplWin32_Shutdown();

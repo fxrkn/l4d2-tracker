@@ -3,7 +3,7 @@
 
 #include <string>
 
-// Colours of the UI. "Source" is built in; more themes are read from themes\*.ini next to the exe
+// Colours of the UI. "Tracker" (the default) and "Source" are built in; more themes are read from themes\*.ini next to the exe
 // (see themes\_template.ini for the format; files starting with "_" are skipped).
 struct Theme {
     std::string name;
@@ -24,7 +24,7 @@ struct Theme {
     bool classic = false; // VGUI look: Tahoma, bevelled frames
 };
 
-// Built-in Source theme plus every themes\*.ini in `dir`. Returns the problems found (empty: none).
+// The built-in themes plus every themes\*.ini in `dir`. Returns the problems found (empty: none).
 std::string LoadThemes(const std::string& dir);
 int ThemeCount();
 const Theme& GetTheme(int index);

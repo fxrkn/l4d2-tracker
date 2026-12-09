@@ -36,7 +36,38 @@ static Theme SourceTheme() {
     return t;
 }
 
-static std::vector<Theme> g_themes = {SourceTheme()};
+// The default theme, after the logo: dark slate-navy panels, white text, the cap's blue for highlights.
+// Kept quiet on purpose: the blue is only in what you act on (selection, tabs, check marks).
+static Theme TrackerTheme() {
+    Theme t;
+    t.name = "Tracker";
+    t.bg = Rgb(30, 36, 45);
+    t.panel = Rgb(25, 31, 39);
+    t.titleBar = Rgb(20, 25, 32);
+    t.border = Rgb(52, 63, 78);
+    t.frame = Rgb(17, 22, 29);
+    t.frameHover = Rgb(27, 35, 46);
+    t.text = Rgb(228, 234, 241);
+    t.textDim = Rgb(128, 143, 161);
+    t.button = Rgb(42, 56, 75);
+    t.buttonHover = Rgb(50, 72, 102);
+    t.buttonActive = Rgb(60, 88, 128);
+    t.select = Rgb(46, 86, 140, 0.60f);
+    t.selectHover = Rgb(54, 98, 158, 0.70f);
+    t.selectActive = Rgb(62, 110, 176, 0.80f);
+    t.tab = Rgb(35, 43, 54);
+    t.tabHover = Rgb(50, 72, 102);
+    t.tabSelected = Rgb(41, 64, 98);
+    t.tableHeader = Rgb(36, 45, 57);
+    t.accent = Rgb(92, 156, 230);
+    t.hudBg = Rgb(18, 23, 30);
+    t.classic = false;
+    return t;
+}
+
+static std::vector<Theme> BuiltInThemes() { return {TrackerTheme(), SourceTheme()}; }
+
+static std::vector<Theme> g_themes = BuiltInThemes();
 static int g_theme = 0;
 static int g_generation = 0;
 ImVec4 kAccent = g_themes[0].accent;
@@ -99,7 +130,7 @@ static std::string ReadThemeFile(const std::wstring& path, Theme& t) {
 
 std::string LoadThemes(const std::string& dir) {
     std::string current = g_themes[g_theme].name;
-    g_themes = {SourceTheme()};
+    g_themes = BuiltInThemes();
     std::string problems;
     WIN32_FIND_DATAW fd;
     HANDLE h = FindFirstFileW(Widen(dir + "\\*.ini").c_str(), &fd);

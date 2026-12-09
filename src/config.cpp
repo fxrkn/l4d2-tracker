@@ -91,7 +91,7 @@ bool SaveConfig(const std::string& path, const Config& cfg) {
         << "detail_open=" << (cfg.detailOpen ? 1 : 0) << "\n"
         << "# Avatars of players not seen for this many days are removed (0: keep all)\n"
         << "avatar_days=" << cfg.avatarDays << "\n"
-        << "# Theme name: Source (built in) or one from the themes folder\n"
+        << "# Theme name: Tracker or Source (built in), or one from the themes folder\n"
         << "theme=" << cfg.theme << "\n"
         << "# Language: en (built in) or the name of a file in the locales folder (tr for tr.po)\n"
         << "language=" << cfg.language << "\n"
