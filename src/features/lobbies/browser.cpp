@@ -1,4 +1,5 @@
-#include "lobbies.h"
+#include "browser.h"
+#include "steam.h"
 #include "util.h"
 
 #include <windows.h>
@@ -19,6 +20,11 @@ int64_t LobbyBrowser::UpdatedAt() {
 std::string LobbyBrowser::Error() {
     std::lock_guard<std::mutex> lk(mu_);
     return error_;
+}
+
+int LobbyBrowser::ActivePlayers() {
+    std::lock_guard<std::mutex> lk(mu_);
+    return activePlayers_;
 }
 
 std::vector<LobbyInfo> LobbyBrowser::Lobbies() {
@@ -70,7 +76,7 @@ static bool RunHelper(const std::string& exe, const std::string& args, std::stri
 
 static std::string Lower(std::string s) { return ToLowerAscii(std::move(s)); }
 
-static LobbyInfo ParseLobby(const json& j) {
+LobbyInfo ParseLobby(const json& j) {
     LobbyInfo l;
     l.id = std::stoull(j.value("lobby", std::string("0")));
     l.members = j.value("members", 0);
@@ -86,6 +92,10 @@ static LobbyInfo ParseLobby(const json& j) {
     l.displayTitle = get("Game:MissionInfo:DisplayTitle");
     l.chapter = atoi(get("Game:chapter").c_str());
     l.addon = get("Game:MissionInfo:addon") == "1";
+    l.addonAuthor = get("Game:DownloadInfo:Author");
+    l.workshopId = get("Game:DownloadInfo:workshopid");
+    if (l.workshopId.empty() || l.workshopId == "0") l.workshopId = get("Game:MissionInfo:workshopid");
+    if (l.workshopId == "0") l.workshopId.clear();
     // Members:numPlayers is the game's own count (members can include people still loading)
     int numPlayers = atoi(get("Members:numPlayers").c_str());
     int numSlots = atoi(get("Members:numSlots").c_str());
@@ -104,6 +114,16 @@ static LobbyInfo ParseLobby(const json& j) {
         l.gatewayAddress = addr;
     }
     return l;
+}
+
+bool ParseLobbyLine(const std::string& line, LobbyInfo& out) {
+    if (line.empty() || line[0] != '{') return false;
+    try {
+        out = ParseLobby(json::parse(line));
+        return true;
+    } catch (...) {
+        return false;
+    }
 }
 
 void LobbyBrowser::Run(std::string helperExe, std::string gameBinDir, int distance) {
@@ -135,9 +155,22 @@ void LobbyBrowser::Run(std::string helperExe, std::string gameBinDir, int distan
             if (error.empty()) error = "The lobby search failed.";
         }
     }
+    // Everyone playing L4D2 right now: a public number, no key needed
+    int active = -1;
+    {
+        std::string body;
+        unsigned long status = 0;
+        if (HttpGet("https://api.steampowered.com/ISteamUserStats/GetNumberOfCurrentPlayers/v1/?appid=550", body, status) &&
+            status == 200) {
+            json j = json::parse(body, nullptr, false);
+            if (!j.is_discarded() && j.contains("response") && j["response"].value("result", 0) == 1)
+                active = j["response"].value("player_count", -1);
+        }
+    }
     {
         std::lock_guard<std::mutex> lk(mu_);
         error_ = error;
+        if (active >= 0) activePlayers_ = active;
         if (code == 0) {
             lobbies_ = std::move(lobbies);
             updatedAt_ = NowUnix();

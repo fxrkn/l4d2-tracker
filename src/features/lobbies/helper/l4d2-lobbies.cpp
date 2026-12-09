@@ -5,6 +5,8 @@
 // While it runs (a few seconds) Steam sees it as Left 4 Dead 2.
 //
 //   l4d2-lobbies.exe <game bin folder> [distance 0 close, 1 default, 2 far, 3 worldwide]
+//   l4d2-lobbies.exe <game bin folder> watch <lobby id> <tracker pid>
+//     Re-reads that one lobby's data every 10 s until the tracker exits (at most 15 minutes).
 // Output (stdout, UTF-8): one JSON object per lobby, one per line. Errors: a message on stderr, exit code 1.
 // Steam returns at most 50 lobbies per search, so it searches several times (per mode, campaign, server type).
 
@@ -26,6 +28,7 @@ typedef int(__cdecl* LobbyInt_t)(void*, uint64_t);
 typedef bool(__cdecl* GetLobbyDataByIndex_t)(void*, uint64_t, int, char*, int, char*, int);
 typedef bool(__cdecl* IsAPICallCompleted_t)(void*, uint64_t, bool*);
 typedef bool(__cdecl* GetAPICallResult_t)(void*, uint64_t, void*, int, int, bool*);
+typedef bool(__cdecl* RequestLobbyData_t)(void*, uint64_t);
 
 static const int kLobbyMatchList = 510;   // LobbyMatchList_t callback id
 
@@ -90,11 +93,47 @@ int main(int argc, char** argv) {
     F(GetLobbyDataByIndex_t, ISteamMatchmaking_GetLobbyDataByIndex);
     F(IsAPICallCompleted_t, ISteamUtils_IsAPICallCompleted);
     F(GetAPICallResult_t, ISteamUtils_GetAPICallResult);
+    F(RequestLobbyData_t, ISteamMatchmaking_RequestLobbyData);
 
     if (!Init()) { fprintf(stderr, "Steam isn't running (or doesn't own Left 4 Dead 2).\n"); return 1; }
     void* mm = SteamMatchmaking_v009();
     void* ut = SteamUtils_v010();
     if (!mm || !ut) { fprintf(stderr, "Steam matchmaking isn't available.\n"); Shutdown(); return 1; }
+
+    auto PrintLobby = [&](uint64_t lobby) {
+        std::string line = "{\"lobby\":\"" + std::to_string(lobby) + "\",\"members\":" +
+                           std::to_string(ISteamMatchmaking_GetNumLobbyMembers(mm, lobby)) + ",\"limit\":" +
+                           std::to_string(ISteamMatchmaking_GetLobbyMemberLimit(mm, lobby)) + ",\"data\":{";
+        int n = ISteamMatchmaking_GetLobbyDataCount(mm, lobby);
+        bool first = true;
+        for (int k = 0; k < n; ++k) {
+            char key[256], val[4096];
+            if (!ISteamMatchmaking_GetLobbyDataByIndex(mm, lobby, k, key, sizeof(key), val, sizeof(val))) continue;
+            if (!Wanted(key)) continue;
+            if (!first) line += ',';
+            first = false;
+            line += Json(key) + ":" + Json(val);
+        }
+        line += "}}\n";
+        fwrite(line.data(), 1, line.size(), stdout);
+        fflush(stdout);
+    };
+
+    // Watch mode: the same lobby again and again. Reading a lobby's data doesn't join it.
+    if (argc > 4 && !strcmp(argv[2], "watch")) {
+        uint64_t lobby = _strtoui64(argv[3], nullptr, 10);
+        HANDLE tracker = OpenProcess(SYNCHRONIZE, FALSE, (DWORD)atoi(argv[4]));
+        ULONGLONG until = GetTickCount64() + 15 * 60 * 1000;
+        while (lobby && GetTickCount64() < until && (!tracker || WaitForSingleObject(tracker, 0) == WAIT_TIMEOUT)) {
+            ISteamMatchmaking_RequestLobbyData(mm, lobby);
+            for (int i = 0; i < 80; ++i) { RunCallbacks(); Sleep(25); }   // the answer comes in a second or two
+            PrintLobby(lobby);
+            for (int i = 0; i < 320; ++i) { RunCallbacks(); Sleep(25); }
+        }
+        if (tracker) CloseHandle(tracker);
+        Shutdown();
+        return 0;
+    }
 
     // Search everything; a search that hits the 50-lobby limit is split into narrower ones
     // (by mode, then by campaign). One that returns fewer than 50 is complete.
@@ -136,21 +175,7 @@ int main(int argc, char** argv) {
         for (uint32_t i = 0; i < matching; ++i) {
             uint64_t lobby = ISteamMatchmaking_GetLobbyByIndex(mm, (int)i);
             if (!lobby || !seen.insert(lobby).second) continue;
-            std::string line = "{\"lobby\":\"" + std::to_string(lobby) + "\",\"members\":" +
-                               std::to_string(ISteamMatchmaking_GetNumLobbyMembers(mm, lobby)) + ",\"limit\":" +
-                               std::to_string(ISteamMatchmaking_GetLobbyMemberLimit(mm, lobby)) + ",\"data\":{";
-            int n = ISteamMatchmaking_GetLobbyDataCount(mm, lobby);
-            bool first = true;
-            for (int k = 0; k < n; ++k) {
-                char key[256], val[4096];
-                if (!ISteamMatchmaking_GetLobbyDataByIndex(mm, lobby, k, key, sizeof(key), val, sizeof(val))) continue;
-                if (!Wanted(key)) continue;
-                if (!first) line += ',';
-                first = false;
-                line += Json(key) + ":" + Json(val);
-            }
-            line += "}}\n";
-            fwrite(line.data(), 1, line.size(), stdout);
+            PrintLobby(lobby);
         }
     }
     fflush(stdout);

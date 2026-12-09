@@ -30,6 +30,7 @@ public:
     bool Loaded() const { return loaded_; }
     const std::string& GameDir() const { return gameDir_; }
     size_t CampaignCount() const { return campaigns_.size(); }
+    const std::vector<Campaign>& Campaigns() const { return campaigns_; }
 
     // chapterIndex is 1-based; nullptr if the map belongs to no known campaign.
     const Campaign* CampaignForMap(const std::string& map, int* chapterIndex = nullptr) const;
