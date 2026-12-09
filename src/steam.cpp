@@ -16,7 +16,7 @@ using json = nlohmann::json;
 
 // ---------------------------------------------------------------- HTTP
 
-static bool HttpGet(const std::string& url, std::string& body, DWORD& status) {
+bool HttpGet(const std::string& url, std::string& body, DWORD& status) {
     body.clear();
     status = 0;
     std::wstring wurl = Widen(url);
@@ -259,9 +259,8 @@ AvatarCache::~AvatarCache() {
         if (e.srv) e.srv->Release();
 }
 
-void AvatarCache::Start(const std::string& cacheDir) {
-    dir_ = cacheDir;
-    CreateDirectoryW(Widen(dir_).c_str(), nullptr);
+void AvatarCache::Start(Db* db) {
+    db_ = db;
     running_ = true;
     thread_ = std::thread(&AvatarCache::Run, this);
 }
@@ -354,21 +353,14 @@ void AvatarCache::Run() {
             queue_.pop_front();
         }
 
-        // Disk cache keyed by the URL, so a changed avatar is downloaded again.
-        std::string file = dir_ + "\\" + std::to_string(std::hash<std::string>{}(job.second)) + ".jpg";
+        // Kept in the database by player; a changed url means a new avatar, which replaces the old one.
         std::string bytes;
-        {
-            std::ifstream in(Widen(file), std::ios::binary);
-            if (in) bytes.assign(std::istreambuf_iterator<char>(in), {});
-        }
-        if (bytes.empty()) {
+        if (!db_->GetAvatar(job.first, job.second, bytes)) {
             DWORD status = 0;
-            if (HttpGet(job.second, bytes, status) && status == 200 && !bytes.empty()) {
-                std::ofstream out(Widen(file), std::ios::binary | std::ios::trunc);
-                out.write(bytes.data(), (std::streamsize)bytes.size());
-            } else {
+            if (HttpGet(job.second, bytes, status) && status == 200 && !bytes.empty())
+                db_->SaveAvatar(job.first, job.second, bytes, (int64_t)time(nullptr));
+            else
                 bytes.clear();
-            }
         }
 
         std::vector<uint8_t> rgba;

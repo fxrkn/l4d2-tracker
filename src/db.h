@@ -110,8 +110,11 @@ class Db {
 public:
     ~Db();
     bool Open(const std::string& path);
+    void SetSelf(uint64_t sid) { self_ = sid; }   // your SteamID: left out of the games' player counts
 
     // Returns the player's previous name if it just changed (empty otherwise).
+    // Adds a player row without a name if there is none (true if it was added).
+    bool EnsurePlayer(uint64_t sid, int64_t now);
     std::string TouchPlayer(uint64_t sid, const std::string& name, int64_t now);
     int64_t StartEncounter(uint64_t sid, const std::string& server, const std::string& map, int64_t now, int64_t gameId);
     void ExtendEncounter(int64_t encId, uint64_t sid, const std::string& map, int64_t now, int64_t addSeconds);
@@ -151,6 +154,16 @@ public:
     std::vector<BlockedServer> ListBlocked();
     bool IsServerBlocked(const std::string& ip, const std::string& name);
 
+    // Avatars, one per player. GetAvatar finds it only while the url is still the same.
+    bool GetAvatar(uint64_t sid, const std::string& url, std::string& data);
+    void SaveAvatar(uint64_t sid, const std::string& url, const std::string& data, int64_t now);
+    // Drops avatars of players last seen before `seenBefore` (not friends or players you marked);
+    // they are downloaded again if you open them. Returns how many went.
+    int PruneAvatars(int64_t seenBefore);
+    void AvatarStats(int& count, int64_t& bytes);
+    // Moves the avatars\*.jpg files of older versions into the database and removes the folder.
+    int ImportAvatarFolder(const std::string& dir, int64_t now);
+
     bool ExportCsv(const std::string& path);
     // Notes, tags and trust levels as JSON. Import merges: values from the file win where they are set.
     bool ExportBackup(const std::string& path, int& count);
@@ -159,4 +172,5 @@ public:
 private:
     sqlite3* db_ = nullptr;
     std::mutex mu_;
+    uint64_t self_ = 0;
 };

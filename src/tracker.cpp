@@ -144,7 +144,8 @@ void Tracker::OnSnapshot(const StatusSnapshot& s) {
         for (const StatusPlayer& p : s.players) {
             if (p.bot) { lobby.bots++; continue; }
             if (p.steamId == 0) continue;
-            if (p.steamId == self_) { selfName_ = p.name; continue; }
+            bool self = p.steamId == self_;
+            if (self) selfName_ = p.name;
 
             std::string previous = db_.TouchPlayer(p.steamId, p.name, now);
             if (!previous.empty()) renamed[p.steamId] = previous;
@@ -166,6 +167,7 @@ void Tracker::OnSnapshot(const StatusSnapshot& s) {
                 if (!db_.GetPlayer(p.steamId, info) || now - info.fetchedAt > kProfileMaxAge)
                     toFetch.push_back(p.steamId);
             }
+            if (self) continue;   // you're recorded too, but not listed or announced
             lobby.players.push_back({p.steamId, p.name, active_[p.steamId].encounterId});
         }
     }

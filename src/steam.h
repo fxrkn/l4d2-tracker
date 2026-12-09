@@ -11,6 +11,9 @@
 #include <vector>
 
 class Db;
+
+// HTTPS GET with WinHTTP; status is the HTTP status code.
+bool HttpGet(const std::string& url, std::string& body, unsigned long& status);
 struct ID3D11Device;
 struct ID3D11ShaderResourceView;
 
@@ -45,11 +48,11 @@ private:
     std::string error_;
 };
 
-// Downloads avatars (cached on disk) and turns them into D3D11 textures.
+// Downloads avatars (kept in the database) and turns them into D3D11 textures.
 class AvatarCache {
 public:
     ~AvatarCache();
-    void Start(const std::string& cacheDir);
+    void Start(Db* db);
     void Stop();
     // Returns the texture, or nullptr while it is still loading.
     ID3D11ShaderResourceView* Get(uint64_t sid, const std::string& url);
@@ -66,7 +69,7 @@ private:
         bool failed = false;
     };
     void Run();
-    std::string dir_;
+    Db* db_ = nullptr;
     std::thread thread_;
     std::atomic<bool> running_{false};
     std::mutex mu_;

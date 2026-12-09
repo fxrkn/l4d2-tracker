@@ -1,8 +1,10 @@
 #include "db.h"
 #include "util.h"
 
+#include <windows.h>
 #include <winsqlite/winsqlite3.h>
 #include <fstream>
+#include <functional>
 #include <sstream>
 
 #include "json.hpp"
@@ -19,9 +21,17 @@ public:
         sqlite3_bind_text(s_, i, v.c_str(), (int)v.size(), SQLITE_TRANSIENT);
         return *this;
     }
+    Stmt& Blob(int i, const std::string& v) {
+        sqlite3_bind_blob(s_, i, v.data(), (int)v.size(), SQLITE_TRANSIENT);
+        return *this;
+    }
     bool Row() { return s_ && sqlite3_step(s_) == SQLITE_ROW; }
     void Run() { if (s_) sqlite3_step(s_); }
     int64_t I(int c) { return sqlite3_column_int64(s_, c); }
+    std::string B(int c) {
+        auto p = (const char*)sqlite3_column_blob(s_, c);
+        return p ? std::string(p, (size_t)sqlite3_column_bytes(s_, c)) : std::string();
+    }
     std::string S(int c) {
         auto p = (const char*)sqlite3_column_text(s_, c);
         return p ? p : "";
@@ -62,10 +72,12 @@ PlayerInfo ReadPlayer(Stmt& q) {
     return p;
 }
 
-const char* kGameCols =
-    "g.id,g.server,g.hostname,g.campaign,g.maps,g.start,g.end,"
-    "(SELECT COUNT(*) FROM game_players gp WHERE gp.game_id=g.id),"
-    "(SELECT COUNT(*) FROM chat c WHERE c.game_id=g.id)";
+// The player count leaves you out: you're in every game.
+std::string GameCols(uint64_t self) {
+    return "g.id,g.server,g.hostname,g.campaign,g.maps,g.start,g.end,"
+           "(SELECT COUNT(*) FROM game_players gp WHERE gp.game_id=g.id AND gp.steamid<>" + std::to_string((int64_t)self) + "),"
+           "(SELECT COUNT(*) FROM chat c WHERE c.game_id=g.id)";
+}
 
 GameRow ReadGame(Stmt& q) {
     GameRow g;
@@ -155,7 +167,9 @@ bool Db::Open(const std::string& path) {
         "CREATE INDEX IF NOT EXISTS game_players_steamid ON game_players(steamid);"
         "CREATE TABLE IF NOT EXISTS friends(steamid INTEGER PRIMARY KEY, since INTEGER);"
         "CREATE TABLE IF NOT EXISTS blocked_servers("
-        " id INTEGER PRIMARY KEY AUTOINCREMENT, ip TEXT, name TEXT, added INTEGER, firewall INTEGER DEFAULT 0);";
+        " id INTEGER PRIMARY KEY AUTOINCREMENT, ip TEXT, name TEXT, added INTEGER, firewall INTEGER DEFAULT 0);"
+        // One picture per player: a new avatar replaces the old one
+        "CREATE TABLE IF NOT EXISTS avatars(steamid INTEGER PRIMARY KEY, url TEXT, data BLOB, saved INTEGER);";
     if (sqlite3_exec(db_, schema, nullptr, nullptr, nullptr) != SQLITE_OK) return false;
 
     // Columns added after the first release; the error for an existing column is expected.
@@ -202,6 +216,13 @@ std::string Db::TouchPlayer(uint64_t sid, const std::string& name, int64_t now) 
     return previous != name ? previous : std::string();
 }
 
+bool Db::EnsurePlayer(uint64_t sid, int64_t now) {
+    std::lock_guard<std::mutex> lk(mu_);
+    Stmt(db_, "INSERT OR IGNORE INTO players(steamid,name,first_seen,last_seen) VALUES(?,'',?,?)")
+        .Bind(1, (int64_t)sid).Bind(2, now).Bind(3, now).Run();
+    return sqlite3_changes(db_) > 0;
+}
+
 int64_t Db::StartEncounter(uint64_t sid, const std::string& server, const std::string& map, int64_t now,
                            int64_t gameId) {
     std::lock_guard<std::mutex> lk(mu_);
@@ -227,6 +248,9 @@ void Db::ExtendEncounter(int64_t encId, uint64_t sid, const std::string& map, in
 
 void Db::SaveProfile(uint64_t sid, const ProfileData& p, int64_t now) {
     std::lock_guard<std::mutex> lk(mu_);
+    // A player added without a name (you, before your first game) takes the Steam name
+    Stmt(db_, "UPDATE players SET name=? WHERE steamid=? AND COALESCE(name,'')=''")
+        .Bind(1, p.persona).Bind(2, (int64_t)sid).Run();
     Stmt(db_, "UPDATE players SET persona=?, avatar_url=?, profile_url=?, country=?, time_created=?, visibility=?,"
               " vac_bans=?, game_bans=?, days_since_ban=?, community_banned=?, l4d2_minutes=?, fetched_at=?"
               " WHERE steamid=?")
@@ -244,6 +268,76 @@ void Db::SaveNote(uint64_t sid, const std::string& note, const std::string& tags
 void Db::SaveTrust(uint64_t sid, int trust) {
     std::lock_guard<std::mutex> lk(mu_);
     Stmt(db_, "UPDATE players SET trust=? WHERE steamid=?").Bind(1, (int64_t)trust).Bind(2, (int64_t)sid).Run();
+}
+
+// ---------------------------------------------------------------- avatars
+
+bool Db::GetAvatar(uint64_t sid, const std::string& url, std::string& data) {
+    std::lock_guard<std::mutex> lk(mu_);
+    Stmt q(db_, "SELECT data FROM avatars WHERE steamid=? AND url=?");
+    q.Bind(1, (int64_t)sid).Bind(2, url);
+    if (!q.Row()) return false;
+    data = q.B(0);
+    return !data.empty();
+}
+
+void Db::SaveAvatar(uint64_t sid, const std::string& url, const std::string& data, int64_t now) {
+    std::lock_guard<std::mutex> lk(mu_);
+    Stmt(db_, "INSERT OR REPLACE INTO avatars(steamid,url,data,saved) VALUES(?,?,?,?)")
+        .Bind(1, (int64_t)sid).Bind(2, url).Blob(3, data).Bind(4, now).Run();
+}
+
+int Db::PruneAvatars(int64_t seenBefore) {
+    std::lock_guard<std::mutex> lk(mu_);
+    // Players you marked (note, tags, verdict) and friends keep theirs.
+    Stmt(db_, "DELETE FROM avatars WHERE steamid IN (SELECT steamid FROM players WHERE last_seen < ?"
+              " AND COALESCE(note,'')='' AND COALESCE(tags,'')='' AND COALESCE(trust,0)=0)"
+              " AND steamid NOT IN (SELECT steamid FROM friends) AND steamid<>?")
+        .Bind(1, seenBefore).Bind(2, (int64_t)self_).Run();
+    return sqlite3_changes(db_);
+}
+
+void Db::AvatarStats(int& count, int64_t& bytes) {
+    std::lock_guard<std::mutex> lk(mu_);
+    Stmt q(db_, "SELECT COUNT(*), COALESCE(SUM(LENGTH(data)),0) FROM avatars");
+    count = 0;
+    bytes = 0;
+    if (q.Row()) {
+        count = (int)q.I(0);
+        bytes = q.I(1);
+    }
+}
+
+int Db::ImportAvatarFolder(const std::string& dir, int64_t now) {
+    // Older versions kept avatars as avatars\<hash of the url>.jpg next to the exe.
+    std::vector<std::pair<uint64_t, std::string>> players;
+    {
+        std::lock_guard<std::mutex> lk(mu_);
+        Stmt q(db_, "SELECT steamid, avatar_url FROM players WHERE COALESCE(avatar_url,'')<>''"
+                    " AND steamid NOT IN (SELECT steamid FROM avatars)");
+        while (q.Row()) players.push_back({(uint64_t)q.I(0), q.S(1)});
+    }
+    int moved = 0;
+    for (const auto& [sid, url] : players) {
+        std::wstring file = Widen(dir + "\\" + std::to_string(std::hash<std::string>{}(url)) + ".jpg");
+        std::ifstream in(file, std::ios::binary);
+        if (!in) continue;
+        std::string data((std::istreambuf_iterator<char>(in)), {});
+        in.close();
+        if (data.empty()) continue;
+        SaveAvatar(sid, url, data, now);
+        ++moved;
+    }
+    // Then the folder goes: every file in it is a cached download
+    WIN32_FIND_DATAW fd;
+    HANDLE h = FindFirstFileW(Widen(dir + "\\*.jpg").c_str(), &fd);
+    if (h != INVALID_HANDLE_VALUE) {
+        do DeleteFileW((Widen(dir) + L"\\" + fd.cFileName).c_str());
+        while (FindNextFileW(h, &fd));
+        FindClose(h);
+    }
+    RemoveDirectoryW(Widen(dir).c_str());   // only if it's empty now
+    return moved;
 }
 
 // ---------------------------------------------------------------- blocked servers
@@ -321,7 +415,7 @@ void Db::AddGamePlayer(int64_t gameId, uint64_t sid, const std::string& name, in
 std::vector<GameRow> Db::ListGames(int limit) {
     std::lock_guard<std::mutex> lk(mu_);
     std::vector<GameRow> out;
-    std::string sql = std::string("SELECT ") + kGameCols + " FROM games g ORDER BY g.start DESC LIMIT ?";
+    std::string sql = "SELECT " + GameCols(self_) + " FROM games g ORDER BY g.start DESC LIMIT ?";
     Stmt q(db_, sql.c_str());
     q.Bind(1, (int64_t)limit);
     while (q.Row()) out.push_back(ReadGame(q));
@@ -330,7 +424,7 @@ std::vector<GameRow> Db::ListGames(int limit) {
 
 bool Db::GetGame(int64_t gameId, GameRow& out) {
     std::lock_guard<std::mutex> lk(mu_);
-    std::string sql = std::string("SELECT ") + kGameCols + " FROM games g WHERE g.id=?";
+    std::string sql = "SELECT " + GameCols(self_) + " FROM games g WHERE g.id=?";
     Stmt q(db_, sql.c_str());
     q.Bind(1, gameId);
     if (!q.Row()) return false;
@@ -350,7 +444,7 @@ std::vector<GamePlayer> Db::GetGamePlayers(int64_t gameId) {
 std::vector<GameRow> Db::GetPlayerGames(uint64_t sid, int limit) {
     std::lock_guard<std::mutex> lk(mu_);
     std::vector<GameRow> out;
-    std::string sql = std::string("SELECT ") + kGameCols +
+    std::string sql = "SELECT " + GameCols(self_) +
                       ", me.first, me.last FROM games g JOIN game_players me ON me.game_id=g.id AND me.steamid=?"
                       " ORDER BY g.start DESC LIMIT ?";
     Stmt q(db_, sql.c_str());
