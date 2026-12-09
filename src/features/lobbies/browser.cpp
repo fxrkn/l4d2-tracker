@@ -4,6 +4,7 @@
 
 #include <windows.h>
 #include <sstream>
+#include <unordered_map>
 
 #include "json.hpp"
 using json = nlohmann::json;
@@ -82,7 +83,14 @@ LobbyInfo ParseLobby(const json& j) {
     l.members = j.value("members", 0);
     l.limit = j.value("limit", 0);
     const json& d = j.contains("data") ? j["data"] : json::object();
-    auto get = [&](const char* k) { return d.contains(k) && d[k].is_string() ? d[k].get<std::string>() : std::string(); };
+    // Lobby keys keep the case the game wrote them in, and that varies ("game:mode" next to "Game:campaign")
+    std::unordered_map<std::string, std::string> data;
+    for (auto it = d.begin(); it != d.end(); ++it)
+        if (it.value().is_string()) data[Lower(it.key())] = it.value().get<std::string>();
+    auto get = [&](const char* k) {
+        auto it = data.find(Lower(k));
+        return it != data.end() ? it->second : std::string();
+    };
     l.access = Lower(get("System:access"));
     l.server = Lower(get("Options:server"));
     l.state = Lower(get("Game:state"));
