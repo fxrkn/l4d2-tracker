@@ -15,7 +15,26 @@ struct Catalog {
     LocaleInfo info;
     std::string file;
     std::unordered_map<std::string, std::string> strings;
+    int skipped = 0;   // translations left out because their %s / %d ... don't match the English
 };
+
+// The printf conversions of a text in order, "%5.1f" -> "f", "%lld" -> "lld"; "%%" is not one.
+// Texts are printf formats (also ones without arguments), so a translation must keep exactly these.
+std::string FormatSpecs(const std::string& s) {
+    std::string out;
+    for (size_t i = 0; i < s.size(); ++i) {
+        if (s[i] != '%') continue;
+        if (i + 1 < s.size() && s[i + 1] == '%') { ++i; continue; }
+        size_t j = i + 1;
+        while (j < s.size() && strchr("-+ #0123456789.*", s[j])) ++j;   // flags, width, precision
+        std::string spec;
+        while (j < s.size() && strchr("hlLjzt", s[j])) spec += s[j++];   // length
+        if (j < s.size()) spec += s[j];                                   // conversion
+        out += spec + "|";
+        i = j;
+    }
+    return out;
+}
 
 std::vector<Catalog> g_catalogs;          // [0] = English, empty
 std::vector<LocaleInfo> g_infos;
@@ -71,7 +90,10 @@ std::string ReadPo(const std::wstring& path, Catalog& cat) {
     auto flush = [&]() {
         if (haveEntry) {
             if (id.empty()) header = str;
-            else if (!str.empty() && !fuzzy) cat.strings[id] = str;
+            else if (!str.empty() && !fuzzy) {
+                if (FormatSpecs(id) == FormatSpecs(str)) cat.strings[id] = str;
+                else ++cat.skipped;   // would print garbage or crash: English is shown instead
+            }
         }
         id.clear();
         str.clear();
@@ -160,9 +182,15 @@ std::string LoadLocales(const std::string& dir) {
             c.info.code = file.substr(0, file.size() - 3);
             c.file = file;
             std::string err = ReadPo(Widen(dir) + L"\\" + fd.cFileName, c);
-            if (err.empty() && ToLowerAscii(c.info.code) == "en") continue;
-            if (!err.empty()) problems += (problems.empty() ? "" : "\n") + file + ": " + err;
-            else g_catalogs.push_back(std::move(c));
+            if (!err.empty()) {
+                problems += (problems.empty() ? "" : "\n") + file + ": " + err;
+                continue;
+            }
+            if (ToLowerAscii(c.info.code) == "en") continue;
+            if (c.skipped > 0)   // the file still loads, without those texts
+                problems += (problems.empty() ? "" : "\n") + file + ": " + std::to_string(c.skipped) +
+                            " translations left out, their %s / %d don't match the English text";
+            g_catalogs.push_back(std::move(c));
         } while (FindNextFileW(h, &fd));
         FindClose(h);
     }
