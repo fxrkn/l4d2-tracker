@@ -134,6 +134,7 @@ struct App {
     int settingsPage = 0;
     int historyPage = 0;   // 0 games, 1 players, 2 chat log
     int featureSel = 0;    // Settings > Features: the selected feature
+    int featureAsk = -1;   // feature whose programs wait for your OK before it turns on
 
     // Blocked servers
     std::vector<BlockedServer> blocked;

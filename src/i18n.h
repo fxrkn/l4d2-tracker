@@ -1,5 +1,6 @@
 #pragma once
 #include <string>
+#include <unordered_map>
 #include <vector>
 
 // Translations. English is built in; other languages are gettext .po files in the "locales" folder
@@ -29,6 +30,10 @@ const char* T(const char* english);
 std::string Tr(const std::string& english);
 // printf into a std::string: Fmt(T("%d players"), n). Translations keep the same %s / %d, in the same order.
 std::string Fmt(const char* fmt, ...);
+
+// A feature package's own translations (features\<id>\locales\<code>.po): English text -> translation.
+// Returns problems (empty if none); a missing file is not one.
+std::string ReadTranslations(const std::string& poFile, std::unordered_map<std::string, std::string>& out);
 
 // Marks a text for the template without translating it here (arrays of labels; translate with T() where shown).
 #define N_(s) s

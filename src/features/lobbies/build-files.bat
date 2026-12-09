@@ -6,4 +6,4 @@ set "VS=%~1"
 set "OUT=%~2"
 set "OBJ=%~3\x86"
 if not exist "%OBJ%" mkdir "%OBJ%"
-cmd /c ""%VS%\VC\Auxiliary\Build\vcvars32.bat" >nul 2>&1 && cl /nologo /O1 /EHsc /std:c++17 /utf-8 /MT /W3 /Fo"%OBJ%\\" /Fe"%OUT%\l4d2-lobbies.exe" "%~dp0helper\l4d2-lobbies.cpp"" || exit /b 1
+cmd /c ""%VS%\VC\Auxiliary\Build\vcvars32.bat" >nul 2>&1 && cl /nologo /O1 /EHsc /std:c++17 /utf-8 /MT /W3 /Fo"%OBJ%\\" /Fe"%OUT%\l4d2-lobbies.exe" "%~dp0l4d2-lobbies.cpp"" || exit /b 1

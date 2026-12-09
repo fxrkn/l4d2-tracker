@@ -3,7 +3,9 @@
 #include "util.h"
 
 #include <windows.h>
+#include <bcrypt.h>
 #include <fstream>
+#include <sstream>
 
 static std::string Localized(const FeatureInfo& f, const std::string& key) {
     auto it = f.values.find(key + "." + ToLowerAscii(CurrentLocale()));
@@ -19,23 +21,74 @@ std::string FeatureInfo::Name() const {
 
 std::string FeatureInfo::Description() const { return Localized(*this, "description"); }
 
-std::vector<Feature*>& FeatureRegistry() {
-    static std::vector<Feature*> features;   // filled before main() by REGISTER_FEATURE
-    return features;
+std::string FeatureInfo::ProgramsHash() const {
+    std::string out;
+    for (const std::string& p : programs) out += (out.empty() ? "" : ",") + p + ":" + FileSha256(dir + "\\" + p);
+    return out;
+}
+
+std::string FileSha256(const std::string& path) {
+    std::ifstream in(Widen(path), std::ios::binary);
+    if (!in) return {};
+    BCRYPT_ALG_HANDLE alg = nullptr;
+    BCRYPT_HASH_HANDLE hash = nullptr;
+    if (BCryptOpenAlgorithmProvider(&alg, BCRYPT_SHA256_ALGORITHM, nullptr, 0) != 0) return {};
+    std::string out;
+    if (BCryptCreateHash(alg, &hash, nullptr, 0, nullptr, 0, 0) == 0) {
+        char buf[65536];
+        while (in.read(buf, sizeof(buf)) || in.gcount() > 0)
+            BCryptHashData(hash, (PUCHAR)buf, (ULONG)in.gcount(), 0);
+        unsigned char digest[32];
+        if (BCryptFinishHash(hash, digest, sizeof(digest), 0) == 0) {
+            static const char* hex = "0123456789abcdef";
+            for (unsigned char c : digest) { out += hex[c >> 4]; out += hex[c & 15]; }
+        }
+        BCryptDestroyHash(hash);
+    }
+    BCryptCloseAlgorithmProvider(alg, 0);
+    return out;
+}
+
+// "a, b c" -> {"a", "b", "c"}
+static std::vector<std::string> List(const std::string& s) {
+    std::vector<std::string> out;
+    std::string item;
+    std::istringstream in(s);
+    while (in >> item) {
+        while (!item.empty() && item.back() == ',') item.pop_back();
+        size_t comma;
+        while ((comma = item.find(',')) != std::string::npos) {
+            if (comma) out.push_back(item.substr(0, comma));
+            item.erase(0, comma + 1);
+        }
+        if (!item.empty()) out.push_back(item);
+    }
+    return out;
+}
+
+static bool PlainName(const std::string& s, const char* extra) {
+    if (s.empty() || s.size() > 64 || s[0] == '.') return false;
+    for (char c : s)
+        if (!isalnum((unsigned char)c) && !strchr(extra, c)) return false;
+    return true;
 }
 
 std::string LoadFeatures(const std::string& dir, std::vector<FeatureInfo>& out) {
     out.clear();
     std::string problems;
+    auto problem = [&](const std::string& folder, const std::string& text) {
+        problems += (problems.empty() ? "" : "\n") + folder + ": " + text;
+    };
     WIN32_FIND_DATAW fd;
     HANDLE h = FindFirstFileW(Widen(dir + "\\*").c_str(), &fd);
     if (h == INVALID_HANDLE_VALUE) return {};
     do {
         if (!(fd.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) || fd.cFileName[0] == L'.') continue;
+        std::string folder = Narrow(fd.cFileName);
         FeatureInfo f;
-        f.dir = dir + "\\" + Narrow(fd.cFileName);
+        f.dir = dir + "\\" + folder;
         std::ifstream in(Widen(f.dir + "\\feature.ini"));
-        if (!in) continue;   // not a feature folder
+        if (!in) continue;   // not a package folder
         std::string line;
         bool first = true;
         while (std::getline(in, line)) {
@@ -48,12 +101,31 @@ std::string LoadFeatures(const std::string& dir, std::vector<FeatureInfo>& out) 
             f.values[ToLowerAscii(Trim(line.substr(0, eq)))] = Trim(line.substr(eq + 1));
         }
         f.id = ToLowerAscii(f.values["id"]);
-        if (f.id.empty()) {
-            problems += (problems.empty() ? "" : "\n") + Narrow(fd.cFileName) + "\\feature.ini: no id = ...";
+        if (!PlainName(f.id, "_-")) {
+            problem(folder, "feature.ini needs an id (letters, digits, _ and -)");
             continue;
         }
-        for (Feature* impl : FeatureRegistry())
-            if (f.id == impl->Id()) f.impl = impl;
+        bool duplicate = false;
+        for (const FeatureInfo& o : out) duplicate |= o.id == f.id;
+        if (duplicate) {
+            problem(folder, "another package has the id " + f.id);
+            continue;
+        }
+        for (const std::string& host : List(f.values["network"])) f.network.push_back(ToLowerAscii(host));
+        std::string servers = ToLowerAscii(f.values["servers"]);
+        f.servers = servers == "yes" || servers == "1" || servers == "true";
+        for (const std::string& p : List(f.values["programs"])) {
+            // Only .exe files right in its folder
+            if (!PlainName(p, "_-.") || ToLowerAscii(p).size() < 5 || ToLowerAscii(p).substr(p.size() - 4) != ".exe")
+                f.problem = "programs: " + p + " isn't a program name";
+            else if (GetFileAttributesW(Widen(f.dir + "\\" + p).c_str()) == INVALID_FILE_ATTRIBUTES)
+                f.problem = p + " is missing from its folder";
+            else
+                f.programs.push_back(p);
+        }
+        if (f.problem.empty() && GetFileAttributesW(Widen(f.dir + "\\main.lua").c_str()) == INVALID_FILE_ATTRIBUTES)
+            f.problem = "main.lua is missing";
+        if (f.problem.empty()) f.impl = MakeLuaFeature(f);
         out.push_back(std::move(f));
     } while (FindNextFileW(h, &fd));
     FindClose(h);

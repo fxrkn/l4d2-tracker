@@ -248,6 +248,18 @@ std::string Fmt(const char* fmt, ...) {
     return out;
 }
 
+std::string ReadTranslations(const std::string& poFile, std::unordered_map<std::string, std::string>& out) {
+    out.clear();
+    if (GetFileAttributesW(Widen(poFile).c_str()) == INVALID_FILE_ATTRIBUTES) return {};
+    Catalog c;
+    std::string err = ReadPo(Widen(poFile), c);
+    if (!err.empty()) return err;
+    out = std::move(c.strings);
+    if (c.skipped > 0)
+        return std::to_string(c.skipped) + " translations left out, their %s / %d don't match the English text";
+    return {};
+}
+
 std::string Tr(const std::string& english) {
     if (g_current == 0 || g_catalogs.empty()) return english;
     return Translate(english.c_str());

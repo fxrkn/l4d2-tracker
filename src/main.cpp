@@ -502,7 +502,7 @@ static void RefreshData(App& a, bool force = false) {
     }
 
     for (FeatureInfo& f : a.features)
-        if (f.on) f.impl->Update(a);
+        if (f.on && f.impl) f.impl->Update(a);
 }
 
 static void RefreshHudFrame(App& a) {
@@ -1806,12 +1806,21 @@ static void DrawSettingsFeatures(App& a) {
         CreateDirectoryW(Widen(a.dataDir + "\\features").c_str(), nullptr);
         OpenUrl(a.dataDir + "\\features");
     }
+    ImGui::SameLine();
+    ImGui::TextDisabled(T("To add a feature, put its folder in there and restart the tracker."));
     if (!a.featureProblems.empty()) ImGui::TextColored(kRed, "%s", a.featureProblems.c_str());
     ImGui::Spacing();
     if (a.features.empty()) {
         ImGui::TextDisabled(T("No features installed."));
         return;
     }
+
+    auto turnOn = [&](FeatureInfo& f) {
+        f.on = true;
+        a.cfg.SetBool(f.id + ".enabled", true);
+        f.impl->Start(a);
+        SaveConfigSoon(a);
+    };
 
     // The list: one row per installed feature; the selected one's settings are below it
     a.featureSel = std::clamp(a.featureSel, 0, (int)a.features.size() - 1);
@@ -1828,10 +1837,20 @@ static void DrawSettingsFeatures(App& a) {
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
             ImGui::BeginDisabled(!known);
-            if (ImGui::Checkbox("##on", &f.on)) {
-                a.cfg.SetBool(f.id + ".enabled", f.on);
-                if (!f.on) f.impl->Stop(a);
-                SaveConfigSoon(a);
+            bool on = f.on;
+            if (ImGui::Checkbox("##on", &on)) {
+                a.featureSel = i;
+                if (!on) {
+                    f.on = false;
+                    f.impl->Stop(a);
+                    a.cfg.SetBool(f.id + ".enabled", false);
+                    SaveConfigSoon(a);
+                } else {
+                    // Its programs (as they are now) need your OK first
+                    f.allowed = f.programs.empty() || a.cfg.Get(f.id + ".allowed") == f.ProgramsHash();
+                    if (f.allowed) turnOn(f);
+                    else a.featureAsk = i;
+                }
             }
             ImGui::EndDisabled();
             ImGui::TableNextColumn();
@@ -1840,24 +1859,110 @@ static void DrawSettingsFeatures(App& a) {
                                   ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap))
                 a.featureSel = i;
             ImGui::TableNextColumn();
-            if (!known) ImGui::TextColored(kYellow, T("needs a newer tracker"));
+            if (!known) ImGui::TextColored(kYellow, "%s", f.problem.c_str());
+            else if (f.on && !f.impl->Error().empty()) ImGui::TextColored(kRed, "%s", T("stopped: an error in its script"));
             else ImGui::TextDisabled("%s", f.Description().c_str());
             ImGui::PopID();
         }
         ImGui::EndTable();
     }
 
-    // Settings of the selected feature
+    // Programs run outside the sandbox: say so, and turn the package on only after a yes
+    if (a.featureAsk >= 0) ImGui::OpenPopup(T("Allow its programs?"));
+    if (ImGui::BeginPopupModal(T("Allow its programs?"), nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        if (a.featureAsk < 0 || a.featureAsk >= (int)a.features.size()) {
+            ImGui::CloseCurrentPopup();
+        } else {
+            FeatureInfo& f = a.features[a.featureAsk];
+            ImGui::Text(T("%s runs these programs from its folder:"), f.Name().c_str());
+            for (const std::string& p : f.programs) ImGui::BulletText("%s", p.c_str());
+            ImGui::Spacing();
+            ImGui::TextUnformatted(T("Scripts can only do what the tracker lets them, programs can do anything a\n"
+                                     "program on your PC can. Allow them only if you trust whoever made this feature.\n"
+                                     "If a program changes, the tracker asks you again."));
+            ImGui::Spacing();
+            if (ImGui::Button(T("Allow and turn on"))) {
+                a.cfg.SetStr(f.id + ".allowed", f.ProgramsHash());
+                f.allowed = true;
+                turnOn(f);
+                a.featureAsk = -1;
+                ImGui::CloseCurrentPopup();
+            }
+            ImGui::SameLine();
+            if (ImGui::Button(T("Cancel"))) {
+                a.featureAsk = -1;
+                ImGui::CloseCurrentPopup();
+            }
+        }
+        ImGui::EndPopup();
+    }
+    if (!ImGui::IsPopupOpen(T("Allow its programs?"))) a.featureAsk = -1;
+
+    // The selected feature: what it may do, its settings, its log
     FeatureInfo& sel = a.features[a.featureSel];
-    if (!sel.impl) return;
     ImGui::SeparatorText(sel.Name().c_str());
+    if (!sel.impl) return;
+    ImGui::TextUnformatted(T("What it can do:"));
+    ImGui::Indent();
+    bool any = false;
+    if (!sel.network.empty()) {
+        std::string hosts;
+        for (const std::string& h : sel.network) hosts += (hosts.empty() ? "" : ", ") + h;
+        ImGui::BulletText(T("Connect to %s"), hosts.c_str());
+        any = true;
+    }
+    if (sel.servers) {
+        ImGui::BulletText("%s", T("Ask game servers about themselves and who is on them"));
+        any = true;
+    }
+    if (!sel.programs.empty()) {
+        std::string list;
+        for (const std::string& p : sel.programs) list += (list.empty() ? "" : ", ") + p;
+        ImGui::Bullet();
+        ImGui::TextColored(kYellow, T("Run programs: %s"), list.c_str());
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", T("Programs aren't limited like scripts. You allow them when you turn the feature on."));
+        any = true;
+    }
+    if (!any) ImGui::BulletText("%s", T("Nothing outside the tracker"));
+    ImGui::Unindent();
+    ImGui::Spacing();
+
     if (!sel.on) {
         ImGui::TextDisabled(T("Turn it on to change its settings."));
         return;
     }
-    ImGui::PushID(sel.id.c_str());
-    sel.impl->DrawSettings(a);
-    ImGui::PopID();
+    std::string error = sel.impl->Error();
+    if (!error.empty()) {
+        ImGui::TextColored(kRed, "%s", T("This feature stopped because of an error in its script:"));
+        ImGui::PushTextWrapPos(0);
+        ImGui::TextUnformatted(error.c_str());
+        ImGui::PopTextWrapPos();
+        if (ImGui::Button(T("Start it again"))) {
+            sel.impl->Stop(a);
+            sel.impl->Start(a);
+        }
+    } else {
+        ImGui::PushID(sel.id.c_str());
+        sel.impl->DrawSettings(a);
+        ImGui::PopID();
+    }
+
+    // What its script printed: for whoever writes or fixes it
+    std::vector<std::string> log = sel.impl->Log();
+    if (!log.empty()) {
+        ImGui::Spacing();
+        char header[128];
+        snprintf(header, sizeof(header), "%s###featurelog", Fmt(T("Script log (%d)"), (int)log.size()).c_str());
+        if (ImGui::CollapsingHeader(header)) {
+            ImGui::BeginChild("featurelog", ImVec2(0, S(160)), ImGuiChildFlags_Borders);
+            for (const std::string& line : log) {
+                if (line.rfind("ERROR ", 0) == 0) ImGui::TextColored(kRed, "%s", line.c_str() + 6);
+                else ImGui::TextUnformatted(line.c_str());
+            }
+            if (ImGui::GetScrollY() >= ImGui::GetScrollMaxY()) ImGui::SetScrollHereY(1.0f);
+            ImGui::EndChild();
+        }
+    }
 }
 
 static void DrawSettingsData(App& a) {
@@ -1939,6 +2044,7 @@ static void DrawUi(App& a) {
         if (a.switchTab == 5) a.switchFeature = "lobbies";   // 5: the lobbies feature's tab
         if (GetEnvironmentVariableA("TRACKER_TEST_FEATURE", buf, sizeof(buf))) a.switchFeature = buf;
         if (GetEnvironmentVariableA("TRACKER_TEST_PAGE", buf, sizeof(buf))) a.settingsPage = atoi(buf);
+        if (GetEnvironmentVariableA("TRACKER_TEST_ASK", buf, sizeof(buf))) a.featureAsk = atoi(buf);   // "allow its programs?"
         if (GetEnvironmentVariableA("TRACKER_TEST_GAME", buf, sizeof(buf))) SelectGame(a, _atoi64(buf));
         if (GetEnvironmentVariableA("TRACKER_TEST_PLAYER", buf, sizeof(buf))) Select(a, _strtoui64(buf, nullptr, 10));
         if (GetEnvironmentVariableA("TRACKER_TEST_THEME", buf, sizeof(buf))) {
@@ -1987,11 +2093,17 @@ static void DrawUi(App& a) {
                                               a.switchTab >= 1 && a.switchTab <= 3 ? ImGuiTabItemFlags_SetSelected : 0);
         if (historyTab) ImGui::EndTabItem();
         // Tabs of the features that are on
-        Feature* featureTab = nullptr;
+        FeatureInfo* featureTab = nullptr;
         for (FeatureInfo& f : a.features) {
-            if (!f.on || !f.impl->TabTitle()) continue;
-            if (ImGui::BeginTabItem(T(f.impl->TabTitle()), nullptr, a.switchFeature == f.id ? ImGuiTabItemFlags_SetSelected : 0)) {
-                featureTab = f.impl;
+            if (!f.on || !f.impl) continue;
+            std::string title = f.impl->TabTitle();
+            if (title.empty()) {
+                if (f.impl->Error().empty()) continue;
+                title = f.Name();   // stopped by an error: its tab stays, with the error
+            }
+            title += "###feature_" + f.id;
+            if (ImGui::BeginTabItem(title.c_str(), nullptr, a.switchFeature == f.id ? ImGuiTabItemFlags_SetSelected : 0)) {
+                featureTab = &f;
                 ImGui::EndTabItem();
             }
         }
@@ -2007,8 +2119,8 @@ static void DrawUi(App& a) {
             DrawSettings(a);
             ImGui::EndChild();
         } else if (featureTab) {
-            ImGui::BeginChild(featureTab->Id());
-            featureTab->DrawTab(a);
+            ImGui::BeginChild(("feature_" + featureTab->id).c_str());
+            featureTab->impl->DrawTab(a);
             ImGui::EndChild();
         } else {
             if (historyTab) {
@@ -2355,8 +2467,10 @@ int main() {
     a.featureProblems = LoadFeatures(a.dataDir + "\\features", a.features);
     for (FeatureInfo& f : a.features) {
         if (!f.impl) continue;
-        f.on = a.cfg.GetBool(f.id + ".enabled", false);
-        f.impl->Load(a, f.dir);
+        // A program that changed since you allowed it keeps the package off until you allow it again
+        f.allowed = f.programs.empty() || a.cfg.Get(f.id + ".allowed") == f.ProgramsHash();
+        f.on = a.cfg.GetBool(f.id + ".enabled", false) && f.allowed;
+        if (f.on) f.impl->Start(a);
     }
     SetTheme(FindTheme(a.cfg.theme));   // unknown name: the built-in Tracker theme
     SetupStyle(g_scale);
@@ -2469,8 +2583,21 @@ int main() {
         if (!mainVisible && !hudDrawn) MsgWaitForMultipleObjects(0, nullptr, FALSE, 100, QS_ALLINPUT);
     }
 
+#ifdef UI_TEST
+    // Test builds: each package's error and log, for checking scripts without a window
+    if (FILE* out = _wfopen(Widen(a.dataDir + "\\feature-log.txt").c_str(), L"w")) {
+        for (FeatureInfo& f : a.features) {
+            fprintf(out, "[%s] on=%d problem=%s error=%s\n", f.id.c_str(), f.on, f.problem.c_str(),
+                    f.impl ? f.impl->Error().c_str() : "");
+            if (f.impl)
+                for (const std::string& line : f.impl->Log()) fprintf(out, "  %s\n", line.c_str());
+        }
+        fclose(out);
+    }
+#endif
     for (FeatureInfo& f : a.features)
         if (f.impl) f.impl->Stop(a);
+    a.features.clear();   // closes the scripts while the window and ImGui are still there
     if (a.saveConfigAt > 0) SaveConfig(a.cfgPath, a.cfg);
     UnregisterHotKey(g_hwnd, kHotkeyId);
     UnregisterHotKey(g_hwnd, kHudHotkeyId);
