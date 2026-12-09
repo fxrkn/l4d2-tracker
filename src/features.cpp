@@ -1,6 +1,9 @@
 #include "features.h"
 #include "i18n.h"
 #include "util.h"
+#include "version.h"
+
+#include <algorithm>
 
 #include <windows.h>
 #include <bcrypt.h>
@@ -114,6 +117,10 @@ std::string LoadFeatures(const std::string& dir, std::vector<FeatureInfo>& out) 
         for (const std::string& host : List(f.values["network"])) f.network.push_back(ToLowerAscii(host));
         std::string servers = ToLowerAscii(f.values["servers"]);
         f.servers = servers == "yes" || servers == "1" || servers == "true";
+        f.discord = f.values["discord"];   // the application id from discord.com/developers
+        if (!f.discord.empty() &&
+            (f.discord.size() < 15 || f.discord.size() > 25 || f.discord.find_first_not_of("0123456789") != std::string::npos))
+            f.problem = "discord: " + f.discord + " isn't a Discord application id (only digits)";
         for (const std::string& p : List(f.values["programs"])) {
             // Only .exe files right in its folder
             if (!PlainName(p, "_-.") || ToLowerAscii(p).size() < 5 || ToLowerAscii(p).substr(p.size() - 4) != ".exe")
@@ -122,6 +129,14 @@ std::string LoadFeatures(const std::string& dir, std::vector<FeatureInfo>& out) 
                 f.problem = p + " is missing from its folder";
             else
                 f.programs.push_back(p);
+        }
+        // min_tracker = 0.2.0: what it uses came in that version
+        int need[3] = {0, 0, 0};
+        if (!f.values["min_tracker"].empty() &&
+            sscanf_s(f.values["min_tracker"].c_str(), "%d.%d.%d", &need[0], &need[1], &need[2]) >= 2) {
+            int have[3] = {TRACKER_VERSION_MAJOR, TRACKER_VERSION_MINOR, TRACKER_VERSION_PATCH};
+            if (std::lexicographical_compare(have, have + 3, need, need + 3))
+                f.problem = "needs L4D2 Tracker " + f.values["min_tracker"] + " or newer";
         }
         if (f.problem.empty() && GetFileAttributesW(Widen(f.dir + "\\main.lua").c_str()) == INVALID_FILE_ATTRIBUTES)
             f.problem = "main.lua is missing";

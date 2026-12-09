@@ -1203,3 +1203,6 @@ msgstr "%lld dk"
 #, c-format
 msgid "%lld h %lld min"
 msgstr "%lld sa %lld dk"
+
+msgid "Show what you're playing on your Discord profile"
+msgstr "Discord profilinde ne oynadığını gösterir"

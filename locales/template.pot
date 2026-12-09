@@ -128,11 +128,11 @@ msgstr ""
 msgid "NEW"
 msgstr ""
 
-#: src/luahost.cpp:381 src/main.cpp:1936
+#: src/luahost.cpp:385 src/main.cpp:1940
 msgid "This feature stopped because of an error in its script:"
 msgstr ""
 
-#: src/luahost.cpp:386 src/main.cpp:1940
+#: src/luahost.cpp:390 src/main.cpp:1944
 msgid "Start it again"
 msgstr ""
 
@@ -597,11 +597,11 @@ msgstr ""
 msgid "%d / %d players"
 msgstr ""
 
-#: src/main.cpp:1241 src/main.cpp:1973
+#: src/main.cpp:1241 src/main.cpp:1977
 msgid "Export CSV"
 msgstr ""
 
-#: src/main.cpp:1249 src/main.cpp:1404 src/main.cpp:2127
+#: src/main.cpp:1249 src/main.cpp:1404 src/main.cpp:2131
 msgid "Games"
 msgstr ""
 
@@ -630,7 +630,7 @@ msgstr ""
 msgid "Length"
 msgstr ""
 
-#: src/main.cpp:1325 src/main.cpp:2127
+#: src/main.cpp:1325 src/main.cpp:2131
 msgid "Players"
 msgstr ""
 
@@ -753,7 +753,7 @@ msgstr ""
 msgid "Features"
 msgstr ""
 
-#: src/main.cpp:1563 src/main.cpp:1969
+#: src/main.cpp:1563 src/main.cpp:1973
 msgid "Data"
 msgstr ""
 
@@ -1039,129 +1039,133 @@ msgstr ""
 msgid "Ask game servers about themselves and who is on them"
 msgstr ""
 
-#: src/main.cpp:1922
+#: src/main.cpp:1919
+msgid "Show what you're playing on your Discord profile"
+msgstr ""
+
+#: src/main.cpp:1926
 #, c-format
 msgid "Run programs: %s"
 msgstr ""
 
-#: src/main.cpp:1923
+#: src/main.cpp:1927
 msgid "Programs aren't limited like scripts. You allow them when you turn the feature on."
 msgstr ""
 
-#: src/main.cpp:1926
+#: src/main.cpp:1930
 msgid "Nothing outside the tracker"
 msgstr ""
 
-#: src/main.cpp:1931
+#: src/main.cpp:1935
 msgid "Turn it on to change its settings."
 msgstr ""
 
-#: src/main.cpp:1955
+#: src/main.cpp:1959
 #, c-format
 msgid "Script log (%d)"
 msgstr ""
 
-#: src/main.cpp:1970
+#: src/main.cpp:1974
 #, c-format
 msgid "Database: %s"
 msgstr ""
 
-#: src/main.cpp:1971
+#: src/main.cpp:1975
 msgid "Open folder"
 msgstr ""
 
-#: src/main.cpp:1975
+#: src/main.cpp:1979
 msgid "Back up notes (JSON)"
 msgstr ""
 
-#: src/main.cpp:1977
+#: src/main.cpp:1981
 msgid "Restore backup..."
 msgstr ""
 
-#: src/main.cpp:1979
+#: src/main.cpp:1983
 msgid "Avatars"
 msgstr ""
 
-#: src/main.cpp:1987
+#: src/main.cpp:1991
 #, c-format
 msgid "%d avatars, %.1f MB"
 msgstr ""
 
-#: src/main.cpp:1989
+#: src/main.cpp:1993
 msgid "30 days"
 msgstr ""
 
-#: src/main.cpp:1989
+#: src/main.cpp:1993
 msgid "90 days"
 msgstr ""
 
-#: src/main.cpp:1989
+#: src/main.cpp:1993
 msgid "180 days"
 msgstr ""
 
-#: src/main.cpp:1989
+#: src/main.cpp:1993
 msgid "1 year"
 msgstr ""
 
-#: src/main.cpp:1989
+#: src/main.cpp:1993
 msgid "Forever"
 msgstr ""
 
-#: src/main.cpp:1994
+#: src/main.cpp:1998
 msgid "Keep avatars of players you haven't seen for"
 msgstr ""
 
-#: src/main.cpp:1999
+#: src/main.cpp:2003
 msgid "Friends and players you marked keep theirs. Removed ones download again when needed."
 msgstr ""
 
-#: src/main.cpp:2003
+#: src/main.cpp:2007
 msgid "L4D2 Player Tracker"
 msgstr ""
 
-#: src/main.cpp:2004
+#: src/main.cpp:2008
 #, c-format
 msgid "Version %s"
 msgstr ""
 
-#: src/main.cpp:2005
+#: src/main.cpp:2009
 msgid "Remembers the players you meet in Left 4 Dead 2."
 msgstr ""
 
-#: src/main.cpp:2006
+#: src/main.cpp:2010
 msgid "Open source under the MIT license. Not affiliated with or endorsed by Valve."
 msgstr ""
 
-#: src/main.cpp:2080
+#: src/main.cpp:2084
 msgid "<< Player"
 msgstr ""
 
-#: src/main.cpp:2080
+#: src/main.cpp:2084
 msgid ">> Player"
 msgstr ""
 
-#: src/main.cpp:2084
+#: src/main.cpp:2088
 msgid "Show / hide the player panel"
 msgstr ""
 
-#: src/main.cpp:2086
+#: src/main.cpp:2090
 #, c-format
 msgid "Current game (%d)"
 msgstr ""
 
-#: src/main.cpp:2092
+#: src/main.cpp:2096
 msgid "History"
 msgstr ""
 
-#: src/main.cpp:2110
+#: src/main.cpp:2114
 msgid "Settings"
 msgstr ""
 
-#: src/main.cpp:2127
+#: src/main.cpp:2131
 msgid "Chat log"
 msgstr ""
 
-#: src/main.cpp:2148
+#: src/main.cpp:2152
 msgid "Activity"
 msgstr ""
 

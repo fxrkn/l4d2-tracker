@@ -39,6 +39,7 @@ struct FeatureInfo {
     std::map<std::string, std::string> values;
     std::vector<std::string> network;   // https sites it may connect to (host names)
     bool servers = false;               // may ask game servers about themselves (A2S over UDP)
+    std::string discord;                // Discord application id: may show what you play on Discord
     std::vector<std::string> programs;  // programs in its folder it runs
     std::string problem;                // why it can't be used ("" if it can)
     std::shared_ptr<Feature> impl;      // null if it can't be used

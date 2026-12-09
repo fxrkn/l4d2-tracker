@@ -9,6 +9,7 @@
 //   http      GET from the https sites feature.ini lists ("network"); {steam_key} in a Steam Web API
 //             address is filled in here, the script never sees the key
 //   servers   A2S queries to game servers ("servers = yes")
+//   discord   your Discord status ("discord = <application id>"), through the Discord app on this PC
 //   program   runs a program from its folder that feature.ini lists ("programs"), after you allowed it
 // Not there: files, io, os.execute, loading native code, debug. Each call into the script has a time
 // limit and the whole state a memory limit; a script that breaks stops only its own package.
@@ -22,6 +23,7 @@
 #include "i18n.h"
 #include "luaui.h"
 #include "childprocess.h"
+#include "discord.h"
 #include "steam.h"
 #include "util.h"
 
@@ -190,7 +192,8 @@ json ToJson(lua_State* L, int i, int depth) {
 class LuaFeature : public Feature {
 public:
     explicit LuaFeature(const FeatureInfo& f)
-        : id_(f.id), dir_(f.dir), network_(f.network), servers_(f.servers), programNames_(f.programs) {}
+        : id_(f.id), dir_(f.dir), network_(f.network), servers_(f.servers), discordId_(f.discord),
+          programNames_(f.programs) {}
     ~LuaFeature() override { Shutdown(); }
 
     void Start(App& a) override {
@@ -340,6 +343,7 @@ private:
         if (inbox_) inbox_->open = false;
         for (auto& [id, p] : programs_) p.process->Kill();
         programs_.clear();
+        discord_.reset();   // closes the connection: the status goes away from Discord
         if (L_) lua_close(L_);
         L_ = nullptr;
         featureRef_ = LUA_NOREF;
@@ -460,6 +464,11 @@ private:
         static const luaL_Reg servers[] = {{"info", ServersInfo}, {"players", ServersPlayers}, {nullptr, nullptr}};
         luaL_newlib(L, servers);
         lua_setglobal(L, "servers");
+
+        static const luaL_Reg discord[] = {{"set", DiscordSet}, {"clear", DiscordClear}, {"status", DiscordStatus_},
+                                           {nullptr, nullptr}};
+        luaL_newlib(L, discord);
+        lua_setglobal(L, "discord");
 
         static const luaL_Reg program[] = {{"start", ProgramStart}, {"stop", ProgramStop}, {nullptr, nullptr}};
         luaL_newlib(L, program);
@@ -625,6 +634,10 @@ private:
         SetStr(L, "map", g.map);
         SetInt(L, "players", (int64_t)g.players.size());
         SetInt(L, "updated", g.updated);
+        SetInt(L, "started", g.inGame ? g.gameStart : 0);
+        SetInt(L, "bots", g.bots);
+        lua_pushboolean(L, TheApp(L).netcon.Connected());
+        lua_setfield(L, -2, "console");
         return 1;
     }
 
@@ -694,6 +707,116 @@ private:
         std::string s = ToJson(L, 1, 0).dump(-1, ' ', false, json::error_handler_t::replace);
         lua_pushlstring(L, s.data(), s.size());
         return 1;
+    }
+
+    // ------------------------------------------------------------ discord
+
+    DiscordPresence& Discord(lua_State* L) {
+        if (discordId_.empty()) luaL_error(L, "discord: feature.ini needs  discord = <application id>");
+        if (!discord_) discord_ = std::make_unique<DiscordPresence>(discordId_);
+        return *discord_;
+    }
+
+    // A text Discord takes: 2 to 128 bytes, cut at a whole character. Shorter ones are left out.
+    static bool DiscordText(const std::string& in, size_t max, std::string& out) {
+        out = in;
+        if (out.size() > max) {
+            size_t n = max;
+            while (n > 0 && ((unsigned char)out[n] & 0xC0) == 0x80) --n;
+            out.resize(n);
+        }
+        return out.size() >= 2;
+    }
+
+    // An image: an art asset's name (Discord Developer Portal > Rich Presence) or an https:// picture
+    static std::string DiscordImage(lua_State* L, const std::string& s) {
+        bool asset = !s.empty() && s.size() <= 128;
+        for (char c : s) asset &= (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '_' || c == '-';
+        if (!asset && (HttpsHost(s).empty() || s.size() > 256))
+            luaL_error(L, "discord.set: an image is an art asset's name (a-z, 0-9, _ -) or an https:// address");
+        return s;
+    }
+
+    // discord.set{details, state, start_time, end_time, large_image, large_text, small_image, small_text,
+    //             party_size, party_max, buttons = {{label, url}, ...}}
+    static int DiscordSet(lua_State* L) {
+        LuaFeature* f = Self(L);
+        DiscordPresence& d = f->Discord(L);
+        luaL_checktype(L, 1, LUA_TTABLE);
+        json activity = json::object(), assets = json::object();
+        lua_Integer partySize = 0, partyMax = 0;
+        lua_pushnil(L);
+        while (lua_next(L, 1)) {
+            std::string k = lua_type(L, -2) == LUA_TSTRING ? lua_tostring(L, -2) : "?";
+            int t = lua_type(L, -1);
+            std::string text;
+            auto str = [&]() -> std::string {
+                if (t != LUA_TSTRING) luaL_error(L, "discord.set: %s is text", k.c_str());
+                return lua_tostring(L, -1);
+            };
+            auto num = [&]() -> lua_Integer {
+                if (!lua_isinteger(L, -1)) luaL_error(L, "discord.set: %s is a whole number", k.c_str());
+                return lua_tointeger(L, -1);
+            };
+            if (k == "details" || k == "state") {
+                if (DiscordText(str(), 128, text)) activity[k] = text;
+            } else if (k == "large_text" || k == "small_text") {
+                if (DiscordText(str(), 128, text)) assets[k] = text;
+            } else if (k == "large_image" || k == "small_image") {
+                assets[k] = DiscordImage(L, str());
+            } else if (k == "start_time" || k == "end_time") {
+                lua_Integer v = num();   // unix seconds; Discord wants milliseconds
+                if (v > 0) activity["timestamps"][k == "start_time" ? "start" : "end"] = (int64_t)v * 1000;
+            } else if (k == "party_size") {
+                partySize = num();
+            } else if (k == "party_max") {
+                partyMax = num();
+            } else if (k == "buttons") {
+                if (t != LUA_TTABLE) luaL_error(L, "discord.set: buttons is a list of {label, url}");
+                json buttons = json::array();
+                lua_Integer n = luaL_len(L, -1);
+                if (n > 2) luaL_error(L, "discord.set: at most 2 buttons");
+                for (lua_Integer i = 1; i <= n; ++i) {
+                    lua_geti(L, -1, i);
+                    if (!lua_istable(L, -1)) luaL_error(L, "discord.set: a button is {label, url}");
+                    lua_getfield(L, -1, "label");
+                    lua_getfield(L, -2, "url");
+                    std::string label = lua_isstring(L, -2) ? lua_tostring(L, -2) : "";
+                    std::string url = lua_isstring(L, -1) ? lua_tostring(L, -1) : "";
+                    lua_pop(L, 3);
+                    if (label.empty()) luaL_error(L, "discord.set: a button needs a label");
+                    DiscordText(label, 32, label);
+                    if (HttpsHost(url).empty() || url.size() > 512) luaL_error(L, "discord.set: a button's url is an https:// address");
+                    buttons.push_back({{"label", label}, {"url", url}});
+                }
+                if (!buttons.empty()) activity["buttons"] = buttons;
+            } else {
+                luaL_error(L, "discord.set: there is no %s", k.c_str());
+            }
+            lua_pop(L, 1);
+        }
+        if (!assets.empty()) activity["assets"] = assets;
+        if (partySize > 0 && partyMax >= partySize && partyMax <= 1000)
+            activity["party"] = {{"id", f->id_ + "-party"}, {"size", {partySize, partyMax}}};
+        if (activity.empty()) luaL_error(L, "discord.set: nothing to show (details and state need 2 characters or more)");
+        d.Set(activity.dump());
+        return 0;
+    }
+
+    static int DiscordClear(lua_State* L) {
+        Self(L)->Discord(L).Set("");
+        return 0;
+    }
+
+    // "connected", "not_running" (no Discord app), "refused" (wrong application id), "connecting" or
+    // "idle" (nothing shown), and a message: why Discord refused or what it didn't like
+    static int DiscordStatus_(lua_State* L) {
+        std::string msg;
+        DiscordPresence::Status s = Self(L)->Discord(L).GetStatus(&msg);
+        const char* names[] = {"idle", "connecting", "not_running", "connected", "refused"};
+        lua_pushstring(L, names[(int)s]);
+        lua_pushlstring(L, msg.data(), msg.size());
+        return 2;
     }
 
     // ------------------------------------------------------------ background work
@@ -936,7 +1059,9 @@ private:
     std::string id_, dir_;
     std::vector<std::string> network_;
     bool servers_ = false;
+    std::string discordId_;
     std::vector<std::string> programNames_;
+    std::unique_ptr<DiscordPresence> discord_;
 
     App* app_ = nullptr;
     lua_State* L_ = nullptr;

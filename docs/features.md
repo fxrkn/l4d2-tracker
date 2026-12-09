@@ -52,6 +52,8 @@ Restart the tracker, turn it on in Settings > Features, and the Hello tab is the
 | `name`, `description` | Shown in Settings > Features. `name.tr = ...`, `description.tr = ...` for other languages. |
 | `network` | Sites it may connect to (https only), e.g. `network = api.steampowered.com, example.com` |
 | `servers` | `servers = yes`: may ask game servers about themselves (A2S over UDP). |
+| `min_tracker` | The oldest tracker it works with, e.g. `min_tracker = 0.2.0` when it uses something new. |
+| `discord` | `discord = <application id>`: may show what you're playing on Discord. See [discord](#discord). |
 | `programs` | Programs in its folder it runs, e.g. `programs = helper.exe`. See [Programs](#programs). |
 
 Settings > Features shows the user what a package may do, from these lines.
@@ -102,7 +104,7 @@ package's own folder; `print`. Not there: `io`, the rest of `os`, `package`, `de
 | `tracker.toast(text)` | A short message in the corner. |
 | `tracker.open_url(url)` | Opens an `https://` page, or a `steam://joinlobby/` / `steam://connect/` link. |
 | `tracker.has_steam_key()` | Whether the user set a Steam API key (the key itself stays hidden). |
-| `tracker.game()` | The game you're in, from the console: `{in_game, server_name, address, connect_address, map, players, updated}`. |
+| `tracker.game()` | The game you're in, from the console: `{console, in_game, server_name, address, connect_address, map, players, bots, started, updated}`. `console`: the tracker is talking to the game. `players`: the others, without you. `started`: when this game began (unix time). |
 | `tracker.game_data_ready()` | Whether campaigns have been read from the game files (a few seconds after start). |
 | `tracker.campaigns()` | All campaigns: `{{key, title, official, chapters = {{map, name}, ...}}, ...}` |
 | `tracker.campaign(key)` | One of them (`"L4D2C1"`), or `nil`. |
@@ -183,6 +185,24 @@ Needs `servers = yes`.
   `found["ip:port"] = {name, map, players, ping}` for those that answered.
 - `servers.players("ip:port", function(players) ... end)`: who is on it, `{{name, score, seconds}, ...}`,
   or `nil` if it didn't say.
+
+### discord
+
+Your Discord status ("Playing L4D2 Tracker" and a few lines under it), through the Discord app on the same PC.
+Needs `discord = <application id>` in `feature.ini`: make an application at
+[discord.com/developers](https://discord.com/developers/applications); its name is the "Playing ..." text,
+and pictures you upload under *Rich Presence > Art Assets* can be used by name.
+
+- `discord.set{...}`: shows it. Any of: `details`, `state` (lines of text), `start_time` / `end_time` (unix
+  time: Discord counts up from the start or down to the end), `large_image`, `large_text`, `small_image`,
+  `small_text` (an art asset's name or an https:// picture, and its hover text), `party_size`, `party_max`
+  ("2 of 4", shown with `state`), `buttons = {{label = "...", url = "https://..."}}` (at most 2). Texts are
+  2 to 128 bytes. Discord takes a change every few seconds at most: quick changes are merged, the last wins.
+- `discord.clear()`: takes it away.
+- `discord.status()`: `"connected"`, `"not_running"` (no Discord app), `"refused"` (wrong application id),
+  `"connecting"` or `"idle"` (nothing shown), and a message from Discord if it didn't like something.
+
+Turning the feature off, or closing the tracker, takes the status away too. `features\discord` is an example.
 
 ### Programs
 

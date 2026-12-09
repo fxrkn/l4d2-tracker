@@ -1915,6 +1915,10 @@ static void DrawSettingsFeatures(App& a) {
         ImGui::BulletText("%s", T("Ask game servers about themselves and who is on them"));
         any = true;
     }
+    if (!sel.discord.empty()) {
+        ImGui::BulletText("%s", T("Show what you're playing on your Discord profile"));
+        any = true;
+    }
     if (!sel.programs.empty()) {
         std::string list;
         for (const std::string& p : sel.programs) list += (list.empty() ? "" : ", ") + p;
