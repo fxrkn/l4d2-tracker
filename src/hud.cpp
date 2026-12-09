@@ -138,10 +138,9 @@ void DrawEventLine(const TrackerEvent& e, bool withTime) {
             break;
         case EventType::Server:
             Part(e.connecting ? kYellow : kGreen, e.connecting ? T("> Joining ") : T("Joined "), first);
-            Part(e.cjk ? kRed : white, e.text.empty() ? (e.address.empty() ? T("a server") : e.address) : e.text);
+            Part(white, e.text.empty() ? (e.address.empty() ? T("a server") : e.address) : e.text);
             if (!e.map.empty()) Part(Grey(), " | " + e.map);
             if (!e.address.empty() && !e.text.empty()) Part(Grey(), "  " + e.address);
-            if (e.cjk) Part(kRed, "  " + std::string(T("CJK SERVER")));
             break;
         case EventType::Chat: {
             std::string who = (e.team ? std::string(T("(team)")) + " " : std::string()) + (e.self ? std::string(T("You")) : e.name);
@@ -368,20 +367,16 @@ void Hud::Draw(const Config& cfg, const HudFrame& f) {
     // Server: the one being joined (before the map loads), else the one you're on
     if (f.joining) {
         std::string name = f.joiningName.empty() ? f.joiningAddress : f.joiningName;
-        bool cjk = HasCjk(f.joiningName);
         Part(kYellow, T("Joining: "), true);
-        Part(cjk ? kRed : ImGui::GetStyleColorVec4(ImGuiCol_Text), name.empty() ? "..." : name);
-        if (cjk) Part(kRed, "  " + std::string(T("CJK SERVER")));
+        Part(ImGui::GetStyleColorVec4(ImGuiCol_Text), name.empty() ? "..." : name);
         std::string more = f.joiningMap;
         if (!f.joiningName.empty() && !f.joiningAddress.empty())
             more += (more.empty() ? "" : "  |  ") + f.joiningAddress;
         if (!more.empty()) ImGui::TextColored(Grey(), "%s", more.c_str());
     } else if (f.inGame && !f.hostname.empty()) {
-        bool cjk = HasCjk(f.hostname);
         ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextColored(cjk ? kRed : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%s", f.hostname.c_str());
+        ImGui::TextUnformatted(f.hostname.c_str());
         ImGui::PopTextWrapPos();
-        if (cjk) Part(kRed, "  " + std::string(T("CJK SERVER")));
         if (!f.address.empty()) ImGui::TextColored(Grey(), "%s", f.address.c_str());
     }
 
