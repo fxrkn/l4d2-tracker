@@ -37,7 +37,7 @@ msgstr "%dx karşılaşıldı"
 msgid ", last %s"
 msgstr ", son: %s"
 
-#: src/hud.cpp:111 src/main.cpp:1263
+#: src/hud.cpp:111 src/main.cpp:1301
 #, c-format
 msgid "(was %s)"
 msgstr "(eski adı %s)"
@@ -50,15 +50,15 @@ msgstr " girdi"
 msgid " is here"
 msgstr " burada"
 
-#: src/hud.cpp:114 src/hud.cpp:399 src/main.cpp:725 src/main.cpp:1402 src/main.cpp:1532
+#: src/hud.cpp:114 src/hud.cpp:399 src/main.cpp:766 src/main.cpp:1442 src/main.cpp:1572
 msgid "FRIEND"
 msgstr "ARKADAŞ"
 
-#: src/hud.cpp:116 src/hud.cpp:397 src/main.cpp:727 src/main.cpp:1534
+#: src/hud.cpp:116 src/hud.cpp:397 src/main.cpp:768 src/main.cpp:1574
 msgid "BAN"
 msgstr "BAN"
 
-#: src/hud.cpp:118 src/main.cpp:729
+#: src/hud.cpp:118 src/main.cpp:770
 msgid "note"
 msgstr "not"
 
@@ -91,15 +91,15 @@ msgstr "Girildi:"
 msgid "a server"
 msgstr "bir sunucu"
 
-#: src/hud.cpp:144 src/hud.cpp:374 src/hud.cpp:384 src/main.cpp:850 src/main.cpp:865
+#: src/hud.cpp:144 src/hud.cpp:374 src/hud.cpp:384 src/main.cpp:889 src/main.cpp:904
 msgid "CJK SERVER"
 msgstr "CJK SUNUCU"
 
-#: src/hud.cpp:147 src/main.cpp:1094 src/main.cpp:1166 src/main.cpp:1560
+#: src/hud.cpp:147 src/main.cpp:1134 src/main.cpp:1204 src/main.cpp:1600
 msgid "(team)"
 msgstr "(takım)"
 
-#: src/hud.cpp:147 src/main.cpp:1161 src/main.cpp:1560
+#: src/hud.cpp:147 src/main.cpp:966 src/main.cpp:1201 src/main.cpp:1600
 msgid "You"
 msgstr "Sen"
 
@@ -128,1197 +128,1303 @@ msgstr "%s  |  %d oyuncu, %d bot"
 msgid "Joining: "
 msgstr "Bağlanılıyor:"
 
-#: src/hud.cpp:402 src/main.cpp:724
+#: src/hud.cpp:402 src/main.cpp:765
 msgid "NEW"
 msgstr "YENİ"
 
-#: src/main.cpp:272
+#: src/main.cpp:285
 #, c-format
 msgid "Left blocked server %s"
 msgstr "Engellenen sunucudan çıkıldı: %s"
 
-#: src/main.cpp:303
+#: src/main.cpp:316
 #, c-format
 msgid "Firewall rule added: %s can't be reached any more."
 msgstr "Güvenlik duvarı kuralı eklendi: %s artık erişilemez."
 
-#: src/main.cpp:304
+#: src/main.cpp:317
 msgid "No firewall rule (permission refused?). Auto-leave still works."
 msgstr "Güvenlik duvarı kuralı eklenmedi (izin verilmedi mi?). Otomatik çıkış yine çalışır."
 
-#: src/main.cpp:305 src/main.cpp:325
+#: src/main.cpp:318 src/main.cpp:338
 #, c-format
 msgid "Unblocked %s."
 msgstr "Engel kaldırıldı: %s."
 
-#: src/main.cpp:305
+#: src/main.cpp:318
 msgid "Couldn't remove the firewall rule (permission refused?)."
 msgstr "Güvenlik duvarı kuralı kaldırılamadı (izin verilmedi mi?)."
 
-#: src/main.cpp:316
+#: src/main.cpp:329
 #, c-format
 msgid "Blocked %s (by name: its real ip isn't known)."
 msgstr "Engellendi: %s (adıyla: gerçek IP'si bilinmiyor)."
 
-#: src/main.cpp:335
+#: src/main.cpp:348
 msgid "Blocked"
 msgstr "Engellendi"
 
-#: src/main.cpp:335
+#: src/main.cpp:348
 msgid "Block server"
 msgstr "Sunucuyu engelle"
 
-#: src/main.cpp:338
+#: src/main.cpp:351
 #, c-format
 msgid "Never play here again: adds a Windows Firewall rule for %s\n(Windows asks for permission) and leaves the server."
 msgstr "Burada bir daha oynama: %s için bir Windows Güvenlik Duvarı kuralı ekler\n(Windows izin ister) ve sunucudan çıkar."
 
-#: src/main.cpp:340
+#: src/main.cpp:353
 msgid "this server"
 msgstr "bu sunucu"
 
-#: src/main.cpp:400
+#: src/main.cpp:413
 #, c-format
 msgid "%s is already used by the other hotkey."
 msgstr "%s zaten diğer kısayolda kullanılıyor."
 
-#: src/main.cpp:405
+#: src/main.cpp:418
 #, c-format
 msgid "Hotkey set to %s."
 msgstr "Kısayol: %s."
 
-#: src/main.cpp:485
+#: src/main.cpp:498
 #, c-format
 msgid "Campaign %s"
 msgstr "Kampanya %s"
 
-#: src/main.cpp:486
+#: src/main.cpp:499
 msgid "Unknown"
 msgstr "Bilinmiyor"
 
-#: src/main.cpp:581
+#: src/main.cpp:594
 msgid " (not played)"
 msgstr " (oynanmadı)"
 
-#: src/main.cpp:603 src/main.cpp:1144
+#: src/main.cpp:616 src/main.cpp:1184
 msgid "Unknown server"
 msgstr "Bilinmeyen sunucu"
 
-#: src/main.cpp:714 src/main.cpp:998
+#: src/main.cpp:672
+msgid "The probable server was right."
+msgstr "Tahmin edilen sunucu doğru çıktı."
+
+#: src/main.cpp:672
+msgid "The probable server was wrong."
+msgstr "Tahmin edilen sunucu yanlış çıktı."
+
+#: src/main.cpp:744 src/main.cpp:1038
 msgid "private"
 msgstr "gizli"
 
-#: src/main.cpp:727
+#: src/main.cpp:768
 msgid "VAC BAN"
 msgstr "VAC BAN"
 
-#: src/main.cpp:763
-msgid "Player Tracker"
-msgstr "Player Tracker"
-
-#: src/main.cpp:766
+#: src/main.cpp:805
 msgid ": show / hide"
 msgstr ": göster / gizle"
 
-#: src/main.cpp:812
+#: src/main.cpp:851
 #, c-format
 msgid "Source code on GitHub\n%s"
 msgstr "GitHub'daki kaynak kod\n%s"
 
-#: src/main.cpp:841
+#: src/main.cpp:880
 msgid "Waiting for the game"
 msgstr "Oyun bekleniyor"
 
-#: src/main.cpp:843
+#: src/main.cpp:882
 #, c-format
 msgid "(launch it with -netconport %d)"
 msgstr "(-netconport %d ile başlat)"
 
-#: src/main.cpp:847
+#: src/main.cpp:886
 msgid "Joining"
 msgstr "Bağlanılıyor"
 
-#: src/main.cpp:854
+#: src/main.cpp:893
 msgid "Console connected, waiting for status..."
 msgstr "Konsola bağlanıldı, status bekleniyor..."
 
-#: src/main.cpp:856
+#: src/main.cpp:895
 msgid "Console connected"
 msgstr "Konsola bağlanıldı"
 
-#: src/main.cpp:858
+#: src/main.cpp:897
 msgid "| Not in a game (main menu)"
 msgstr "| Oyunda değil (ana menü)"
 
-#: src/main.cpp:860
+#: src/main.cpp:899
 msgid "In game"
 msgstr "Oyunda"
 
-#: src/main.cpp:863
+#: src/main.cpp:902
 #, c-format
 msgid "| %s | %s | %s | %d players, %d bots"
 msgstr "| %s | %s | %s | %d oyuncu, %d bot"
 
-#: src/main.cpp:871
+#: src/main.cpp:910
 msgid "Steam API: no key"
 msgstr "Steam API: anahtar yok"
 
-#: src/main.cpp:873
+#: src/main.cpp:912
 msgid "Steam API: ready"
 msgstr "Steam API: hazır"
 
-#: src/main.cpp:886
+#: src/main.cpp:925
 #, c-format
 msgid "%d/%d finale"
 msgstr "%d/%d final"
 
-#: src/main.cpp:898 src/main.cpp:902
+#: src/main.cpp:937 src/main.cpp:941
 msgid "Close"
 msgstr "Kapat"
 
-#: src/main.cpp:900
+#: src/main.cpp:939
 msgid "PLAYER"
 msgstr "OYUNCU"
 
-#: src/main.cpp:909
+#: src/main.cpp:948
 msgid "Click a player to see details."
 msgstr "Ayrıntılar için bir oyuncuya tıkla."
 
-#: src/main.cpp:913
+#: src/main.cpp:952
 msgid "Player not found."
 msgstr "Oyuncu bulunamadı."
 
-#: src/main.cpp:926
+#: src/main.cpp:966
 msgid "Steam friend"
 msgstr "Steam arkadaşı"
 
-#: src/main.cpp:929
+#: src/main.cpp:969
 #, c-format
 msgid "Steam: %s"
 msgstr "Steam: %s"
 
-#: src/main.cpp:939
+#: src/main.cpp:979
 #, c-format
 msgid "Previously: %s"
 msgstr "Eski adları: %s"
 
-#: src/main.cpp:941
+#: src/main.cpp:981
 msgid "Open profile"
 msgstr "Profili aç"
 
-#: src/main.cpp:943
+#: src/main.cpp:983
 msgid "Copy ID"
 msgstr "ID'yi kopyala"
 
-#: src/main.cpp:945
+#: src/main.cpp:985
 msgid "SteamID copied."
 msgstr "SteamID kopyalandı."
 
-#: src/main.cpp:948
+#: src/main.cpp:988
 msgid "Refresh profile"
 msgstr "Profili yenile"
 
-#: src/main.cpp:950
+#: src/main.cpp:990
 msgid "Refreshing Steam profile..."
 msgstr "Steam profili yenileniyor..."
 
-#: src/main.cpp:956
+#: src/main.cpp:996
 msgid "No verdict"
 msgstr "Karar yok"
 
-#: src/main.cpp:956
+#: src/main.cpp:996
 msgid "Trusted"
 msgstr "Güvenilir"
 
-#: src/main.cpp:956
+#: src/main.cpp:996
 msgid "Sus"
 msgstr "Şüpheli"
 
-#: src/main.cpp:956
+#: src/main.cpp:996
 msgid "Avoid"
 msgstr "Uzak dur"
 
-#: src/main.cpp:969
+#: src/main.cpp:1009
 #, c-format
 msgid "Marked as %s."
 msgstr "İşaretlendi: %s."
 
-#: src/main.cpp:969
+#: src/main.cpp:1009
 msgid "Verdict cleared."
 msgstr "Karar silindi."
 
-#: src/main.cpp:983 src/main.cpp:1359
+#: src/main.cpp:1023 src/main.cpp:1397
 msgid "First met"
 msgstr "İlk karşılaşma"
 
-#: src/main.cpp:985 src/main.cpp:1357
+#: src/main.cpp:1025 src/main.cpp:1395
 msgid "Last met"
 msgstr "Son karşılaşma"
 
-#: src/main.cpp:987
+#: src/main.cpp:1027
 msgid "Games together"
 msgstr "Birlikte oyun"
 
-#: src/main.cpp:989
+#: src/main.cpp:1029
 msgid "Time together"
 msgstr "Birlikte süre"
 
-#: src/main.cpp:991
+#: src/main.cpp:1031
 msgid "L4D2 hours"
 msgstr "L4D2 saati"
 
-#: src/main.cpp:993
+#: src/main.cpp:1033
 msgid "Steam account"
 msgstr "Steam hesabı"
 
-#: src/main.cpp:995
+#: src/main.cpp:1035
 #, c-format
 msgid "%s (%lld years old)"
 msgstr "%s (%lld yıllık)"
 
-#: src/main.cpp:999
+#: src/main.cpp:1039
 msgid "Country"
 msgstr "Ülke"
 
-#: src/main.cpp:1001
+#: src/main.cpp:1041
 msgid "Profile"
 msgstr "Profil"
 
-#: src/main.cpp:1002
+#: src/main.cpp:1042
 msgid "not fetched yet"
 msgstr "henüz alınmadı"
 
-#: src/main.cpp:1003
+#: src/main.cpp:1043
 msgid "Public"
 msgstr "Herkese açık"
 
-#: src/main.cpp:1003
+#: src/main.cpp:1043
 msgid "Private"
 msgstr "Gizli"
 
-#: src/main.cpp:1004 src/main.cpp:1361
+#: src/main.cpp:1044 src/main.cpp:1399
 msgid "Bans"
 msgstr "Banlar"
 
-#: src/main.cpp:1006
+#: src/main.cpp:1046
 msgid "Clean"
 msgstr "Temiz"
 
-#: src/main.cpp:1008
+#: src/main.cpp:1048
 #, c-format
 msgid "%d VAC, %d game ban(s)%s"
 msgstr "%d VAC, %d oyun banı%s"
 
-#: src/main.cpp:1009
+#: src/main.cpp:1049
 msgid ", community ban"
 msgstr ", topluluk banı"
 
-#: src/main.cpp:1010
+#: src/main.cpp:1050
 #, c-format
 msgid "last ban %d days ago"
 msgstr "son ban %d gün önce"
 
-#: src/main.cpp:1012
+#: src/main.cpp:1052
 msgid "Profile data"
 msgstr "Profil verisi"
 
-#: src/main.cpp:1017
+#: src/main.cpp:1057
 msgid "Note and tags"
 msgstr "Not ve etiketler"
 
-#: src/main.cpp:1019
+#: src/main.cpp:1059
 msgid "tags: good medic, rusher, afk..."
 msgstr "etiketler: iyi medic, rusher, afk..."
 
-#: src/main.cpp:1021 src/main.cpp:1924 src/main.cpp:1939 src/main.cpp:1953
+#: src/main.cpp:1061 src/main.cpp:2216 src/main.cpp:2231 src/main.cpp:2244
 msgid "Save"
 msgstr "Kaydet"
 
-#: src/main.cpp:1024
+#: src/main.cpp:1064
 msgid "Note saved."
 msgstr "Not kaydedildi."
 
-#: src/main.cpp:1028
+#: src/main.cpp:1068
 #, c-format
 msgid "Games together (%d)"
 msgstr "Birlikte oyunlar (%d)"
 
-#: src/main.cpp:1030
+#: src/main.cpp:1070
 msgid "Games are recorded from this version on."
 msgstr "Oyunlar bu sürümden itibaren kaydediliyor."
 
-#: src/main.cpp:1035 src/main.cpp:1426 src/main.cpp:1623 src/main.cpp:1738
+#: src/main.cpp:1075 src/main.cpp:1465 src/main.cpp:1663 src/main.cpp:2015
 msgid "Campaign"
 msgstr "Kampanya"
 
-#: src/main.cpp:1036 src/main.cpp:1428
+#: src/main.cpp:1076 src/main.cpp:1467
 msgid "When"
 msgstr "Ne zaman"
 
-#: src/main.cpp:1045
+#: src/main.cpp:1085
 #, c-format
 msgid "%s\nClick to open this game"
 msgstr "%s\nBu oyunu açmak için tıkla"
 
-#: src/main.cpp:1060
+#: src/main.cpp:1100
 #, c-format
 msgid "Earlier encounters (%d)"
 msgstr "Önceki karşılaşmalar (%d)"
 
-#: src/main.cpp:1062
+#: src/main.cpp:1102
 msgid "Recorded before campaigns were tracked."
 msgstr "Kampanyalar takip edilmeden önce kaydedildi."
 
-#: src/main.cpp:1064
+#: src/main.cpp:1104
 msgid "Date"
 msgstr "Tarih"
 
-#: src/main.cpp:1065
+#: src/main.cpp:1105
 msgid "Duration"
 msgstr "Süre"
 
-#: src/main.cpp:1066
+#: src/main.cpp:1106
 msgid "Maps"
 msgstr "Haritalar"
 
-#: src/main.cpp:1084
+#: src/main.cpp:1124
 #, c-format
 msgid "Name history (%d)"
 msgstr "İsim geçmişi (%d)"
 
-#: src/main.cpp:1090
+#: src/main.cpp:1130
 #, c-format
 msgid "Chat (%d)"
 msgstr "Sohbet (%d)"
 
-#: src/main.cpp:1092
+#: src/main.cpp:1132
 msgid "No messages yet."
 msgstr "Henüz mesaj yok."
 
-#: src/main.cpp:1105
+#: src/main.cpp:1145
 msgid "Joins, leaves, map changes and chat will show up here."
 msgstr "Girenler, çıkanlar, harita değişiklikleri ve sohbet burada görünür."
 
-#: src/main.cpp:1113
+#: src/main.cpp:1153
 msgid "Search messages or names"
 msgstr "Mesaj ya da isim ara"
 
-#: src/main.cpp:1116
+#: src/main.cpp:1156
 #, c-format
-msgid "%d messages, newest first. Everything is saved, also from past sessions."
-msgstr "%d mesaj, en yenisi üstte. Geçmiş oturumlar dahil her şey kayıtlı."
+msgid "%d messages"
+msgstr "%d mesaj"
 
-#: src/main.cpp:1122 src/main.cpp:1508
+#: src/main.cpp:1162 src/main.cpp:1547
 msgid "Time"
 msgstr "Zaman"
 
-#: src/main.cpp:1123 src/main.cpp:1235 src/main.cpp:1354 src/main.cpp:1507
+#: src/main.cpp:1163 src/main.cpp:1273 src/main.cpp:1392 src/main.cpp:1546
 msgid "Player"
 msgstr "Oyuncu"
 
-#: src/main.cpp:1124
+#: src/main.cpp:1164
 msgid "Message"
 msgstr "Mesaj"
 
-#: src/main.cpp:1125
+#: src/main.cpp:1165
 msgid "Map"
 msgstr "Harita"
 
-#: src/main.cpp:1148
+#: src/main.cpp:1188
 msgid "Open game"
 msgstr "Oyunu aç"
 
-#: src/main.cpp:1177
+#: src/main.cpp:1215
 msgid "Load older messages"
 msgstr "Eski mesajları yükle"
 
-#: src/main.cpp:1203
+#: src/main.cpp:1241
 #, c-format
 msgid "Chapter %d/%d: %s"
 msgstr "Bölüm %d/%d: %s"
 
-#: src/main.cpp:1210
+#: src/main.cpp:1248
 #, c-format
 msgid "playing for %s"
 msgstr "%s süredir oynanıyor"
 
-#: src/main.cpp:1220
+#: src/main.cpp:1258
 msgid "Can't reach the game console. In Steam, open Left 4 Dead 2 > Properties > Launch options, add this and restart the game:"
 msgstr "Oyun konsoluna ulaşılamıyor. Steam'de Left 4 Dead 2 > Özellikler > Başlatma seçenekleri'ni aç, bunu ekle ve oyunu yeniden başlat:"
 
-#: src/main.cpp:1222
+#: src/main.cpp:1260
 #, c-format
 msgid "-netconport %d"
 msgstr "-netconport %d"
 
-#: src/main.cpp:1224
+#: src/main.cpp:1262
 msgid "No other players in the lobby right now."
 msgstr "Şu an lobide başka oyuncu yok."
 
-#: src/main.cpp:1236
+#: src/main.cpp:1274
 msgid "Met"
 msgstr "Karşılaşma"
 
-#: src/main.cpp:1237
+#: src/main.cpp:1275
 msgid "Previous"
 msgstr "Önceki"
 
-#: src/main.cpp:1238 src/main.cpp:1356
+#: src/main.cpp:1276 src/main.cpp:1394
 msgid "Together"
 msgstr "Birlikte"
 
-#: src/main.cpp:1240
+#: src/main.cpp:1278
 msgid "Status"
 msgstr "Durum"
 
-#: src/main.cpp:1268
+#: src/main.cpp:1306
 msgid "First game"
 msgstr "İlk oyun"
 
-#: src/main.cpp:1269
+#: src/main.cpp:1307 src/main.cpp:1458
 #, c-format
 msgid "%d games"
 msgstr "%d oyun"
 
-#: src/main.cpp:1333
+#: src/main.cpp:1371
 msgid "Exported: players.csv"
 msgstr "Dışa aktarıldı: players.csv"
 
-#: src/main.cpp:1336
+#: src/main.cpp:1374
 msgid "Couldn't write the CSV (is it open in Excel?)."
 msgstr "CSV yazılamadı (Excel'de açık mı?)."
 
-#: src/main.cpp:1342
+#: src/main.cpp:1380
 msgid "Search: name, SteamID, tag, note"
 msgstr "Ara: isim, SteamID, etiket, not"
 
-#: src/main.cpp:1345
+#: src/main.cpp:1383
 #, c-format
 msgid "%d / %d players"
 msgstr "%d / %d oyuncu"
 
-#: src/main.cpp:1347 src/main.cpp:2148
+#: src/main.cpp:1385 src/main.cpp:2468
 msgid "Export CSV"
 msgstr "CSV dışa aktar"
 
-#: src/main.cpp:1355 src/main.cpp:1509 src/main.cpp:2241
+#: src/main.cpp:1393 src/main.cpp:1548 src/main.cpp:2604
 msgid "Games"
 msgstr "Oyunlar"
 
-#: src/main.cpp:1362
+#: src/main.cpp:1400
 msgid "Tags / note"
 msgstr "Etiket / not"
 
-#: src/main.cpp:1399
+#: src/main.cpp:1437
 #, c-format
 msgid "%d VAC / %d"
 msgstr "%d VAC / %d"
 
-#: src/main.cpp:1400
+#: src/main.cpp:1438
 msgid "none"
 msgstr "yok"
 
-#: src/main.cpp:1418
-#, c-format
-msgid "%d games. A game is one campaign on one server; it ends when the campaign, the server or the run changes."
-msgstr "%d oyun. Bir oyun, bir sunucudaki bir kampanyadır; kampanya, sunucu ya da oyun değişince biter."
+#: src/main.cpp:1441 src/main.cpp:1571
+msgid "YOU"
+msgstr "SEN"
 
-#: src/main.cpp:1427 src/main.cpp:1742 src/main.cpp:1831
+#: src/main.cpp:1466 src/main.cpp:2019 src/main.cpp:2127
 msgid "Server"
 msgstr "Sunucu"
 
-#: src/main.cpp:1429
+#: src/main.cpp:1468
 msgid "Length"
 msgstr "Süre"
 
-#: src/main.cpp:1430 src/main.cpp:1741 src/main.cpp:2243
+#: src/main.cpp:1469 src/main.cpp:2018 src/main.cpp:2604
 msgid "Players"
 msgstr "Oyuncular"
 
-#: src/main.cpp:1455
+#: src/main.cpp:1494
 msgid "playing now"
 msgstr "şu an oynanıyor"
 
-#: src/main.cpp:1466
+#: src/main.cpp:1505
 #, c-format
 msgid "| %d msg"
 msgstr "| %d mesaj"
 
-#: src/main.cpp:1476
+#: src/main.cpp:1515
 msgid "Select a game to see who played and what was said."
 msgstr "Kimin oynadığını ve ne konuşulduğunu görmek için bir oyun seç."
 
-#: src/main.cpp:1492
+#: src/main.cpp:1531
 #, c-format
 msgid "%d/%d chapters, reached the finale"
 msgstr "%d/%d bölüm, finale ulaşıldı"
 
-#: src/main.cpp:1493
+#: src/main.cpp:1532
 #, c-format
 msgid "%d/%d chapters"
 msgstr "%d/%d bölüm"
 
-#: src/main.cpp:1504
+#: src/main.cpp:1543
 #, c-format
 msgid "PLAYERS (%d)"
 msgstr "OYUNCULAR (%d)"
 
-#: src/main.cpp:1541
+#: src/main.cpp:1581
 msgid "Games played together in total"
 msgstr "Toplam birlikte oynanan oyun"
 
-#: src/main.cpp:1549
+#: src/main.cpp:1589
 #, c-format
 msgid "CHAT (%d)"
 msgstr "SOHBET (%d)"
 
-#: src/main.cpp:1550
+#: src/main.cpp:1590
 msgid "No messages in this game."
 msgstr "Bu oyunda mesaj yok."
 
-#: src/main.cpp:1592
+#: src/main.cpp:1632
 #, c-format
 msgid "Backed up %d players: %s"
 msgstr "%d oyuncu yedeklendi: %s"
 
-#: src/main.cpp:1595
+#: src/main.cpp:1635
 msgid "Couldn't write the backup."
 msgstr "Yedek yazılamadı."
 
-#: src/main.cpp:1615
+#: src/main.cpp:1655
 #, c-format
 msgid "Restored notes for %d players."
 msgstr "%d oyuncunun notları geri yüklendi."
 
-#: src/main.cpp:1623
+#: src/main.cpp:1663
 msgid "All modes"
 msgstr "Tüm modlar"
 
-#: src/main.cpp:1623
+#: src/main.cpp:1663
 msgid "Realism"
 msgstr "Realism"
 
-#: src/main.cpp:1623
+#: src/main.cpp:1663
 msgid "Versus"
 msgstr "Versus"
 
-#: src/main.cpp:1623
+#: src/main.cpp:1663
 msgid "Survival"
 msgstr "Survival"
 
-#: src/main.cpp:1623
+#: src/main.cpp:1663
 msgid "Scavenge"
 msgstr "Scavenge"
 
-#: src/main.cpp:1623 src/main.cpp:1642
+#: src/main.cpp:1663 src/main.cpp:1682
 msgid "Other"
 msgstr "Diğer"
 
-#: src/main.cpp:1625
+#: src/main.cpp:1665
 msgid "Any difficulty"
 msgstr "Tüm zorluklar"
 
-#: src/main.cpp:1625
+#: src/main.cpp:1665
 msgid "Easy"
 msgstr "Kolay"
 
-#: src/main.cpp:1625
+#: src/main.cpp:1665
 msgid "Normal"
 msgstr "Normal"
 
-#: src/main.cpp:1625
+#: src/main.cpp:1665
 msgid "Advanced"
 msgstr "İleri"
 
-#: src/main.cpp:1625
+#: src/main.cpp:1665
 msgid "Expert"
 msgstr "Uzman"
 
-#: src/main.cpp:1642
+#: src/main.cpp:1682
 msgid "Mutation"
 msgstr "Mutasyon"
 
-#: src/main.cpp:1655
+#: src/main.cpp:1695
 msgid "Unknown campaign"
 msgstr "Bilinmeyen kampanya"
 
-#: src/main.cpp:1658
+#: src/main.cpp:1698
 #, c-format
 msgid "chapter %d"
 msgstr "bölüm %d"
 
-#: src/main.cpp:1667
+#: src/main.cpp:1728
+msgid "The server didn't list its players."
+msgstr "Sunucu oyuncularını listelemedi."
+
+#: src/main.cpp:1732
+msgid "Nobody listed yet (still connecting)."
+msgstr "Henüz kimse listelenmedi (bağlanıyorlar)."
+
+#: src/main.cpp:1737
+msgid "Name"
+msgstr "İsim"
+
+#: src/main.cpp:1738
+msgid "Score"
+msgstr "Skor"
+
+#: src/main.cpp:1739
+msgid "On the server"
+msgstr "Sunucuda"
+
+#: src/main.cpp:1770
+msgid "Who's playing"
+msgstr "İçeride kim var"
+
+#: src/main.cpp:1772 src/main.cpp:2457
+msgid "EXPERIMENTAL"
+msgstr "DENEYSEL"
+
+#: src/main.cpp:1774
+msgid "Works out the lobby's server and asks it who is on it. It is a guess and can be wrong."
+msgstr "Lobinin sunucusunu tahmin edip içeride kim olduğunu sorar. Tahmindir, yanlış olabilir."
+
+#: src/main.cpp:1777
+#, c-format
+msgid "| right %d of %d times"
+msgstr "| %d/%d kez doğru"
+
+#: src/main.cpp:1784
+msgid "Find who's playing"
+msgstr "İçeridekileri bul"
+
+#: src/main.cpp:1787
+msgid "Steam shows you in Left 4 Dead 2 while it runs."
+msgstr "Çalışırken Steam'de Left 4 Dead 2 oynuyor görünürsün."
+
+#: src/main.cpp:1790 src/main.cpp:1822
+msgid "Needs the Steam API key (Settings > Steam)."
+msgstr "Steam API anahtarı gerekir (Ayarlar > Steam)."
+
+#: src/main.cpp:1794
+#, c-format
+msgid "(still looking into %s)"
+msgstr "(hâlâ %s inceleniyor)"
+
+#: src/main.cpp:1800
+msgid "Stop"
+msgstr "Durdur"
+
+#: src/main.cpp:1810
+msgid "Reading the lobby..."
+msgstr "Lobi okunuyor..."
+
+#: src/main.cpp:1812
+msgid "The lobby hasn't started a game yet."
+msgstr "Lobi henüz oyuna başlamadı."
+
+#: src/main.cpp:1813
+msgid "No matching server yet, trying again..."
+msgstr "Uyan sunucu yok, tekrar deneniyor..."
+
+#: src/main.cpp:1816
+#, c-format
+msgid "Guess: %d possible servers, narrowing down as the lobby changes..."
+msgstr "Tahmin: %d olası sunucu, lobi değiştikçe daralıyor..."
+
+#: src/main.cpp:1819
+msgid "Guess: probably this server"
+msgstr "Tahmin: büyük ihtimalle bu sunucu"
+
+#: src/main.cpp:1823
+msgid "Unknown map (a custom campaign?)."
+msgstr "Bilinmeyen harita (özel kampanya mı?)."
+
+#: src/main.cpp:1824
+msgid "The lobby is gone."
+msgstr "Lobi kapanmış."
+
+#: src/main.cpp:1825
+msgid "Gave up after 15 minutes."
+msgstr "15 dakika sonra bırakıldı."
+
+#: src/main.cpp:1826
+msgid "Couldn't read the lobby."
+msgstr "Lobi okunamadı."
+
+#: src/main.cpp:1830
+msgid "Try again"
+msgstr "Tekrar dene"
+
+#: src/main.cpp:1847
+#, c-format
+msgid "...and %d more"
+msgstr "...ve %d tane daha"
+
+#: src/main.cpp:1853
 msgid "Joining the lobby through Steam..."
 msgstr "Steam üzerinden lobiye giriliyor..."
 
-#: src/main.cpp:1675
+#: src/main.cpp:1883 src/main.cpp:2056
+#, c-format
+msgid "By %s"
+msgstr "Yapımcı: %s"
+
+#: src/main.cpp:1884
+msgid "Workshop page"
+msgstr "Workshop sayfası"
+
+#: src/main.cpp:1889
+msgid "Not in the list any more."
+msgstr "Artık listede yok."
+
+#: src/main.cpp:1893 src/main.cpp:2084
+msgid "Join"
+msgstr "Katıl"
+
+#: src/main.cpp:1916
 msgid "Refresh"
 msgstr "Yenile"
 
-#: src/main.cpp:1678
+#: src/main.cpp:1919
 msgid "Nearby"
 msgstr "Yakın"
 
-#: src/main.cpp:1678
+#: src/main.cpp:1919
 msgid "Far"
 msgstr "Uzak"
 
-#: src/main.cpp:1678
+#: src/main.cpp:1919
 msgid "Worldwide"
 msgstr "Dünya çapında"
 
-#: src/main.cpp:1687
+#: src/main.cpp:1928
 msgid "Searching..."
 msgstr "Aranıyor..."
 
-#: src/main.cpp:1688
+#: src/main.cpp:1932
 #, c-format
-msgid "%d public lobbies, %s"
-msgstr "%d açık lobi, %s"
+msgid "%d public lobbies, %d players in them, %s"
+msgstr "%d açık lobi, içlerinde %d oyuncu, %s"
 
-#: src/main.cpp:1691
+#: src/main.cpp:1937
+#, c-format
+msgid "%s playing L4D2 now"
+msgstr "şu an %s kişi L4D2 oynuyor"
+
+#: src/main.cpp:1941
 msgid "Official servers only"
 msgstr "Sadece resmi sunucular"
 
-#: src/main.cpp:1693
+#: src/main.cpp:1943
 msgid "Valve's own servers. Off: also community (dedicated) servers and games hosted on a player's PC."
 msgstr "Valve'ın kendi sunucuları. Kapalıyken topluluk (dedicated) sunucuları ve bir oyuncunun bilgisayarında açılan oyunlar da gelir."
 
-#: src/main.cpp:1701
+#: src/main.cpp:1951
 msgid "Hide full"
 msgstr "Dolu olanları gizle"
 
-#: src/main.cpp:1703
+#: src/main.cpp:1953
 msgid "Hide not started"
 msgstr "Başlamamışları gizle"
 
-#: src/main.cpp:1706
+#: src/main.cpp:1956
 msgid "campaign..."
 msgstr "kampanya..."
 
-#: src/main.cpp:1734
+#: src/main.cpp:2011
 msgid "No public lobby matches. Try another range or fewer filters."
 msgstr "Uyan açık lobi yok. Başka bir mesafe ya da daha az filtre dene."
 
-#: src/main.cpp:1739 src/main.cpp:2054
+#: src/main.cpp:2016 src/main.cpp:2360
 msgid "Mode"
 msgstr "Mod"
 
-#: src/main.cpp:1740
+#: src/main.cpp:2017
 msgid "Difficulty"
 msgstr "Zorluk"
 
-#: src/main.cpp:1755
+#: src/main.cpp:2048
 msgid "(not started)"
 msgstr "(başlamadı)"
 
-#: src/main.cpp:1756
+#: src/main.cpp:2049
 msgid "finale"
 msgstr "final"
 
-#: src/main.cpp:1759
+#: src/main.cpp:2052
 msgid "addon"
 msgstr "eklenti"
 
-#: src/main.cpp:1760
+#: src/main.cpp:2055
 msgid "A custom campaign: you need the same addon to join."
 msgstr "Özel kampanya: girmek için aynı eklenti gerekir."
 
-#: src/main.cpp:1771
+#: src/main.cpp:2057
+msgid "Click to open its Workshop page."
+msgstr "Workshop sayfasını açmak için tıkla."
+
+#: src/main.cpp:2071
 msgid "Official"
 msgstr "Resmi"
 
-#: src/main.cpp:1772
+#: src/main.cpp:2072
 msgid "Community"
 msgstr "Topluluk"
 
-#: src/main.cpp:1773
+#: src/main.cpp:2073
 msgid "Player's PC"
 msgstr "Oyuncu PC'si"
 
-#: src/main.cpp:1777
+#: src/main.cpp:2077
 msgid "REDIRECT"
 msgstr "YÖNLENDİRME"
 
-#: src/main.cpp:1779
+#: src/main.cpp:2079
 #, c-format
 msgid "Not a players' lobby: it sends everyone to one community server%s%s."
 msgstr "Oyuncu lobisi değil: herkesi tek bir topluluk sunucusuna gönderir%s%s."
 
-#: src/main.cpp:1784
-msgid "Join"
-msgstr "Katıl"
-
-#: src/main.cpp:1799 src/main.cpp:1800
+#: src/main.cpp:2100 src/main.cpp:2101
 msgid "Join this lobby?"
 msgstr "Bu lobiye katılınsın mı?"
 
-#: src/main.cpp:1803
+#: src/main.cpp:2104
 #, c-format
 msgid "This lobby sends you to a community server%s%s,\nnot to a Valve server."
 msgstr "Bu lobi seni bir Valve sunucusuna değil,\nbir topluluk sunucusuna gönderir%s%s."
 
-#: src/main.cpp:1806
+#: src/main.cpp:2107
 msgid "This game runs on a player's own PC, not on a Valve server."
 msgstr "Bu oyun bir Valve sunucusunda değil, bir oyuncunun kendi bilgisayarında çalışıyor."
 
-#: src/main.cpp:1808
+#: src/main.cpp:2109
 msgid "This game runs on a community server, not on a Valve server.\nIt may have mods or plugins."
 msgstr "Bu oyun bir Valve sunucusunda değil, bir topluluk sunucusunda çalışıyor.\nModları ya da eklentileri olabilir."
 
-#: src/main.cpp:1810
+#: src/main.cpp:2111
 msgid "Join anyway"
 msgstr "Yine de katıl"
 
-#: src/main.cpp:1815
+#: src/main.cpp:2116
 msgid "Cancel"
 msgstr "İptal"
 
-#: src/main.cpp:1821
+#: src/main.cpp:2122
 msgid "Blocked servers"
 msgstr "Engellenen sunucular"
 
-#: src/main.cpp:1822
-msgid "Leave blocked servers right away"
-msgstr "Engellenen sunuculardan hemen çık"
-
-#: src/main.cpp:1824
-msgid "Use \"Block server\" at the top while you're on (or joining) one. A Windows Firewall rule then stops the game from reaching that machine, so Quick Match picks another server."
-msgstr "Bir sunucudayken (ya da bağlanırken) üstteki \"Sunucuyu engelle\" düğmesini kullan. Bir Windows Güvenlik Duvarı kuralı oyunun o makineye ulaşmasını engeller, Quick Match de başka bir sunucu seçer."
-
-#: src/main.cpp:1827
+#: src/main.cpp:2123
 msgid "Waiting for Windows to allow the firewall change..."
 msgstr "Windows'un güvenlik duvarı değişikliğine izin vermesi bekleniyor..."
 
-#: src/main.cpp:1829
+#: src/main.cpp:2125
 msgid "No blocked servers."
 msgstr "Engellenen sunucu yok."
 
-#: src/main.cpp:1832
+#: src/main.cpp:2128
 msgid "IP"
 msgstr "IP"
 
-#: src/main.cpp:1833
+#: src/main.cpp:2129
 msgid "Added"
 msgstr "Eklendi"
 
-#: src/main.cpp:1845
+#: src/main.cpp:2141
 msgid "FW"
 msgstr "GD"
 
-#: src/main.cpp:1846
+#: src/main.cpp:2142
 msgid "Blocked in Windows Firewall"
 msgstr "Windows Güvenlik Duvarı'nda engelli"
 
-#: src/main.cpp:1852
+#: src/main.cpp:2148
 msgid "Unblock"
 msgstr "Engeli kaldır"
 
-#: src/main.cpp:1855
+#: src/main.cpp:2151
 msgid "Add firewall rule"
 msgstr "Güvenlik duvarı kuralı ekle"
 
-#: src/main.cpp:1867 src/main.cpp:1903
+#: src/main.cpp:2163 src/main.cpp:2198
 msgid "Game & console"
 msgstr "Oyun ve konsol"
 
-#: src/main.cpp:1867 src/main.cpp:1948
+#: src/main.cpp:2163 src/main.cpp:2239
 msgid "Steam"
 msgstr "Steam"
 
-#: src/main.cpp:1867 src/main.cpp:1973
+#: src/main.cpp:2163 src/main.cpp:2261
 msgid "Appearance"
 msgstr "Görünüm"
 
-#: src/main.cpp:1867 src/main.cpp:2048
+#: src/main.cpp:2163 src/main.cpp:2355
 msgid "Mini HUD"
 msgstr "Mini HUD"
 
-#: src/main.cpp:1868 src/main.cpp:2075
+#: src/main.cpp:2164 src/main.cpp:2377
 msgid "Hotkeys"
 msgstr "Kısayollar"
 
-#: src/main.cpp:1868 src/main.cpp:2102
+#: src/main.cpp:2164 src/main.cpp:2404
 msgid "Features"
 msgstr "Özellikler"
 
-#: src/main.cpp:1868 src/main.cpp:2144
+#: src/main.cpp:2164 src/main.cpp:2464
 msgid "Data"
 msgstr "Veri"
 
-#: src/main.cpp:1868
+#: src/main.cpp:2164
 msgid "About"
 msgstr "Hakkında"
 
-#: src/main.cpp:1883
+#: src/main.cpp:2179
 msgid "Settings saved."
 msgstr "Ayarlar kaydedildi."
 
-#: src/main.cpp:1903
-msgid "The tracker reads the game's own console; it never touches the game's memory."
-msgstr "Tracker oyunun kendi konsolunu okur; oyunun belleğine asla dokunmaz."
+#: src/main.cpp:2199
+msgid "Launch options"
+msgstr "Başlatma seçenekleri"
 
-#: src/main.cpp:1904
-msgid "Setup"
-msgstr "Kurulum"
-
-#: src/main.cpp:1907
-msgid "Add this in Steam > Left 4 Dead 2 > Properties > Launch options:"
-msgstr "Bunu Steam > Left 4 Dead 2 > Özellikler > Başlatma seçenekleri'ne ekle:"
-
-#: src/main.cpp:1910
+#: src/main.cpp:2204
 msgid "Copy"
 msgstr "Kopyala"
 
-#: src/main.cpp:1912
+#: src/main.cpp:2206
 msgid "Launch option copied."
 msgstr "Başlatma seçeneği kopyalandı."
 
-#: src/main.cpp:1914
-msgid "If Windows Firewall asks about the game, choose Cancel: the tracker connects from this PC,\nso the console stays closed to your network."
-msgstr "Windows Güvenlik Duvarı oyun için soru sorarsa İptal'i seç: tracker bu bilgisayardan bağlanır,\nböylece konsol ağına kapalı kalır."
-
-#: src/main.cpp:1917
+#: src/main.cpp:2209
 msgid "Console connection"
 msgstr "Konsol bağlantısı"
 
-#: src/main.cpp:1919
+#: src/main.cpp:2211
 msgid "Port"
 msgstr "Port"
 
-#: src/main.cpp:1921
+#: src/main.cpp:2213
 msgid "Password (optional)"
 msgstr "Şifre (isteğe bağlı)"
 
-#: src/main.cpp:1923
+#: src/main.cpp:2215
 msgid "Poll interval (s)"
 msgstr "Sorgu aralığı (sn)"
 
-#: src/main.cpp:1926
-msgid "Game files (map names and pictures)"
-msgstr "Oyun dosyaları (harita adları ve resimleri)"
+#: src/main.cpp:2218
+msgid "Game files"
+msgstr "Oyun dosyaları"
 
-#: src/main.cpp:1928
+#: src/main.cpp:2220
 msgid "Reading the game files..."
 msgstr "Oyun dosyaları okunuyor..."
 
-#: src/main.cpp:1930
+#: src/main.cpp:2222
 #, c-format
 msgid "%d campaigns found"
 msgstr "%d kampanya bulundu"
 
-#: src/main.cpp:1932
+#: src/main.cpp:2224
 #, c-format
 msgid "in %s"
 msgstr "konum: %s"
 
-#: src/main.cpp:1934
-msgid "Left 4 Dead 2 not found. Campaigns are still grouped, but without names and pictures."
-msgstr "Left 4 Dead 2 bulunamadı. Kampanyalar yine gruplanır ama adları ve resimleri olmaz."
+#: src/main.cpp:2226
+msgid "Left 4 Dead 2 not found."
+msgstr "Left 4 Dead 2 bulunamadı."
 
-#: src/main.cpp:1937
+#: src/main.cpp:2229
 msgid "Game folder"
 msgstr "Oyun klasörü"
 
-#: src/main.cpp:1937
+#: src/main.cpp:2229
 msgid "empty = find it through Steam"
 msgstr "boş = Steam üzerinden bul"
 
-#: src/main.cpp:1942
+#: src/main.cpp:2234
 msgid "Saved. Restart the tracker to read the new folder."
 msgstr "Kaydedildi. Yeni klasörü okumak için tracker'ı yeniden başlat."
 
-#: src/main.cpp:1944
-msgid "Read only: campaign names, chapters and menu pictures come from the game's own files."
-msgstr "Salt okunur: kampanya adları, bölümler ve menü resimleri oyunun kendi dosyalarından alınır."
-
-#: src/main.cpp:1948
-msgid "Profiles (avatar, account age, hours, bans) and your friends list come from the Steam Web API."
-msgstr "Profiller (avatar, hesap yaşı, saat, banlar) ve arkadaş listen Steam Web API'den gelir."
-
-#: src/main.cpp:1950
+#: src/main.cpp:2241
 msgid "API key"
 msgstr "API anahtarı"
 
-#: src/main.cpp:1952
+#: src/main.cpp:2243
 msgid "Show"
 msgstr "Göster"
 
-#: src/main.cpp:1955
-msgid "Get a key at"
-msgstr "Anahtar almak için:"
+#: src/main.cpp:2246
+msgid "Get a key"
+msgstr "Anahtar al"
 
-#: src/main.cpp:1957
-msgid "steamcommunity.com/dev/apikey"
-msgstr "steamcommunity.com/dev/apikey"
-
-#: src/main.cpp:1958
-msgid "The key stays in config.ini next to the exe and is only sent to Steam."
-msgstr "Anahtar exe'nin yanındaki config.ini'de durur ve sadece Steam'e gönderilir."
-
-#: src/main.cpp:1960
+#: src/main.cpp:2248
 msgid "Friends"
 msgstr "Arkadaşlar"
 
-#: src/main.cpp:1961
+#: src/main.cpp:2249
 msgid "Steam isn't running"
 msgstr "Steam çalışmıyor"
 
-#: src/main.cpp:1962
+#: src/main.cpp:2250
 msgid "Needs the API key"
 msgstr "API anahtarı gerekli"
 
-#: src/main.cpp:1963
+#: src/main.cpp:2251
 msgid "Loading..."
 msgstr "Yükleniyor..."
 
-#: src/main.cpp:1966
+#: src/main.cpp:2254
 msgid "Reload friends"
 msgstr "Arkadaşları yenile"
 
-#: src/main.cpp:1968
+#: src/main.cpp:2256
 msgid "Reloading the friends list..."
 msgstr "Arkadaş listesi yenileniyor..."
 
-#: src/main.cpp:1974
+#: src/main.cpp:2262
 msgid "Language"
 msgstr "Dil"
 
-#: src/main.cpp:1993
+#: src/main.cpp:2281
 msgid "Reload languages"
 msgstr "Dilleri yeniden yükle"
 
-#: src/main.cpp:1996
+#: src/main.cpp:2284
 #, c-format
 msgid "%d languages loaded."
 msgstr "%d dil yüklendi."
 
-#: src/main.cpp:1999
+#: src/main.cpp:2287
 msgid "Open locales folder"
 msgstr "Dil klasörünü aç"
 
-#: src/main.cpp:2003
-msgid "Translate it to your language: copy locales\\template.pot to <code>.po (de.po, es.po...),\nfill in the msgstr lines, then Reload. Poedit or any text editor works."
-msgstr "Kendi diline çevir: locales\\template.pot dosyasını <kod>.po olarak kopyala (de.po, es.po...),\nmsgstr satırlarını doldur, sonra yeniden yükle. Poedit ya da herhangi bir metin editörü olur."
-
-#: src/main.cpp:2007
+#: src/main.cpp:2293
 msgid "Theme"
 msgstr "Tema"
 
-#: src/main.cpp:2023
-msgid "  (built in)"
-msgstr "  (yerleşik)"
-
-#: src/main.cpp:2026
+#: src/main.cpp:2334
 msgid "Reload themes"
 msgstr "Temaları yeniden yükle"
 
-#: src/main.cpp:2029
+#: src/main.cpp:2337
 #, c-format
 msgid "%d themes loaded."
 msgstr "%d tema yüklendi."
 
-#: src/main.cpp:2032
+#: src/main.cpp:2340
 msgid "Open themes folder"
 msgstr "Tema klasörünü aç"
 
-#: src/main.cpp:2036
-msgid "Add your own: copy themes\\_template.ini to a new .ini, change its name and colours, then Reload."
-msgstr "Kendi temanı ekle: themes\\_template.ini dosyasını yeni bir .ini olarak kopyala, adını ve renklerini değiştir, sonra yeniden yükle."
-
-#: src/main.cpp:2039
+#: src/main.cpp:2346
 msgid "Window"
 msgstr "Pencere"
 
-#: src/main.cpp:2040
-msgid "Always on top (stays above the borderless game)"
-msgstr "Her zaman üstte (çerçevesiz oyunun üstünde durur)"
+#: src/main.cpp:2347
+msgid "Always on top"
+msgstr "Her zaman üstte"
 
-#: src/main.cpp:2048
-msgid "A see-through panel in a corner of the game; clicks go through it. It is shown here as a preview while this page is open."
-msgstr "Oyunun köşesinde duran, tıklamaların içinden geçtiği şeffaf bir panel. Bu sayfa açıkken önizleme olarak gösterilir."
-
-#: src/main.cpp:2051
+#: src/main.cpp:2357
 msgid "Show the mini HUD over the game"
 msgstr "Mini HUD'u oyunun üstünde göster"
 
-#: src/main.cpp:2052
+#: src/main.cpp:2358
 msgid "Always visible"
 msgstr "Her zaman görünür"
 
-#: src/main.cpp:2052
+#: src/main.cpp:2358
 msgid "Pop up on events"
 msgstr "Olay olunca açılsın"
 
-#: src/main.cpp:2057
-msgid "appears when something happens, stays for the event duration, then hides"
-msgstr "bir şey olunca açılır, olay süresi kadar durur, sonra gizlenir"
-
-#: src/main.cpp:2059
+#: src/main.cpp:2361
 msgid "Top left"
 msgstr "Sol üst"
 
-#: src/main.cpp:2059
+#: src/main.cpp:2361
 msgid "Top right"
 msgstr "Sağ üst"
 
-#: src/main.cpp:2059
+#: src/main.cpp:2361
 msgid "Bottom left"
 msgstr "Sol alt"
 
-#: src/main.cpp:2059
+#: src/main.cpp:2361
 msgid "Bottom right"
 msgstr "Sağ alt"
 
-#: src/main.cpp:2061
+#: src/main.cpp:2363
 msgid "Corner"
 msgstr "Köşe"
 
-#: src/main.cpp:2063
+#: src/main.cpp:2365
 msgid "Background opacity"
 msgstr "Arka plan opaklığı"
 
-#: src/main.cpp:2065
+#: src/main.cpp:2367
 msgid "Event duration (s)"
 msgstr "Olay süresi (sn)"
 
-#: src/main.cpp:2067
+#: src/main.cpp:2369
 msgid "Max events"
 msgstr "En fazla olay"
 
-#: src/main.cpp:2068
+#: src/main.cpp:2370
 msgid "Show the player list"
 msgstr "Oyuncu listesini göster"
 
-#: src/main.cpp:2070
+#: src/main.cpp:2372
 msgid "Show chat"
 msgstr "Sohbeti göster"
 
-#: src/main.cpp:2075
-msgid "Click a key, then press the new one. Ctrl, Shift and Alt combinations work."
-msgstr "Bir tuşa tıkla, sonra yenisine bas. Ctrl, Shift ve Alt kombinasyonları çalışır."
-
-#: src/main.cpp:2087
+#: src/main.cpp:2389
 msgid "Press a key...  (Esc cancels)"
 msgstr "Bir tuşa bas...  (Esc iptal eder)"
 
-#: src/main.cpp:2093
+#: src/main.cpp:2395
 msgid "taken by another program, pick another key"
 msgstr "başka bir program kullanıyor, başka bir tuş seç"
 
-#: src/main.cpp:2097
+#: src/main.cpp:2399
 msgid "Show / hide this window"
 msgstr "Bu pencereyi göster / gizle"
 
-#: src/main.cpp:2098
+#: src/main.cpp:2400
 msgid "Show / hide the mini HUD"
 msgstr "Mini HUD'u göster / gizle"
 
-#: src/main.cpp:2102
-msgid "Optional parts, each a folder in the features folder. Off, the tracker only tracks the players you meet."
-msgstr "İsteğe bağlı parçalar, her biri features klasöründe bir klasör. Kapalıyken tracker sadece karşılaştığın oyuncuları takip eder."
-
-#: src/main.cpp:2104
-msgid "No features installed."
-msgstr "Kurulu özellik yok."
-
-#: src/main.cpp:2116
-msgid "needs a newer tracker"
-msgstr "daha yeni bir tracker gerekir"
-
-#: src/main.cpp:2126
-msgid "The lobby search goes through the game's own steam_api.dll; while it runs (a few seconds)\nSteam sees it as Left 4 Dead 2."
-msgstr "Lobi araması oyunun kendi steam_api.dll dosyasını kullanır; çalıştığı birkaç saniye boyunca\nSteam onu Left 4 Dead 2 olarak görür."
-
-#: src/main.cpp:2134
+#: src/main.cpp:2405
 msgid "Open features folder"
 msgstr "Özellikler klasörünü aç"
 
-#: src/main.cpp:2139
-msgid "Features are read when the tracker starts."
-msgstr "Özellikler tracker açılırken okunur."
+#: src/main.cpp:2412
+msgid "No features installed."
+msgstr "Kurulu özellik yok."
 
-#: src/main.cpp:2144
-msgid "Everything stays next to the exe: tracker.db, avatars and config.ini."
-msgstr "Her şey exe'nin yanında durur: tracker.db, avatarlar ve config.ini."
+#: src/main.cpp:2420
+msgid "On"
+msgstr "Açık"
 
-#: src/main.cpp:2145
+#: src/main.cpp:2421
+msgid "Feature"
+msgstr "Özellik"
+
+#: src/main.cpp:2422
+msgid "Description"
+msgstr "Açıklama"
+
+#: src/main.cpp:2440
+msgid "needs a newer tracker"
+msgstr "daha yeni bir tracker gerekir"
+
+#: src/main.cpp:2452
+msgid "Turn it on to change its settings."
+msgstr "Ayarlarını değiştirmek için aç."
+
+#: src/main.cpp:2455
+msgid "Who's playing in a lobby"
+msgstr "Lobide kim oynuyor"
+
+#: src/main.cpp:2459
+msgid "Lobbies: a lobby's probable server and who is on it. It is a guess and can be wrong."
+msgstr "Lobiler: bir lobinin muhtemel sunucusu ve içeridekiler. Tahmindir, yanlış olabilir."
+
+#: src/main.cpp:2460
+msgid "Leave blocked servers right away"
+msgstr "Engellenen sunuculardan hemen çık"
+
+#: src/main.cpp:2465
 #, c-format
 msgid "Database: %s"
 msgstr "Veritabanı: %s"
 
-#: src/main.cpp:2146
+#: src/main.cpp:2466
 msgid "Open folder"
 msgstr "Klasörü aç"
 
-#: src/main.cpp:2150
+#: src/main.cpp:2470
 msgid "Back up notes (JSON)"
 msgstr "Notları yedekle (JSON)"
 
-#: src/main.cpp:2152
+#: src/main.cpp:2472
 msgid "Restore backup..."
 msgstr "Yedeği geri yükle..."
 
-#: src/main.cpp:2153
-msgid "The backup holds your notes, tags and verdicts. Restoring merges them into this database."
-msgstr "Yedek notlarını, etiketlerini ve kararlarını içerir. Geri yükleme bunları bu veritabanıyla birleştirir."
+#: src/main.cpp:2474
+msgid "Avatars"
+msgstr "Avatarlar"
 
-#: src/main.cpp:2157
+#: src/main.cpp:2482
+#, c-format
+msgid "%d avatars, %.1f MB"
+msgstr "%d avatar, %.1f MB"
+
+#: src/main.cpp:2484
+msgid "30 days"
+msgstr "30 gün"
+
+#: src/main.cpp:2484
+msgid "90 days"
+msgstr "90 gün"
+
+#: src/main.cpp:2484
+msgid "180 days"
+msgstr "180 gün"
+
+#: src/main.cpp:2484
+msgid "1 year"
+msgstr "1 yıl"
+
+#: src/main.cpp:2484
+msgid "Forever"
+msgstr "Süresiz"
+
+#: src/main.cpp:2489
+msgid "Keep avatars of players you haven't seen for"
+msgstr "Görmediğin oyuncuların avatarlarını sakla"
+
+#: src/main.cpp:2494
+msgid "Friends and players you marked keep theirs. Removed ones download again when needed."
+msgstr "Arkadaşların ve işaretlediğin oyuncularınkiler silinmez. Silinenler gerekince tekrar indirilir."
+
+#: src/main.cpp:2498
 msgid "L4D2 Player Tracker"
 msgstr "L4D2 Player Tracker"
 
-#: src/main.cpp:2158
+#: src/main.cpp:2499
 msgid "Remembers the players you meet in Left 4 Dead 2."
 msgstr "Left 4 Dead 2'de karşılaştığın oyuncuları hatırlar."
 
-#: src/main.cpp:2159
+#: src/main.cpp:2500
 msgid "Open source under the MIT license. Not affiliated with or endorsed by Valve."
 msgstr "MIT lisanslı açık kaynak. Valve ile bağlantılı değildir, Valve tarafından onaylanmamıştır."
 
-#: src/main.cpp:2161
-msgid "Source code, issues and releases on GitHub"
-msgstr "Kaynak kod, sorunlar ve sürümler GitHub'da"
-
-#: src/main.cpp:2164
-msgid "Uses Dear ImGui and nlohmann/json (MIT), SQLite (public domain, Windows' own copy)."
-msgstr "Dear ImGui ve nlohmann/json (MIT), SQLite (kamu malı, Windows'un kendi kopyası) kullanır."
-
-#: src/main.cpp:2231
+#: src/main.cpp:2571
 msgid "<< Player"
 msgstr "<< Oyuncu"
 
-#: src/main.cpp:2231
+#: src/main.cpp:2571
 msgid ">> Player"
 msgstr ">> Oyuncu"
 
-#: src/main.cpp:2235
+#: src/main.cpp:2575
 msgid "Show / hide the player panel"
 msgstr "Oyuncu panelini göster / gizle"
 
-#: src/main.cpp:2237
+#: src/main.cpp:2577
 #, c-format
 msgid "Current game (%d)"
 msgstr "Şu anki oyun (%d)"
 
-#: src/main.cpp:2245
-msgid "Chat log"
-msgstr "Sohbet kaydı"
+#: src/main.cpp:2583
+msgid "History"
+msgstr "Geçmiş"
 
-#: src/main.cpp:2247
+#: src/main.cpp:2586
 msgid "Lobbies"
 msgstr "Lobiler"
 
-#: src/main.cpp:2249
+#: src/main.cpp:2588
 msgid "Settings"
 msgstr "Ayarlar"
 
-#: src/main.cpp:2278
+#: src/main.cpp:2604
+msgid "Chat log"
+msgstr "Sohbet kaydı"
+
+#: src/main.cpp:2625
 msgid "Activity"
 msgstr "Etkinlik"
-
-#: src/theme.cpp:15
-msgid "grey VGUI, like the Source / L4D2 menus"
-msgstr "gri VGUI, Source / L4D2 menüleri gibi"
 
 #: src/util.cpp:45
 msgid "just now"
