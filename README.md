@@ -1,7 +1,5 @@
 <p align="center"><img src="assets/header.png" width="800" alt="L4D2 Tracker"></p>
 
-*Fan-made tool, not affiliated with or endorsed by Valve. Left 4 Dead is a trademark of Valve Corporation.*
-
 Simply tracks your game sessions by connecting to your game console.
 
 Easy to use and easy to develop, feel free to add new features.
@@ -44,3 +42,5 @@ This is a new project, so things can change. The logo too, it might be temporary
 feel free to send it, I'm open to new ones.
 
 Build it yourself: `build.bat` (Visual Studio 2022). MIT license.
+
+*Fan-made tool, not affiliated with or endorsed by Valve. Left 4 Dead is a trademark of Valve Corporation.*
