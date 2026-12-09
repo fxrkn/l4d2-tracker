@@ -191,14 +191,20 @@ std::vector<ListedServer> ServersOnMap(const std::string& key, const std::string
     if (!HttpGet(url, body, status) || status != 200) return out;
     json j = json::parse(body, nullptr, false);
     if (j.is_discarded() || !j.contains("response") || !j["response"].contains("servers")) return out;
-    for (const json& s : j["response"]["servers"]) {
-        ListedServer l;
-        l.addr = s.value("addr", std::string());
-        l.name = s.value("name", std::string());
-        l.players = s.value("players", 0);
-        std::string tags = s.value("gametype", std::string());
-        l.mode = tags.substr(0, tags.find(','));
-        if (!l.addr.empty()) out.push_back(std::move(l));
+    // value() throws on an unexpected type, and an exception would end the whole tracker from this thread
+    try {
+        for (const json& s : j["response"]["servers"]) {
+            if (!s.is_object()) continue;
+            ListedServer l;
+            l.addr = s.value("addr", std::string());
+            l.name = s.value("name", std::string());
+            l.players = s.value("players", 0);
+            std::string tags = s.value("gametype", std::string());
+            l.mode = tags.substr(0, tags.find(','));
+            if (!l.addr.empty()) out.push_back(std::move(l));
+        }
+    } catch (...) {
+        out.clear();
     }
     return out;
 }

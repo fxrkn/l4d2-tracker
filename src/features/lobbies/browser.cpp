@@ -103,7 +103,8 @@ LobbyInfo ParseLobby(const json& j) {
     l.addonAuthor = get("Game:DownloadInfo:Author");
     l.workshopId = get("Game:DownloadInfo:workshopid");
     if (l.workshopId.empty() || l.workshopId == "0") l.workshopId = get("Game:MissionInfo:workshopid");
-    if (l.workshopId == "0") l.workshopId.clear();
+    // It goes into a link that opens in the browser: only a real (all digits) workshop id
+    if (l.workshopId == "0" || l.workshopId.find_first_not_of("0123456789") != std::string::npos) l.workshopId.clear();
     // Members:numPlayers is the game's own count (members can include people still loading)
     int numPlayers = atoi(get("Members:numPlayers").c_str());
     int numSlots = atoi(get("Members:numSlots").c_str());
